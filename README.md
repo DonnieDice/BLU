@@ -2,15 +2,23 @@
 
 <img src="media/Textures/logo.png" alt="BLU logo" width="144">
 
-# <span style="color:#05dffa">B</span>etter <span style="color:#05dffa">L</span>evel-<span style="color:#05dffa">U</span>p<span style="color:#05dffa">!</span>
+# RGX | Better Level-Up!
 
-### <span style="color:#e67e23">Iconic game sounds for every milestone in World of Warcraft Retail</span>
+Configurable sound cues for combat and progression in World of Warcraft Retail.
+
+## Support development
+
+Scan a code to leave a one-time tip, or use [Buy Me a Coffee](https://www.buymeacoffee.com/donniedice) or [GitHub Sponsors](https://github.com/sponsors/donniedice).
+
+| Chime | Cash App | Venmo | PayPal |
+|---|---|---|---|
+| <img src="https://raw.githubusercontent.com/RGXMods/RGX-Framework/main/docs/donation/chime.png" alt="Chime QR code" width="160"> | <img src="https://raw.githubusercontent.com/RGXMods/RGX-Framework/main/docs/donation/cash-app.png" alt="Cash App QR code" width="160"> | <img src="https://raw.githubusercontent.com/RGXMods/RGX-Framework/main/docs/donation/venmo.png" alt="Venmo QR code" width="160"> | <img src="https://raw.githubusercontent.com/RGXMods/RGX-Framework/main/docs/donation/paypal.png" alt="PayPal QR code" width="160"> |
 
 [![Release](https://img.shields.io/github/v/release/RGXMods/BLU?style=for-the-badge&logo=github&color=05dffa)](https://github.com/RGXMods/BLU/releases)
 [![WoW Retail](https://img.shields.io/badge/WoW-Retail-148eff?style=for-the-badge&logo=worldofwarcraft&logoColor=white)](https://worldofwarcraft.blizzard.com/)
 [![License](https://img.shields.io/github/license/RGXMods/BLU?style=for-the-badge&color=2dc26b)](https://github.com/RGXMods/BLU/blob/main/LICENSE)
 
-[![CurseForge](https://img.shields.io/badge/CurseForge-Download-f16436?style=flat-square&logo=curseforge&logoColor=white)](https://www.curseforge.com/wow/addons/blu-better-level-up)
+[![CurseForge](https://img.shields.io/badge/CurseForge-Download-f16436?style=flat-square&logo=curseforge&logoColor=white)](https://www.curseforge.com/wow/addons/betterlevelup)
 [![Wago](https://img.shields.io/badge/Wago-Download-b96ad9?style=flat-square)](https://addons.wago.io/addons/blu)
 [![Discord](https://img.shields.io/badge/Discord-RealmGX-5865f2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/N7kdKAHVVF)
 
@@ -20,17 +28,18 @@
 
 ---
 
-## <span style="color:#05dffa">What Is BLU?</span>
+## What is BLU?
 
-**BLU** replaces repetitive World of Warcraft sounds with memorable audio from more than 50 games. Choose unique cues for levels, achievements, quests, reputation, battle pets, delves, housing, the Trading Post, and other milestones.
+**BLU** gives moments you care about a sound of their own. Hear when combat starts or ends, give a PvP win its own cue, or make a level-up sound different from an achievement. Choose from bundled audio, compatible SharedMedia packs, or your own recordings.
 
-BLU is the **Retail** edition. Classic players should install [<span style="color:#FFD700">BLU Classic</span>](https://github.com/RGXMods/BLU_Classic).
+This build is for **Retail**. Use [BLU Forever](https://www.curseforge.com/wow/addons/better-level-up-forever) or [BLU Classic](https://www.curseforge.com/wow/addons/blu-classic) on those clients.
 
-## <span style="color:#05dffa">Features</span>
+## Features
 
 | | Feature | What it provides |
 |---|---|---|
 | | **50+ game sound libraries** | Favorites from Final Fantasy, Zelda, Mario, Skyrim, Pokemon, Warcraft, and many more |
+| | **Combat cues** | Individual sounds for entering and leaving combat, Bloodlust and similar buffs when detected, and PvP victories. Pick a separate music track if you want one. |
 | | **Extensive event coverage** | Levels, achievements, quests, reputation, renown, battle pets, delves, honor, housing, and Trading Post activity |
 | | **Granular audio control** | Per-event choices, volume variants, previews, and selective muting of matching WoW sounds |
 | | **Sound packs** | Automatic discovery plus APIs for simple and full three-volume third-party packs |
@@ -39,7 +48,7 @@ BLU is the **Retail** edition. Classic players should install [<span style="colo
 
 > Each bundled selection includes Low, Medium, and High variants. Special collections may include several alternate cues.
 
-## <span style="color:#05dffa">Supported Events</span>
+## Supported events
 
 BLU provides separate enable, sound-selection, and volume controls for its
 supported event modules.
@@ -48,7 +57,7 @@ supported event modules.
 |---|---|
 | **Achievements** | Achievement earned and achievement criteria progress |
 | **Battle Pets** | Pet level-up and pet capture |
-| **Combat** | Combat start, combat end, combat music, and supported proc cues |
+| **Combat** | Combat start and end, optional combat music, supported Bloodlust-family buffs, and PvP victory |
 | **Delves** | Companion level-up, life lost, and life gained |
 | **Honor** | Honor rank increases |
 | **Housing** | Favor/XP, level-up, rewards, and decor collection |
@@ -60,7 +69,7 @@ supported event modules.
 Event availability follows the current Retail client. BLU's modular controls
 allow unused event groups to remain disabled.
 
-## <span style="color:#05dffa">Sound Library</span>
+## Sound library
 
 The bundled library includes sounds inspired by more than 50 games, including
 Final Fantasy, The Legend of Zelda, Pokemon, Skyrim, Warcraft III, Mario,
@@ -71,20 +80,19 @@ standard volume variants.
 BLU organizes sounds by game and variant in nested selection menus. Preview
 buttons let you test a selection before closing the options panel.
 
-## <span style="color:#05dffa">Compatibility and Requirements</span>
+## Compatibility and requirements
 
-BLU supports World of Warcraft Retail and the WoW Forever beta client, which
-uses the Retail API at Interface `120007`. The current interface values are
-maintained in [`BLU.toc`](BLU.toc).
+BLU targets World of Warcraft Retail. The current interface value is maintained
+in [`BLU.toc`](BLU.toc). Forever and Classic use separate builds.
 
 - [RGX-Framework](https://github.com/RGXMods/RGX-Framework) is required.
 - BLU Classic is a separate addon for supported Classic clients.
 
-## <span style="color:#05dffa">Installation</span>
+## Installation
 
-1. Install BLU from [CurseForge](https://www.curseforge.com/wow/addons/blu-better-level-up), [Wago](https://addons.wago.io/addons/blu), or [GitHub Releases](https://github.com/RGXMods/BLU/releases).
+1. Install BLU from [CurseForge](https://www.curseforge.com/wow/addons/betterlevelup), [Wago](https://addons.wago.io/addons/blu), or [GitHub Releases](https://github.com/RGXMods/BLU/releases).
 2. Install the required [RGX-Framework](https://github.com/RGXMods/RGX-Framework) dependency if your addon manager does not resolve it automatically.
-3. Launch Retail WoW or WoW Forever and type `/blu`.
+3. Launch Retail WoW and type `/blu`.
 4. Choose a sound for each event and preview it directly from the options panel.
 
 Manual installs belong in:
@@ -102,7 +110,7 @@ World of Warcraft/_retail_/Interface/AddOns/RGX-Framework
 Restart WoW or run `/reload`, then verify both addons are enabled at character
 select.
 
-## <span style="color:#05dffa">Configuration</span>
+## Configuration
 
 Open `/blu` and use the tabbed options panel to configure event modules,
 profiles, sounds, and diagnostics.
@@ -116,7 +124,7 @@ profiles, sounds, and diagnostics.
 Settings are stored in `BLUDB`. Profiles allow separate configurations without
 requiring duplicate addon folders.
 
-## <span style="color:#05dffa">Commands</span>
+## Commands
 
 | Command | Description |
 |---|---|
@@ -130,7 +138,7 @@ requiring duplicate addon folders.
 | `/blu addcustom myfile` | Add a compatible custom sound |
 | `/blu removecustom path` | Remove a registered custom sound |
 
-## <span style="color:#05dffa">Sound System</span>
+## Sound system
 
 BLU supports three sound sources:
 
@@ -165,7 +173,7 @@ WoW only sees files that existed when the game started, so fully restart after a
 variants. The [Sounds Guidelines](https://github.com/RGXMods/BLU/wiki/Sounds-Guidelines)
 document the supported layouts and current API examples.
 
-## <span style="color:#05dffa">Troubleshooting</span>
+## Troubleshooting
 
 - Confirm WoW's Master volume is enabled.
 - Use `/blu rescan` after another addon registers new media.
@@ -174,20 +182,19 @@ document the supported layouts and current API examples.
 - Confirm BLU and RGX-Framework are both enabled if `/blu` does not open.
 - Use `/blu debug` and include the resulting context in reproducible reports.
 
-## <span style="color:#05dffa">Support</span>
+## Support
 
 - [GitHub Issues](https://github.com/RGXMods/BLU/issues) for reproducible bugs
 - [RealmGX Discord](https://discord.gg/N7kdKAHVVF) for help, feedback, and sound suggestions
 - [Release history](docs/CHANGES.md) for detailed production and development changes
-- [GitHub Sponsors](https://github.com/sponsors/donniedice) or [Buy Me a Coffee](https://buymeacoffee.com/donniedice) to support development
 
-## <span style="color:#05dffa">Contributing</span>
+## Contributing
 
 Bug reports, translations, feature ideas, and sound suggestions are welcome. Keep reports focused and include reproduction steps when possible.
 
 Development is maintained in the
-[RGXMods GitHub repository](https://github.com/RGXMods/BLU),
-the source of truth for code and CI/CD. Public packages and release notes are
+[canonical GitLab repository](https://gitlab.dicematrix.cloud/rgxmods/warcraft/BLU).
+Public packages and release notes are
 published through [RGXMods GitHub Releases](https://github.com/RGXMods/BLU/releases).
 
 Stable releases use version tags and package the addon for distribution.
@@ -198,7 +205,7 @@ and [roadmap](docs/ROADMAP.md).
   document the MCP tool loop, the declarative `RGXAddon` contract surface,
   forbidden raw-WoW patterns, and the release discipline enforced by `AGENTS.md`.
 
-## <span style="color:#05dffa">License</span>
+## License
 
 BLU is available under the [MIT License](https://github.com/RGXMods/BLU/blob/main/LICENSE).
 
@@ -206,12 +213,10 @@ BLU is available under the [MIT License](https://github.com/RGXMods/BLU/blob/mai
 
 <div align="center">
 
-### <span style="color:#8B1538">R</span><span style="color:#7598b6">ealm</span><span style="color:#8B1538">G</span><span style="color:#8B1538">X</span> <span style="color:#4ecdc4">Mods</span>
+### RealmGX Mods
 
 **Made by [DonnieDice](https://github.com/donniedice) for the [RealmGX](https://realmgx.com) community.**
 
-[<span style="color:#FFD700">BLU Classic</span>](https://github.com/RGXMods/BLU_Classic) | [<span style="color:#58be81">Simple Quest Plates</span>](https://github.com/RGXMods/SimpleQuestPlates) | [<span style="color:#e74c3c">Remove Nameplate Debuffs</span>](https://github.com/RGXMods/RemoveNameplateDebuffs)
-
-_<span style="color:#e67e23">Make every level count with sounds that matter.</span>_
+[BLU Classic](https://github.com/RGXMods/BLU_Classic) | [Simple Quest Plates](https://github.com/RGXMods/SimpleQuestPlates) | [Remove Nameplate Debuffs](https://github.com/RGXMods/RemoveNameplateDebuffs)
 
 </div>
