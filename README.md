@@ -8,6 +8,8 @@ Configurable sound cues for combat and progression in World of Warcraft Retail.
 
 ## Support development
 
+**Real talk:** I’m currently homeless, out of work, and living on food stamps. Looking for work, food, money, and help—LMAOLOL. If these addons have helped you, a donation genuinely helps me eat and keep them maintained.
+
 Scan a code to leave a one-time tip, or use [Buy Me a Coffee](https://www.buymeacoffee.com/donniedice) or [GitHub Sponsors](https://github.com/sponsors/donniedice).
 
 | Chime | Cash App | Venmo | PayPal |
