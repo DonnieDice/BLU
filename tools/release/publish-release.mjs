@@ -21,7 +21,12 @@
 //     --tag v2.7.9 \
 //     --release-type release \
 //     --changelog-file notes.md \
-//     [--out artifacts]
+//     [--out artifacts] \
+//     [--curseforge-only]
+//
+// --curseforge-only uploads just the archive to CurseForge. It is used by the
+// consolidated Forever lane, where the release lives under the Retail listing
+// instead of a tag on this repository.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -314,7 +319,10 @@ const tag = arg("tag");
 const releaseType = arg("release-type");
 const changelogFile = arg("changelog-file");
 const out = arg("out", "artifacts");
-for (const [name, value] of [["toc", tocPath], ["archive", archive], ["tag", tag], ["release-type", releaseType], ["changelog-file", changelogFile]]) {
+const curseforgeOnly = process.argv.includes("--curseforge-only");
+const required = [["toc", tocPath], ["archive", archive], ["release-type", releaseType], ["changelog-file", changelogFile]];
+if (!curseforgeOnly) required.push(["tag", tag]);
+for (const [name, value] of required) {
   if (!value) fail(`--${name} is required`);
 }
 if (!["release", "beta", "alpha"].includes(releaseType)) {
@@ -352,14 +360,16 @@ const releaseJson = {
 writeFileSync(releaseJsonPath, `${JSON.stringify(releaseJson, null, 2)}\n`);
 console.log(`RELEASE.JSON OK  ${addonName} v${tocVersion}, ${flavors.length} flavor(s)`);
 
-publishGitHub({
-  tag,
-  archive,
-  releaseJson: releaseJsonPath,
-  title: `${addonName} v${tocVersion}`,
-  changelogFile,
-  prerelease: releaseType !== "release",
-});
+if (!curseforgeOnly) {
+  publishGitHub({
+    tag,
+    archive,
+    releaseJson: releaseJsonPath,
+    title: `${addonName} v${tocVersion}`,
+    changelogFile,
+    prerelease: releaseType !== "release",
+  });
+}
 
 await publishCurseForge({
   projectId: curseId,
@@ -371,14 +381,20 @@ await publishCurseForge({
   archive,
 });
 
-await publishWago({
-  projectId: wagoId,
-  token: process.env.WAGO_API_TOKEN,
-  flavors,
-  version: tocVersion,
-  releaseType,
-  changelog,
-  archive,
-});
+if (!curseforgeOnly) {
+  await publishWago({
+    projectId: wagoId,
+    token: process.env.WAGO_API_TOKEN,
+    flavors,
+    version: tocVersion,
+    releaseType,
+    changelog,
+    archive,
+  });
+}
 
-console.log(`PUBLISH OK  ${addonName} v${tocVersion} live on GitHub${curseId ? " + CurseForge" : ""}${wagoId ? " + Wago" : ""}`);
+if (curseforgeOnly) {
+  console.log(`PUBLISH OK  ${addonName} v${tocVersion} uploaded to CurseForge`);
+} else {
+  console.log(`PUBLISH OK  ${addonName} v${tocVersion} live on GitHub${curseId ? " + CurseForge" : ""}${wagoId ? " + Wago" : ""}`);
+}

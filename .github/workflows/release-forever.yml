@@ -1,0 +1,118 @@
+name: Publish Consolidated Forever
+
+# Builds the Forever flavor from the pinned BLU_Forever source, stages it under
+# the canonical BLU folder, and uploads the deterministic archive to the
+# Better Level-Up! CurseForge listing (697841). Manual dispatch only: the
+# staged package is not a tagged release of this repository.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version written into the staged TOC
+        required: true
+        default: v8.2.13-alpha.1
+      release-type:
+        description: CurseForge release channel
+        required: true
+        type: choice
+        options:
+          - alpha
+          - beta
+          - release
+        default: alpha
+      changelog:
+        description: Changelog path, relative to this repository
+        required: true
+        default: docs/changelogs/8.2.13-alpha.1.md
+      forever-ref:
+        description: BLU_Forever tag or commit
+        required: true
+        default: v1.2.0
+      framework-ref:
+        description: RGX-Framework release tag
+        required: true
+        default: v2.23.0
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-consolidated-forever
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout BLU consolidation tooling
+        uses: actions/checkout@v4
+
+      - name: Checkout Forever source
+        uses: actions/checkout@v4
+        with:
+          repository: RGXMods/BLU_Forever
+          ref: ${{ inputs.forever-ref }}
+          path: .forever-source
+          fetch-depth: 0
+
+      - name: Checkout Framework release tooling
+        uses: actions/checkout@v4
+        with:
+          repository: RGXMods/RGX-Framework
+          ref: ${{ inputs.framework-ref }}
+          path: .framework-source
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Framework package tooling
+        working-directory: .framework-source/tools/ci
+        run: npm ci --no-audit --no-fund --ignore-scripts
+
+      - name: Stage consolidated package
+        id: stage
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/stage /tmp/artifacts
+          node tools/consolidation/stage-forever.mjs .forever-source /tmp/stage "${{ inputs.version }}" > /tmp/stage-report.json
+          candidate="$(node -p 'require("/tmp/stage-report.json").destination')"
+          test -f "$candidate/BLU.toc"
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
+
+      - name: Verify staged identity
+        run: |
+          set -euo pipefail
+          toc="${{ steps.stage.outputs.candidate }}/BLU.toc"
+          grep -q '^## Interface: 16001$' "$toc"
+          grep -q '^## X-Curse-Project-ID: 697841$' "$toc"
+          grep -q '^## SavedVariables: BLUForeverDB$' "$toc"
+          grep -q "^## Version: ${{ inputs.version }}$" "$toc"
+
+      - name: Build deterministic archive
+        id: package
+        run: |
+          set -euo pipefail
+          node .framework-source/tools/release/build-addon-package.mjs "${{ steps.stage.outputs.candidate }}" BLU.toc /tmp/artifacts
+          archive="$(find /tmp/artifacts -maxdepth 1 -name 'BLU-*.zip' -print -quit)"
+          test -n "$archive"
+          count="$(unzip -Z1 "$archive" | grep -vc '/$')"
+          test "$count" -eq 306
+          unzip -p "$archive" BLU/BLU.toc | grep -q '^## X-Curse-Project-ID: 697841$'
+          unzip -p "$archive" BLU/BLU.toc | grep -q "^## Version: ${{ inputs.version }}$"
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
+          echo "files=$count" >> "$GITHUB_OUTPUT"
+
+      - name: Upload to CurseForge
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+        run: |
+          node tools/release/publish-release.mjs \
+            --toc "${{ steps.stage.outputs.candidate }}/BLU.toc" \
+            --archive "${{ steps.package.outputs.archive }}" \
+            --release-type "${{ inputs.release-type }}" \
+            --changelog-file "${{ inputs.changelog }}" \
+            --curseforge-only
