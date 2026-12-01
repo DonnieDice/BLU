@@ -1,0 +1,3438 @@
+{
+  "format": 1,
+  "canonicalAddon": "BLU",
+  "curseProjectId": 697841,
+  "targets": {
+    "retail": {
+      "commit": "59ad9482bd46bbbe650300c0ca7bb34c6171a9f9",
+      "toc": "BLU.toc",
+      "metadata": {
+        "Interface": "120105",
+        "Version": "v8.2.12",
+        "X-WoWI-ID": "26465",
+        "Title": "|cff05dffaB|r|cffffffffetter|r |cff05dffaL|r|cffffffffevel-|r|cff05dffaU|r|cffffffffp|cff05dffa!|r",
+        "Notes": "|n|r  |cff05dffa/blu -|r Open options panel",
+        "Author": "DonnieDice",
+        "Category": "RGX",
+        "Group": "RGX",
+        "RequiredDeps": "RGX-Framework",
+        "X-RGX-Framework-MinVersion": "2.19.0",
+        "SavedVariables": "BLUDB",
+        "IconTexture": "Interface\\AddOns\\BLU\\media\\Textures\\icon.tga",
+        "X-Curse-Project-ID": "697841",
+        "X-Wago-ID": "vEGPgWK1"
+      },
+      "manifests": {
+        "BLU.xml": "f78c96e86a92db68192cfa32b11ecf543934a70fa3c9f11af261e505bcd9a961"
+      },
+      "loadOrder": [
+        {
+          "path": "core/core.lua",
+          "sha256": "37f15223f2c90a216bfa84c80d191aa7f7eb815579a0beaf34f32955fbcc5f13"
+        },
+        {
+          "path": "core/systems/database.lua",
+          "sha256": "d2b4c19de6cf433e82f82d3ce44b4266713ef75c8858c096792f0f3bcefc6dc3"
+        },
+        {
+          "path": "core/sounds/sounds.lua",
+          "sha256": "192df0353a64345c37292a8328ce8a86abd1aa2bd62cd4cd33dcfd7753ca8095"
+        },
+        {
+          "path": "core/systems/config.lua",
+          "sha256": "4d53ebd3eec8499700af743705ed9080ecf72541721b74d7706f1a20de6e9c56"
+        },
+        {
+          "path": "core/systems/utils.lua",
+          "sha256": "a4434c86faea0640e425e4380600a8c2eb3002949ca23b04a3b6855f7b07f59c"
+        },
+        {
+          "path": "core/systems/registry.lua",
+          "sha256": "cd3b0331e88d55177bfeccfefbdb80d686e4594a743bb4a1301977e88f49156f"
+        },
+        {
+          "path": "core/systems/loader.lua",
+          "sha256": "b988fb49cd2d0bff29f0bd2dca407e113adc1728579cfd0e73c0f90963ee3243"
+        },
+        {
+          "path": "core/sounds/internal_sounds.lua",
+          "sha256": "1ac89b217d9972414a189911091338747bbf1c21897103d310561f887d562a71"
+        },
+        {
+          "path": "core/sounds/sharedmedia.lua",
+          "sha256": "4ff7be39a275c5d209f6b029bd1902e73a8716b3436b8b7390b921e51bb255b6"
+        },
+        {
+          "path": "core/sounds/user_sounds.lua",
+          "sha256": "1dbaf6d480a1b5f6c26c0800e05a145f4918bd0c2fe5be7500aced10dac3444c"
+        },
+        {
+          "path": "core/sounds/user_sounds_generated.lua",
+          "sha256": "cdc15c1727f7da09025f1f8e33488bdd780a1d3bfcdd65eb92c4137006d56cf0"
+        },
+        {
+          "path": "core/sounds/usersounds.lua",
+          "sha256": "92a8a9c957982755e02c8081559ff6c977778a48abedca43ff78007c7b383dc6"
+        },
+        {
+          "path": "Localization/enUS.lua",
+          "sha256": "ceccde24e0314dd92ccb8d990e36cf8e267dd2cbc328e715b46a300592278a6b"
+        },
+        {
+          "path": "core/interface/design.lua",
+          "sha256": "bfb4c28e327eaed5c4e16d8157173718dc5d348977c6efe42f191f0e00471157"
+        },
+        {
+          "path": "core/interface/widgets.lua",
+          "sha256": "09732cea73d8f8b857fb6449a03975b2f0c3e7ebd3ab794639f8323fe1e6cc0a"
+        },
+        {
+          "path": "core/interface/minimap.lua",
+          "sha256": "511d422462235a4ad30a3e021564ca45c1a218bc388028408e6f66571ab0d197"
+        },
+        {
+          "path": "core/interface/options/combat.lua",
+          "sha256": "31e2b1f08ed870a8af830bef9d543c84e3fbd523497fcdc41c69e1701c5d9f44"
+        },
+        {
+          "path": "core/interface/options/tabs.lua",
+          "sha256": "afb15068fdc7c1e37cf292a8752355935ae6d55313d21d84f3f9885fccb3b3ec"
+        },
+        {
+          "path": "core/interface/options/general.lua",
+          "sha256": "8dff61e11b69b626b987ba668357d97c2958eca6820e95bc939757f0e1f6c60e"
+        },
+        {
+          "path": "core/interface/options/profiles.lua",
+          "sha256": "ffe664eb19874aee21bd4ccb4d2d3fbc0e57b09d12b4f4ea4a8d91382989f8a9"
+        },
+        {
+          "path": "core/interface/options/sounds.lua",
+          "sha256": "280119977b097dad310b46cb4b982bdf012d9ab027513bad1627b1818b6965c6"
+        },
+        {
+          "path": "core/interface/options/sound_panel.lua",
+          "sha256": "24d8315a01aaadcb5509355238b1f37350ec9025c61e1865871d1234fcba78f0"
+        },
+        {
+          "path": "core/interface/options/main.lua",
+          "sha256": "bffdfc769f7d0dca51cf36e81b9fb4cbd7bfc55caedf6614170e6aa2a0331445"
+        },
+        {
+          "path": "modules/Quest/Quest.lua",
+          "sha256": "3fb29c49d73616c38144d102dcf32c08b4a67422e8e831121e5d667334cbd795"
+        },
+        {
+          "path": "modules/Debug/Debug.lua",
+          "sha256": "b5bbc3d0519e150b76468a59201e52b44482b27b5816786fad26ada2394bab08"
+        },
+        {
+          "path": "modules/Combat/Combat.lua",
+          "sha256": "7c97e7f8bfbdbab138605c34f91ad60120cbfa9a6eaeb10e1242790447809997"
+        },
+        {
+          "path": "modules/LevelUp/LevelUp.lua",
+          "sha256": "b9e3487c9e67a12d787e06f73fc12420dc4fb62ab787a427c3472b9ade61c94e"
+        },
+        {
+          "path": "modules/Achievement/Achievement.lua",
+          "sha256": "f6f3ab0fb0e5a1e84e74d3391dde781fbca6b017eb38024a37d9a60375e50392"
+        },
+        {
+          "path": "modules/Reputation/Reputation.lua",
+          "sha256": "fff1bb80c5863be6260bd9b10ec65f078ad4a5abb4775def1a5213c69b1e7d24"
+        },
+        {
+          "path": "modules/BattlePet/BattlePet.lua",
+          "sha256": "43cda744a100a0ad9113aeb5965e475883d0f622eedda573a153805295d6cb37"
+        },
+        {
+          "path": "modules/Honor/Honor.lua",
+          "sha256": "ca602834f10a4d9c37e033c128fd744fdd324fdc66f58e48fd2c3999a10a890f"
+        },
+        {
+          "path": "modules/Renown/Renown.lua",
+          "sha256": "6f3c47209ddfb4948492d79c292fbeee8cc007fc1c0ea4a1d0957ace55cdb8a8"
+        },
+        {
+          "path": "modules/TradingPost/TradingPost.lua",
+          "sha256": "600abdb853a3e01da30b1e0b5e270502eca892913046c6d31f18380d911febe0"
+        },
+        {
+          "path": "modules/Delve/Delve.lua",
+          "sha256": "68330ff4b91d4697686c2c361b57a230fb7a7d9d61f98998fde299ed156e2872"
+        },
+        {
+          "path": "modules/Housing/Housing.lua",
+          "sha256": "40cf0d437f324c8dd48263b312ab1eef07fcfd8c3c1bcd4d074b7a414e4792c3"
+        },
+        {
+          "path": "modules/Collectibles/Collectibles.lua",
+          "sha256": "346341db5f07b9664c6744aa96c9b3bc2bcfab05fc07b4f393f9637146eb0f31"
+        },
+        {
+          "path": "modules/Loot/Loot.lua",
+          "sha256": "07a32bb589907c3fa79d55fe2f9dc94a2085e56fa9f4cc042e7d83e144e5323d"
+        },
+        {
+          "path": "modules/Prey/Prey.lua",
+          "sha256": "fe8547510518f484d1c0c14bab4a8a9964c9a53cebce679a05475555dbb88d89"
+        },
+        {
+          "path": "core/commands.lua",
+          "sha256": "a99e80792859393e0f1b97e91c1678a5e1b01f8f86d1ea4db357e8b0f43fe39d"
+        },
+        {
+          "path": "core/initialization.lua",
+          "sha256": "33e7e6b11fc570b5da1ad0e1903c115c0f8266898fa270832e91fa73d3d8f24f"
+        }
+      ],
+      "assets": [
+        {
+          "path": "media/Textures/icon.tga",
+          "sha256": "c1a06b6b4ae18562181b7ef484355c762f62771bfc3b2cab3d193e644123082d"
+        },
+        {
+          "path": "media/Textures/logo.png",
+          "sha256": "e76aaf4949a08cf01ff451da67f67d8a5a1838d56dea59a883acdc16a029078a"
+        },
+        {
+          "path": "media/Textures/play.blp",
+          "sha256": "690bd796431609c81a4f53910c225e82360163dc50d3099854e4a18bd6b5d60c"
+        },
+        {
+          "path": "media/Textures/preview.png",
+          "sha256": "56870417a49673e1bc0f15bfea12bef6774baedb3c54eb4e73eb60cb419f7a27"
+        },
+        {
+          "path": "sounds/game/altered_beast_high.ogg",
+          "sha256": "7c219ed459cbe3831f14c6b2965970de95236103ed39c9ce18b2fc222984e854"
+        },
+        {
+          "path": "sounds/game/altered_beast_low.ogg",
+          "sha256": "3627afae4d335031d56f2873ba8d432c40a30bd5084711f3e0d4a2b8dd937e33"
+        },
+        {
+          "path": "sounds/game/altered_beast_med.ogg",
+          "sha256": "fc03d87e9c4c131d06e3e66672137a17e277f942f17250f910a830ce8711a2ca"
+        },
+        {
+          "path": "sounds/game/assassins_creed_high.ogg",
+          "sha256": "c2eb38020e08944e479d5aa6000d605f62c1875f5924020b732f7c144024f402"
+        },
+        {
+          "path": "sounds/game/assassins_creed_low.ogg",
+          "sha256": "202fbc3752d9b3ed940e9c7b46d194510261764042cf0378a015cc2c8fae8f66"
+        },
+        {
+          "path": "sounds/game/assassins_creed_med.ogg",
+          "sha256": "64d01a145fe346da7a838ca53123b319bfb29a42b4be1027014ec9bdb972d93c"
+        },
+        {
+          "path": "sounds/game/castlevania_high.ogg",
+          "sha256": "3ca40e103a4f4b5d9a6807995a1e759001d95a5b98bb07e5329d4a77b0959845"
+        },
+        {
+          "path": "sounds/game/castlevania_low.ogg",
+          "sha256": "502a187ad1e6e96e42c33fb48a1d2e09911f2f3960f262b037ecb326b9b4b99e"
+        },
+        {
+          "path": "sounds/game/castlevania_med.ogg",
+          "sha256": "2b334a0bb6eed243073dd430e930b8ff233e62dd3cb3545fb1099d8db889e812"
+        },
+        {
+          "path": "sounds/game/diablo_2_high.ogg",
+          "sha256": "19d08d0a8c224cd73269f036e5d89520f2eaf26c57332f6178cc889f6cb5f346"
+        },
+        {
+          "path": "sounds/game/diablo_2_low.ogg",
+          "sha256": "b03d54b2286dd91f703ea247b0a87469311fb4f739ee2f836368d550f6f96a5b"
+        },
+        {
+          "path": "sounds/game/diablo_2_med.ogg",
+          "sha256": "745e48bc43d5db128b6edca50adea20fdc74a9b818c22d95ffc5ac6b6121f02c"
+        },
+        {
+          "path": "sounds/game/dota_2_high.ogg",
+          "sha256": "75506ff55f54bd80aad93112fbfe5b42a36f61c15ea4de067c06c97a156a9d42"
+        },
+        {
+          "path": "sounds/game/dota_2_low.ogg",
+          "sha256": "ae28750b69d6cb33aa5822497c3e1267755edcf88db8c93ce6409086b6d09466"
+        },
+        {
+          "path": "sounds/game/dota_2_med.ogg",
+          "sha256": "16758200ea7a572a1e1deac4ee0d648ca4516a4286b3694fcfedb0f38b44ee06"
+        },
+        {
+          "path": "sounds/game/dragon_quest_high.ogg",
+          "sha256": "7bcf16c0c2113b518602ba7bbca4ffaa2a7d30ba14461dacc34e1a442cf870b7"
+        },
+        {
+          "path": "sounds/game/dragon_quest_low.ogg",
+          "sha256": "9696e0beb8043510eac049b3c0a8029039cdf5cb4711e72c0d1d8a35a4276321"
+        },
+        {
+          "path": "sounds/game/dragon_quest_med.ogg",
+          "sha256": "fe293ffbcfa5f7156e44b4a02cb56ac18b9ff5a99e0d9633c01eb50ab02f2a85"
+        },
+        {
+          "path": "sounds/game/elden_ring-1_high.ogg",
+          "sha256": "e447037bdef1807edfe63096e65420debd61e3961fa6fa068baafcaff8edc378"
+        },
+        {
+          "path": "sounds/game/elden_ring-1_low.ogg",
+          "sha256": "89eb315cbd919d783def9fb0b3247cad802f85576764cf82e95611dcbfad1bd8"
+        },
+        {
+          "path": "sounds/game/elden_ring-1_med.ogg",
+          "sha256": "23e6f7df61a2b081bea09782f4d5c73eb9039d4e60fb0af964401d5b27929e79"
+        },
+        {
+          "path": "sounds/game/elden_ring-2_high.ogg",
+          "sha256": "84fee0e29dfc8559f6092e4be7da8fa545da1f012d85429de89199f504dd698d"
+        },
+        {
+          "path": "sounds/game/elden_ring-2_low.ogg",
+          "sha256": "059a959ce8b22f541573e982b44f8d42339fb43f675386ee9f494cab375db68c"
+        },
+        {
+          "path": "sounds/game/elden_ring-2_med.ogg",
+          "sha256": "dce9b9244fe9e80f4513b530f9e152c452f5dc7e26bf87e9e1d5e3d90cb722bf"
+        },
+        {
+          "path": "sounds/game/elden_ring-3_high.ogg",
+          "sha256": "ec982ae8e2758237b52c2d10f930f8219d91871dc212421a843fd90f0cecbe54"
+        },
+        {
+          "path": "sounds/game/elden_ring-3_low.ogg",
+          "sha256": "6a2277c37d4fb7561be911b7831a230f8ec9930d21c6f2d56f92132b13410be7"
+        },
+        {
+          "path": "sounds/game/elden_ring-3_med.ogg",
+          "sha256": "b8cc6b76366a915529b915f1291d4f38aab9490cfff6886ea84a1499b82f0fdd"
+        },
+        {
+          "path": "sounds/game/elden_ring-4_high.ogg",
+          "sha256": "5c6180bbc4a3d6cdacba65a7d8d9e1ded0e571d16a28379a20e3169edb468563"
+        },
+        {
+          "path": "sounds/game/elden_ring-4_low.ogg",
+          "sha256": "b99ec18db0ebf27e485da552c24d2c5679c42d8e2fc1d96c98252d18a6d6b3f2"
+        },
+        {
+          "path": "sounds/game/elden_ring-4_med.ogg",
+          "sha256": "732d704d96cca4d9c3cdd165cd51748257ebb65a8aaf7cbf0c7854e7f36a4ab2"
+        },
+        {
+          "path": "sounds/game/elden_ring-5_high.ogg",
+          "sha256": "38c170fe87c90ebd8e110424f5a7df5b0371655f6bdad12b9eb4a431fa999e1c"
+        },
+        {
+          "path": "sounds/game/elden_ring-5_low.ogg",
+          "sha256": "1f3d3bdf5e54fbd6ff31353d483d25a0b77bd0bc21d72d0e30205d0ddd37df86"
+        },
+        {
+          "path": "sounds/game/elden_ring-5_med.ogg",
+          "sha256": "dd34ea9c68f8781ffbbf2647240b279f24afe63caa4a2d5ad6e83bb1aea02ea5"
+        },
+        {
+          "path": "sounds/game/elden_ring-6_high.ogg",
+          "sha256": "7c59dbc1aedcd2d6516474c9170b03bf203bc49a6655ea0ff378510bc1e3dc62"
+        },
+        {
+          "path": "sounds/game/elden_ring-6_low.ogg",
+          "sha256": "8958e96be4d39ebd5ac463b9e807ebffca0ed087bf848d1827646acc54f99aa5"
+        },
+        {
+          "path": "sounds/game/elden_ring-6_med.ogg",
+          "sha256": "c82e65cc830c38943f55494f8083b1d1d49ce94ae4e09f932cfd8a47cfa4395c"
+        },
+        {
+          "path": "sounds/game/everquest_high.ogg",
+          "sha256": "00814bdbd2631de7ace1e2811567b4c0931216d9ac2375112817f9a2ae932739"
+        },
+        {
+          "path": "sounds/game/everquest_low.ogg",
+          "sha256": "70a63ae9e390bb10dcfcaa901e6bf8947dbc9514241fbe820bb0010810793bbe"
+        },
+        {
+          "path": "sounds/game/everquest_med.ogg",
+          "sha256": "4e9ee12ff92ee2d71d69c02966f6973b78438deb2cc88a94c0b6607f5665e3ea"
+        },
+        {
+          "path": "sounds/game/fallout_3_high.ogg",
+          "sha256": "d108c412a3c44f880fb251e2751f09fe13f386dd5810ebebf5f98c04aada7dac"
+        },
+        {
+          "path": "sounds/game/fallout_3_low.ogg",
+          "sha256": "efe12713ba5276f129e3306bb20288d533a93a50ea0934295d71d7903902ccc8"
+        },
+        {
+          "path": "sounds/game/fallout_3_med.ogg",
+          "sha256": "482457bc704dc9973059aac4c3972a12e464f08f75379279b4d0d2b715dc6bc5"
+        },
+        {
+          "path": "sounds/game/fallout_new_vegas_high.ogg",
+          "sha256": "791f4abb13094aa3b3d15d6c87238d78f4446cb77ea7318f5a241f18cd29e1ab"
+        },
+        {
+          "path": "sounds/game/fallout_new_vegas_low.ogg",
+          "sha256": "7e7211e6527ea4c5f7ce418017ec6df011e1c1021af04605ae959a90ebc63824"
+        },
+        {
+          "path": "sounds/game/fallout_new_vegas_med.ogg",
+          "sha256": "8d169a249f336c9198fa0e4890a4ae827320e07904444a387cc1fc668bfed3b5"
+        },
+        {
+          "path": "sounds/game/final_fantasy_high.ogg",
+          "sha256": "9e956323fb16095e5cc982a7d17960cd141534b992645abab3ae18f28207b67e"
+        },
+        {
+          "path": "sounds/game/final_fantasy_low.ogg",
+          "sha256": "e96e8c82c7c3023f7837927c85f3f0e8440aa553c52c8c81bffe8e6725647170"
+        },
+        {
+          "path": "sounds/game/final_fantasy_med.ogg",
+          "sha256": "b7639fefb214500d9beb685eb3a882b516f48bafdf4265d4b226d7e1a3776ff3"
+        },
+        {
+          "path": "sounds/game/fire_emblem_awakening_high.ogg",
+          "sha256": "d54268f58995c2048bde41c7a78d7f1b1adae4e2525a2c2071f656c70a8f7d3a"
+        },
+        {
+          "path": "sounds/game/fire_emblem_awakening_low.ogg",
+          "sha256": "a32d16243493c6cb600fe7d8f67d7bcc8d74d6d9f2fc586a4b915cea313c5451"
+        },
+        {
+          "path": "sounds/game/fire_emblem_awakening_med.ogg",
+          "sha256": "c6d6e78c91687b0b118dfbefb7e446c70e47869326b42d81626ec6a03e04ccbc"
+        },
+        {
+          "path": "sounds/game/fire_emblem_high.ogg",
+          "sha256": "1335efca36bf389b7974b6a29debeb5c7fe7d0d9a2ea986527a798d7edd045e4"
+        },
+        {
+          "path": "sounds/game/fire_emblem_low.ogg",
+          "sha256": "8650f45e5038ff1071b2ceb33495ae580f67a80ac290b5e2ec6f826f6c7812fa"
+        },
+        {
+          "path": "sounds/game/fire_emblem_med.ogg",
+          "sha256": "ef0a60912e2be07de5fb6161d8c10d2846e560ffabf0bc17720c3e6b2a46b3a3"
+        },
+        {
+          "path": "sounds/game/fly_for_fun_high.ogg",
+          "sha256": "04a8fc8f17714000eeba8e26659ef25cb7d8dbdd15b2d5c90838b30313ec80d1"
+        },
+        {
+          "path": "sounds/game/fly_for_fun_low.ogg",
+          "sha256": "924be5b8fdd11ece01178ff03c163b018dc3af81b02155e5c8194ba85ff9d9fa"
+        },
+        {
+          "path": "sounds/game/fly_for_fun_med.ogg",
+          "sha256": "1b7a9d2ddffb9dedae9950b9451d1358fba4ded43014efc9fd7accb5b7d495f4"
+        },
+        {
+          "path": "sounds/game/fortnite_high.ogg",
+          "sha256": "c581b7d517f763e1959c605fb3fe03c10d3bb847000fca35fb7c0b7244bcb49b"
+        },
+        {
+          "path": "sounds/game/fortnite_low.ogg",
+          "sha256": "a59138dc00d5854938e15000f017cc4871ea3967c755617f9c9f180944a6ce38"
+        },
+        {
+          "path": "sounds/game/fortnite_med.ogg",
+          "sha256": "f68ac479336a66fde52e5a6b6af432a8da4efc5f0a0a75e0fcf85955c54b9f99"
+        },
+        {
+          "path": "sounds/game/gta_san_andreas_high.ogg",
+          "sha256": "3ececd1dfeed04f6050d0ef5af06bb0528ad3f33915fa8d5a797cdda0883ab3c"
+        },
+        {
+          "path": "sounds/game/gta_san_andreas_low.ogg",
+          "sha256": "5714d38e1adaf9c20667104179d7aed4829ace0249454a97920a5690041ed00a"
+        },
+        {
+          "path": "sounds/game/gta_san_andreas_med.ogg",
+          "sha256": "55962a871bab20661cccf06a7bc2ce33f91ea2167138eb7d815fef1595a1fb55"
+        },
+        {
+          "path": "sounds/game/kingdom_hearts_3_high.ogg",
+          "sha256": "90be3e118175f18d1ee38b0b64e93719eb02130ec37d6740eeae20f3e66274ad"
+        },
+        {
+          "path": "sounds/game/kingdom_hearts_3_low.ogg",
+          "sha256": "e96273e3f5cb1810b224271769e6d83c21f23776d839c1f0d2fe81067adfbe88"
+        },
+        {
+          "path": "sounds/game/kingdom_hearts_3_med.ogg",
+          "sha256": "69285a716f2b8fd1e8cb8ec11413c968bfe3cb74441a46ba53bae651d066735a"
+        },
+        {
+          "path": "sounds/game/kirby-1_high.ogg",
+          "sha256": "87f8702a505fc74c04ddc3686c93db7027de56ba1987b9a299134ad3882345ae"
+        },
+        {
+          "path": "sounds/game/kirby-1_low.ogg",
+          "sha256": "a6e6192dc7d22c38d1ed1bff06ff92fccbe147ee99f246d195b0393a38dacf20"
+        },
+        {
+          "path": "sounds/game/kirby-1_med.ogg",
+          "sha256": "e2552140bed246a51968d6e4163824c7a7067fd5a3a5ab1a3a1ab1cecdeb7e88"
+        },
+        {
+          "path": "sounds/game/kirby-2_high.ogg",
+          "sha256": "cd7107f0cc114baa776f62d6d58713ba54da057998e761b3d129f33ca15cdc6e"
+        },
+        {
+          "path": "sounds/game/kirby-2_low.ogg",
+          "sha256": "3f869bdc5f38f2cfd19aa8e0dd3967c05c5d7c220da0584cf2782bfb99c244d5"
+        },
+        {
+          "path": "sounds/game/kirby-2_med.ogg",
+          "sha256": "4311aad73fbcaf9a43ab8fc28ef111cb5022cff1d3a589b45d5c8dfa05208138"
+        },
+        {
+          "path": "sounds/game/league_of_legends_high.ogg",
+          "sha256": "a7e8793f7883250b1131cc60c99c1d188f29658e16f9572f3fc96bec8b280990"
+        },
+        {
+          "path": "sounds/game/league_of_legends_low.ogg",
+          "sha256": "50b8fb4ad2e962fdcb9e03249afd625033859c84f1ed1a7d88faf2a13814df0e"
+        },
+        {
+          "path": "sounds/game/league_of_legends_med.ogg",
+          "sha256": "1759326a6d6a801adec47a89b53ac5556f69a9f98ba1620b9d308ed95ff8fa5d"
+        },
+        {
+          "path": "sounds/game/legend_of_zelda_high.ogg",
+          "sha256": "5327042c37cb63f97965ce83f5f59cb5f89358eb0e1b6276fad8a715fd06d544"
+        },
+        {
+          "path": "sounds/game/legend_of_zelda_low.ogg",
+          "sha256": "0771b397f65e5e6b8c0d233588896fa988dd697590f2e0571d7f1e31e3a42f52"
+        },
+        {
+          "path": "sounds/game/legend_of_zelda_med.ogg",
+          "sha256": "b1ac177701522c2555fd304a1033f930511d65efeecdb5eea414cfd52bed9144"
+        },
+        {
+          "path": "sounds/game/maplestory_high.ogg",
+          "sha256": "e632c96b3465c52ff06a40f88e7ce5006ff05c119a6085aba53913981c59d5be"
+        },
+        {
+          "path": "sounds/game/maplestory_low.ogg",
+          "sha256": "2ca6ce6c075bf9bb69c7d8cdb8a459f5214b6958775dfc7030eeb03110b21bf5"
+        },
+        {
+          "path": "sounds/game/maplestory_med.ogg",
+          "sha256": "76504f19cc39ffd054e043e70a59e4e2a5942d7278374fb0612f09b6aa72e6fa"
+        },
+        {
+          "path": "sounds/game/metalgear_solid_high.ogg",
+          "sha256": "777a7fd9f0f2579c148708c46155d0b5d2bd7cedab29c9e6ed26ebc352fd21b0"
+        },
+        {
+          "path": "sounds/game/metalgear_solid_low.ogg",
+          "sha256": "6c0b4ceeda14e01ae32e95a0c74d4f5b1a851c4763edec6cbe106eb8c3ad0594"
+        },
+        {
+          "path": "sounds/game/metalgear_solid_med.ogg",
+          "sha256": "1c7abfff81b73c6a1f8c052c636b55a5a204071c024e30ae30abc2cd852637ac"
+        },
+        {
+          "path": "sounds/game/minecraft_high.ogg",
+          "sha256": "89797ab9368b810e1fd4a25b4d91cdce352fa36e94640001bfd31d6d852aaedd"
+        },
+        {
+          "path": "sounds/game/minecraft_low.ogg",
+          "sha256": "fe594a14bb836971f5280283b146cec2af74a155428ebb9c761d6b61cd2f0cb0"
+        },
+        {
+          "path": "sounds/game/minecraft_med.ogg",
+          "sha256": "1baf521bb37819427c4451907eef185de7b703145c000724d5fca724ccdef1bb"
+        },
+        {
+          "path": "sounds/game/modern_warfare_2_high.ogg",
+          "sha256": "5cfaf75a099860d437047fe12712cae99b8faad4a2a1a6c24c3715682d86fe82"
+        },
+        {
+          "path": "sounds/game/modern_warfare_2_low.ogg",
+          "sha256": "45945adf72f54958f35098d38bee0618d59653d72ef0c4a3071d5d5bf670392c"
+        },
+        {
+          "path": "sounds/game/modern_warfare_2_med.ogg",
+          "sha256": "c79a2709a93d45db9152f5b30659ece2a0f2e01a2248d7f439ea26b093fd5343"
+        },
+        {
+          "path": "sounds/game/morrowind_high.ogg",
+          "sha256": "a5aad49dc4bc5d6ed0f318fa23e056b97ad6a3db4677016911c519585375984a"
+        },
+        {
+          "path": "sounds/game/morrowind_low.ogg",
+          "sha256": "5f5d47cd96d449781792f621bd059c54019f2896c805169530083a90b76927d9"
+        },
+        {
+          "path": "sounds/game/morrowind_med.ogg",
+          "sha256": "bb1cc3f4fc5a6bbf77b101645596ea4715607180a604da0ad4266c222619e716"
+        },
+        {
+          "path": "sounds/game/old_school_runescape_high.ogg",
+          "sha256": "e603763665779afff4ff18843585bf209cfb5e0f23ce2c2b8fcb16cb9dfe7470"
+        },
+        {
+          "path": "sounds/game/old_school_runescape_low.ogg",
+          "sha256": "d8f9750938d356d4ef2fd9389b28c1a87e2690ed95d7821348b452d8a1eddf75"
+        },
+        {
+          "path": "sounds/game/old_school_runescape_med.ogg",
+          "sha256": "27edde59c8454b1bd2d959368150d26bd1e0c14fa3a693769b402e76070b6c3f"
+        },
+        {
+          "path": "sounds/game/palworld_high.ogg",
+          "sha256": "626018abbf5e2177e40bf7f6d50cfe47fdcd501543fe881d6e5c6b933c857f9d"
+        },
+        {
+          "path": "sounds/game/palworld_low.ogg",
+          "sha256": "cbbf1ac15f736240538b2421dae22972815ab908cde6049597fd8fac6602a1b2"
+        },
+        {
+          "path": "sounds/game/palworld_med.ogg",
+          "sha256": "31cad81117fc3cc41dfc4ce4f69ff51107f6d62fbbe86696d600532ca5d5636c"
+        },
+        {
+          "path": "sounds/game/path_of_exile_high.ogg",
+          "sha256": "32a840a8e1bfcb5b4133404e82332d6568a3eddc566a3ac11bc40bd2aa0ef6c7"
+        },
+        {
+          "path": "sounds/game/path_of_exile_low.ogg",
+          "sha256": "bbb056257908bc705a6198180e1190dea627856b8451e278545fdbb28a7784f6"
+        },
+        {
+          "path": "sounds/game/path_of_exile_med.ogg",
+          "sha256": "633dc874f28c808225b631b7db4f4004c8f0aa9a2d5bedb47fec000d02f8dc0e"
+        },
+        {
+          "path": "sounds/game/pokemon_high.ogg",
+          "sha256": "81dbf30b22183204a7df94b785572592d33ff326dcb0fa8aed17448cb140de1f"
+        },
+        {
+          "path": "sounds/game/pokemon_low.ogg",
+          "sha256": "3e95a0c46bb737e4e38bc4002166adec41a8814868e6414736a4bf69e8e70c67"
+        },
+        {
+          "path": "sounds/game/pokemon_med.ogg",
+          "sha256": "501d57a04b7bcfcad75140d3d52bf9cd2adf04ea9283b6cb88eff07a4b33285e"
+        },
+        {
+          "path": "sounds/game/ragnarok_online_high.ogg",
+          "sha256": "1078ce90b043b2cacfaceea48e5e47514a3ffec08bd9253136f48b85124b9e53"
+        },
+        {
+          "path": "sounds/game/ragnarok_online_low.ogg",
+          "sha256": "4c0eafb1b7d1cb68b721e54cca7f4b385ba0ba958e72fabb3403c204e1535635"
+        },
+        {
+          "path": "sounds/game/ragnarok_online_med.ogg",
+          "sha256": "fbbc1840501de5483757b1642227659136f99c1d832e1af8efcfc709d96c975d"
+        },
+        {
+          "path": "sounds/game/shining_force_2_high.ogg",
+          "sha256": "75a8a15f181a2cb13d416bad8b9334102d3fa35020d7d2d0da3a1bd9d656ce3b"
+        },
+        {
+          "path": "sounds/game/shining_force_2_low.ogg",
+          "sha256": "1cf396ba56ef0159f01362d7d8597d0aab983cbce3e2b279ea69af9382d9e33d"
+        },
+        {
+          "path": "sounds/game/shining_force_2_med.ogg",
+          "sha256": "578db472cbfaaac331b465a44deab8edc1bee7747d779851caa18759226aff82"
+        },
+        {
+          "path": "sounds/game/shining_force_3-10_high.ogg",
+          "sha256": "483c1296b7c1c19e9d43e32137a8f80a3d4ee609e4ce3d53556d6c6417b3c876"
+        },
+        {
+          "path": "sounds/game/shining_force_3-10_low.ogg",
+          "sha256": "7c7e3581d068f09ee64c1a0912f1ff3002ebedb83596b7c6f20df2c04a67178f"
+        },
+        {
+          "path": "sounds/game/shining_force_3-10_med.ogg",
+          "sha256": "02476cff934b73a7928188f4c2bcba47cbd164d3f5cf6beff771853bbbc109bd"
+        },
+        {
+          "path": "sounds/game/shining_force_3-11_high.ogg",
+          "sha256": "18991d3b1824950a347782e0278bff3e2b655bd483ba009d87fa8f17239de928"
+        },
+        {
+          "path": "sounds/game/shining_force_3-11_low.ogg",
+          "sha256": "b523b7f5f51d9eb4c08eb66c087dcadd37a5befb11c3ddc560dcb04d34c5027f"
+        },
+        {
+          "path": "sounds/game/shining_force_3-11_med.ogg",
+          "sha256": "22aa84a4aaa27371406458c194a57507f812336410a4c3c8de7edfbbf6eacfa5"
+        },
+        {
+          "path": "sounds/game/shining_force_3-1_high.ogg",
+          "sha256": "57a6a0a9800e19145d05987c35409929d75bd205c9b84b864d6ed8e66be8817c"
+        },
+        {
+          "path": "sounds/game/shining_force_3-1_low.ogg",
+          "sha256": "fe842f0e980d1d857dcb769bfb7b0ca14148ba704d09a09419c8a00f876bb5e2"
+        },
+        {
+          "path": "sounds/game/shining_force_3-1_med.ogg",
+          "sha256": "1011659d0d457033051caf3cf13eb33ca56519d619429bbcf7bf2c1309b61066"
+        },
+        {
+          "path": "sounds/game/shining_force_3-2_high.ogg",
+          "sha256": "5524533c75c2b05f36bf0084195ad089878b8e858bc8d1ed2fecc8ca31d630a1"
+        },
+        {
+          "path": "sounds/game/shining_force_3-2_low.ogg",
+          "sha256": "25515e373285366a90fab9b43f86eb3ed783bfdc0066e5ae40210f271bfbc5b5"
+        },
+        {
+          "path": "sounds/game/shining_force_3-2_med.ogg",
+          "sha256": "24901e021935ada4a58606011bb9a6690f8d8316ac4c403f9abcd0e230b4f67e"
+        },
+        {
+          "path": "sounds/game/shining_force_3-3_high.ogg",
+          "sha256": "d1c698b7a045f08629e10632de291ebf84a1fc00188384c9f3757823a60a65e8"
+        },
+        {
+          "path": "sounds/game/shining_force_3-3_low.ogg",
+          "sha256": "50597c4ea3b377da2e2d8e82b4fb99f37510d0500234403f8d8b4ee81d3459fc"
+        },
+        {
+          "path": "sounds/game/shining_force_3-3_med.ogg",
+          "sha256": "3fbc29102b1aa4f4203f92e0ad87eae1ffb4fc40d17f74954e880a032e73a8a4"
+        },
+        {
+          "path": "sounds/game/shining_force_3-4_high.ogg",
+          "sha256": "d0e2742dc0e3d46d59db816650ea5f08f37b7c6ccc6c694106c31d26548d51e3"
+        },
+        {
+          "path": "sounds/game/shining_force_3-4_low.ogg",
+          "sha256": "4317e790f551553ff18361e7b6d4ee16cb3219ffc2417538a62844d7f0efe6b6"
+        },
+        {
+          "path": "sounds/game/shining_force_3-4_med.ogg",
+          "sha256": "2eca9a35f9f6dafe8695988aa2d8b680e0a481839526d2fcc85526e31b98c340"
+        },
+        {
+          "path": "sounds/game/shining_force_3-5_high.ogg",
+          "sha256": "f634f3c8b39aacc464e340680a4e73fdab2a56757d7e042e2ccfa32488107984"
+        },
+        {
+          "path": "sounds/game/shining_force_3-5_low.ogg",
+          "sha256": "7d47eee2849ada5314fb307bb822980bb64b52285df7877fff14b142ac1e4180"
+        },
+        {
+          "path": "sounds/game/shining_force_3-5_med.ogg",
+          "sha256": "a8d98b0b7c2356515c3eb2d617e4132addb3aa71eb418634cd6757e2af1d8551"
+        },
+        {
+          "path": "sounds/game/shining_force_3-6_high.ogg",
+          "sha256": "c89ac3435d42f7022b7d9044eb512c0e24e5e3e7299f8e621675425f3983ef6d"
+        },
+        {
+          "path": "sounds/game/shining_force_3-6_low.ogg",
+          "sha256": "a37dbc3b12da9ac8c4132cd71a071db6faf6a8261b41865da83d1a99cae49fd8"
+        },
+        {
+          "path": "sounds/game/shining_force_3-6_med.ogg",
+          "sha256": "85eb378adf43129ebb0082d554ded90b5c9a94367374fad58538315825de2a16"
+        },
+        {
+          "path": "sounds/game/shining_force_3-7_high.ogg",
+          "sha256": "c75dddb54898e13f97c7061fa46d3a455248c64076f79606d8f47c71a5100639"
+        },
+        {
+          "path": "sounds/game/shining_force_3-7_low.ogg",
+          "sha256": "b0ad68f986f622eadddbdf96ddc859d5e396d2c7b0c6ea9a2f0d83e7932008b6"
+        },
+        {
+          "path": "sounds/game/shining_force_3-7_med.ogg",
+          "sha256": "e0252ecb922f1f4ef0131a5fb7666d79a5ca12ac6cc99a180826fd4935d8786f"
+        },
+        {
+          "path": "sounds/game/shining_force_3-8_high.ogg",
+          "sha256": "f9ab99ef6133b56686beb9c8f3b26ffb5907e0cb46bf0c4e6c6709d017afec0e"
+        },
+        {
+          "path": "sounds/game/shining_force_3-8_low.ogg",
+          "sha256": "43a431889e336fd70d5a7ae340d77d927c53ff41f98c3481b2fe427acf7c6808"
+        },
+        {
+          "path": "sounds/game/shining_force_3-8_med.ogg",
+          "sha256": "1097252de98cb813d093784be1adcf324fca24de84e0c0dcc255f24e71a3ecfa"
+        },
+        {
+          "path": "sounds/game/shining_force_3-9_high.ogg",
+          "sha256": "847c30a1915495cbfa94fcb82800a571c0b80d4e5a9953cd47c25fdcfcb2fee1"
+        },
+        {
+          "path": "sounds/game/shining_force_3-9_low.ogg",
+          "sha256": "208ae734e6d845e1e5a06dbdfb0847c59575331b9e65f97861c3cae637bc9166"
+        },
+        {
+          "path": "sounds/game/shining_force_3-9_med.ogg",
+          "sha256": "b0fca612620ed131a0adb4d8b8cbac8b69eecb595953070917d308a84c1a69e0"
+        },
+        {
+          "path": "sounds/game/skyrim_high.ogg",
+          "sha256": "1fe05235a871ff48a55b12b53b1cbe59311023f355a90302476685e0e3bbf991"
+        },
+        {
+          "path": "sounds/game/skyrim_low.ogg",
+          "sha256": "e2c2989a4ad0134677a1434d2e4db10923a11303022c3807d9fa10adf8054c05"
+        },
+        {
+          "path": "sounds/game/skyrim_med.ogg",
+          "sha256": "6bb01b59de130783d3ba83a89dec4a43815174db5f34697500d3cb5488068e40"
+        },
+        {
+          "path": "sounds/game/sonic_the_hedgehog_high.ogg",
+          "sha256": "a3518de067f310c14aad10193c816c38cb7d4cfaf6e6db17fa2e0beceafcdda2"
+        },
+        {
+          "path": "sounds/game/sonic_the_hedgehog_low.ogg",
+          "sha256": "ccaebefa99c822fdae3242b459c545f68adc41fadcb9c477ea8b5b369b344107"
+        },
+        {
+          "path": "sounds/game/sonic_the_hedgehog_med.ogg",
+          "sha256": "8b1b4270f42f3e34679d0c256f727804f62d2c3babc7a4943cd44950d11f25f0"
+        },
+        {
+          "path": "sounds/game/spyro_the_dragon_high.ogg",
+          "sha256": "9ba31928485e6582ba40cfdfc808b8c471a464f6d8dcb416e99a8eba31566aaa"
+        },
+        {
+          "path": "sounds/game/spyro_the_dragon_low.ogg",
+          "sha256": "84e39cbafc2c6a2721aa13b5335a3e4d6e6457bf77c72837853b775ba1bc61a7"
+        },
+        {
+          "path": "sounds/game/spyro_the_dragon_med.ogg",
+          "sha256": "5bafad4783a57d40d990d200c451bc06e1ffc990487cf1ac3a2f5bc284636b93"
+        },
+        {
+          "path": "sounds/game/super_mario_bros_3_high.ogg",
+          "sha256": "067a7c4609fcbc1a21fc6250b7eb35216a9ce2a085225cb1d6618058091471d5"
+        },
+        {
+          "path": "sounds/game/super_mario_bros_3_low.ogg",
+          "sha256": "724a96b0128bf33a07149c42bcb3a965ad8339b52b6753d8221322eba4f6b58c"
+        },
+        {
+          "path": "sounds/game/super_mario_bros_3_med.ogg",
+          "sha256": "73b226ba12975e12692a77a3b9ec7b82ab40cebf9efd37c1549a241b464bd04c"
+        },
+        {
+          "path": "sounds/game/warcraft_3-2_high.ogg",
+          "sha256": "0b2b9375bc481295c13470c0383a7307c731ec2e659e55fd85852cad1a414618"
+        },
+        {
+          "path": "sounds/game/warcraft_3-2_low.ogg",
+          "sha256": "4a91dfa86eba35b164b1cba30a8fb61026581488dde78894f958fa1c0a62f9a5"
+        },
+        {
+          "path": "sounds/game/warcraft_3-2_med.ogg",
+          "sha256": "f8c32a5c4ce2f5f79e4c6577d787e1ef7da700f91874eb6fc06f7b04153bdfda"
+        },
+        {
+          "path": "sounds/game/warcraft_3-3_high.ogg",
+          "sha256": "a56799fa4bd05e03d1ddd6ab1c58025b70208b36cfead8abe596b9b125b77f10"
+        },
+        {
+          "path": "sounds/game/warcraft_3-3_low.ogg",
+          "sha256": "abbc66ff29ca4a52308e4a43600c495c4adf11e533b0bff30281af91eeb1872a"
+        },
+        {
+          "path": "sounds/game/warcraft_3-3_med.ogg",
+          "sha256": "2c1427d67673795eea694beb9ef4e6cf36cd5ef4c1aa9efee8717ae19121fb87"
+        },
+        {
+          "path": "sounds/game/warcraft_3_high.ogg",
+          "sha256": "70e5093ae17836d6ab282bc42ab6a11860826a4c0152741401f79c9dde545bb3"
+        },
+        {
+          "path": "sounds/game/warcraft_3_low.ogg",
+          "sha256": "ee0b1c43f7c46f2660cec9af9c1fdae5846a1d7f5fe6bb5b01d34b56a308b6c5"
+        },
+        {
+          "path": "sounds/game/warcraft_3_med.ogg",
+          "sha256": "fccc91c0da00b6f101315134319eece16c7ef95066acbe532413a9aa8a744219"
+        },
+        {
+          "path": "sounds/game/wc3_music_alliance_battle_march_high.ogg",
+          "sha256": "ab39977fd52c3365686905d25c87196acae406d86e0de07d18999122ae387372"
+        },
+        {
+          "path": "sounds/game/wc3_music_alliance_battle_march_low.ogg",
+          "sha256": "4e09dc1eee03cb4ca6b0b60ec26eb5ed8f829fbd742cdc89efd66ae51b150763"
+        },
+        {
+          "path": "sounds/game/wc3_music_alliance_battle_march_med.ogg",
+          "sha256": "a30fcbb97676147600625ae678cf97ef3e663b4451e5d029d77e335145f2f82a"
+        },
+        {
+          "path": "sounds/game/wc3_music_arthas_theme_high.ogg",
+          "sha256": "1947b08347d9b1afa09c7d3793716a7d346ec33556b9ecefc7ae75fe7bec0b9b"
+        },
+        {
+          "path": "sounds/game/wc3_music_arthas_theme_low.ogg",
+          "sha256": "131e976cf9aa3f6f57bcf4feab9f833cebc4573596e3c2b9faa04e8524e624d2"
+        },
+        {
+          "path": "sounds/game/wc3_music_arthas_theme_med.ogg",
+          "sha256": "373a97a34ce756b0655fde7bec848ffa9f0f45fd8a52e3c6fdf9d18e142553d2"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_a_high.ogg",
+          "sha256": "8be955b6ec405345a5080a3c4521232d410c2830b4fc03f8a12328f0e71c8ddd"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_a_low.ogg",
+          "sha256": "39334e61ca71a40a0952a5f1079d01e6e4f97c156b2ad8cfb8da56d3420034fc"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_a_med.ogg",
+          "sha256": "e4c644cc5f919f7477c1b2456a85fd1dd0c53a2740c804671416cc360cac2e34"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_b_high.ogg",
+          "sha256": "94dc12f29facf88b1fc3bf27705216e2216c020dda3a75bded4838800ae4fe2e"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_b_low.ogg",
+          "sha256": "7664d89b60943ebf4d76677db55cdca95e6c3fafc7a9f21d8327cf460be22c44"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_b_med.ogg",
+          "sha256": "1b84e91998e7b276c46c1e7a4f3c9c247835cbec3e168e02b8ded4385a5f36c6"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_a_high.ogg",
+          "sha256": "f83cc5f9947a31c75432e410dda5e8984d997e36473df66dbcc2be69b487b933"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_a_low.ogg",
+          "sha256": "68fb320c899416ad4d0e41b2b894ed402d7edee80cba7f28c4ef0519046a6cc2"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_a_med.ogg",
+          "sha256": "7860f3bc15c1abdc3ff03819aa0de459af34b4e26ab2a4812d7e675966b0f816"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_b_high.ogg",
+          "sha256": "55a2d5a76f952563364c4bee9938a17d46ba0aedbc7723455d361c9cd2d779e0"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_b_low.ogg",
+          "sha256": "b15937ae841beb898950f34344d54010adbf22220a75e09bba338a2a2b44effa"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_b_med.ogg",
+          "sha256": "0e21e19f0b2f94eb9d384b3b3e1723ebd7b78969773adc3d7d45a649119635b5"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_c_high.ogg",
+          "sha256": "b750ee8f338a992bba7a1e1772032f2df600af1912c7f223150efe56db031c59"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_c_low.ogg",
+          "sha256": "dd2a067a7740abda6cf63f21e5a99d2621017cab7f9b1b69eab829eca9beebd7"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_c_med.ogg",
+          "sha256": "2143bca6150b47829ed6505b38738bd944232a21e181ff1745d92b1f09c480a5"
+        },
+        {
+          "path": "sounds/game/wc3_music_blood_elf_theme_high.ogg",
+          "sha256": "89138184702c739c6fce4ea642f40dd6cb56387db7bd7462c74baf2241b814a0"
+        },
+        {
+          "path": "sounds/game/wc3_music_blood_elf_theme_low.ogg",
+          "sha256": "f063bb807a3e121b4da3dc84af84540f113d89c4ab3397a1ad44cf3900c0a936"
+        },
+        {
+          "path": "sounds/game/wc3_music_blood_elf_theme_med.ogg",
+          "sha256": "d69aae43e12ef28e2f6dd742d68bcdc61ec4867cd31f1e94396338d052a19c1e"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_1_high.ogg",
+          "sha256": "285d47f01044dcf8ff64b2993991538f2e0c64c667be0baf3d6b5bdc2a7a36ec"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_1_low.ogg",
+          "sha256": "c7edc43d3f98be5c34391601868e9c38f15b3e8e1de4ce523345d7ecabc4a07e"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_1_med.ogg",
+          "sha256": "747bb10805ac47cc5e5958b50221169fc6722ff4a3162706631b55804e7692f5"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_2_high.ogg",
+          "sha256": "58ba5b514bdcd2080b1e94e410397ce164483f9580c3abdaec28a137a76f3df3"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_2_low.ogg",
+          "sha256": "d97e7b34651b7c50e55c300a8efa279d0067ee58c84b56b9e99f873dc742915a"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_2_med.ogg",
+          "sha256": "5ed483cb17f529b82cc0b03e877e7350977bb73c2e675d696e46ba3f56ac4457"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_3_high.ogg",
+          "sha256": "47553d5f544d121127338e8d7ecccb42bfa42c62d470fcdbc0775fd90890ce16"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_3_low.ogg",
+          "sha256": "4f08781ecc5bc1a8553c2740854af7ed25d79ca7fe0f68eeec7f35f4b3fece76"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_3_med.ogg",
+          "sha256": "7869f7c07bc7976629dfe8781d4391d2125dbb545eabeea8a7ee44a5fc24db99"
+        },
+        {
+          "path": "sounds/game/wc3_music_dark_victory_high.ogg",
+          "sha256": "ef56fe1ae47bf0f3bafaf13ca9c83bbb1df31a3bd14daa0ebb053bd4e0baa43e"
+        },
+        {
+          "path": "sounds/game/wc3_music_dark_victory_low.ogg",
+          "sha256": "682cb229998b46eba53037da4528a75f875e2d614cbd6bf73cc732bfe3d4b5e0"
+        },
+        {
+          "path": "sounds/game/wc3_music_dark_victory_med.ogg",
+          "sha256": "d8af8463f41d01affe451e817f601daa74480366da0a187d8f6f83a62ead81e2"
+        },
+        {
+          "path": "sounds/game/wc3_music_doom_high.ogg",
+          "sha256": "1c4a951938d203e9fd02f292f4b4f82dce0718c0c6723a9c1c85db301b887edd"
+        },
+        {
+          "path": "sounds/game/wc3_music_doom_low.ogg",
+          "sha256": "0fdd14d9be3f95998ff824c1a62b6e322b95007ef782b3029634b8572e761a8a"
+        },
+        {
+          "path": "sounds/game/wc3_music_doom_med.ogg",
+          "sha256": "e8b0825e26cc4600855e32f012d2461bf704e6e9302c92ea326265de9180af57"
+        },
+        {
+          "path": "sounds/game/wc3_music_frozen_throne_main_theme_high.ogg",
+          "sha256": "0e8b914b3df201842d021ea91ffdde591138377694382461feb70bbba2e46f93"
+        },
+        {
+          "path": "sounds/game/wc3_music_frozen_throne_main_theme_low.ogg",
+          "sha256": "b9d810d1a38d0cc6912a3199d1fdf5b9263eb543b8b2610a470b03f7b78f9732"
+        },
+        {
+          "path": "sounds/game/wc3_music_frozen_throne_main_theme_med.ogg",
+          "sha256": "c4d82968b237665ad18e412303f24415bf8f15b74c9f68edd413b61709c47f52"
+        },
+        {
+          "path": "sounds/game/wc3_music_heroic_victory_high.ogg",
+          "sha256": "7ec51a9176a2e0bb19a3ee8612709ca03f2bba3f2bcb12b7b58e7c669f36620c"
+        },
+        {
+          "path": "sounds/game/wc3_music_heroic_victory_low.ogg",
+          "sha256": "b390c295875cf2653b9b1b1f618690ad260ca803d9d7408cb4770437f6092381"
+        },
+        {
+          "path": "sounds/game/wc3_music_heroic_victory_med.ogg",
+          "sha256": "4fbe1f53098f85723d56f0672f79b894d8dcef0e104453d520c0ca01b9031e8a"
+        },
+        {
+          "path": "sounds/game/wc3_music_human_theme_high.ogg",
+          "sha256": "2494e5fffd1c58cb72c607e01012c9f0b10ada910180dd6e8c4b99290c5c82c7"
+        },
+        {
+          "path": "sounds/game/wc3_music_human_theme_low.ogg",
+          "sha256": "877040352feb21ae1bc39d6310c685806c1a1caf8e192ef4709075a816b5de5b"
+        },
+        {
+          "path": "sounds/game/wc3_music_human_theme_med.ogg",
+          "sha256": "60f6d36af4e8b908c31d559e0773c6210f3be8db1816e296c2d7502001e33ff6"
+        },
+        {
+          "path": "sounds/game/wc3_music_illidans_theme_high.ogg",
+          "sha256": "0fccfbfe6e673a1c80d5fcfc240fba7d71af79de116447ee4b99404c11840c75"
+        },
+        {
+          "path": "sounds/game/wc3_music_illidans_theme_low.ogg",
+          "sha256": "4b69bde2d4e784d6219f398131aeb7830c216a805f02ba5d10163c2139c6033a"
+        },
+        {
+          "path": "sounds/game/wc3_music_illidans_theme_med.ogg",
+          "sha256": "d95b9e4c8bb191cd0ad50a5c969a1af4ce5033894ced4bb8ca31c2457b85853c"
+        },
+        {
+          "path": "sounds/game/wc3_music_lich_king_theme_high.ogg",
+          "sha256": "42a950316517ad2f2672576236a05b85f5ea65a39495f69ab989b25521626aaf"
+        },
+        {
+          "path": "sounds/game/wc3_music_lich_king_theme_low.ogg",
+          "sha256": "c4a2eb95824b6052fb903c469f774b17a033174a50780278c1174bc772db120e"
+        },
+        {
+          "path": "sounds/game/wc3_music_lich_king_theme_med.ogg",
+          "sha256": "7d8010aa64f29d567398eee2ed7adeb9451dbdd0b6df4270a17423fa54e3e034"
+        },
+        {
+          "path": "sounds/game/wc3_music_main_theme_high.ogg",
+          "sha256": "4f29b8e420a59fffff83e93178e7e93307820f1476b263a0d9466d548c5b651d"
+        },
+        {
+          "path": "sounds/game/wc3_music_main_theme_low.ogg",
+          "sha256": "16b20c2a0a122f5823a1923d5db51df32d4d6c34b5d1e328b81fd19629b8d4c8"
+        },
+        {
+          "path": "sounds/game/wc3_music_main_theme_med.ogg",
+          "sha256": "85196350b0e371eb82de7fc11bfbb14ad8fe4568a8f1ed6d75742ede7f8ffcd2"
+        },
+        {
+          "path": "sounds/game/wc3_music_pursuit_theme_high.ogg",
+          "sha256": "5b22573d254d22863a5048c6eef4b1003a705e619637e7b7a2c6e17a795fdd57"
+        },
+        {
+          "path": "sounds/game/wc3_music_pursuit_theme_low.ogg",
+          "sha256": "4e765e501040d955215292f73ca04dab1bb000d0d9792b8a509bd2826be862ba"
+        },
+        {
+          "path": "sounds/game/wc3_music_pursuit_theme_med.ogg",
+          "sha256": "745d714d08c4c2b82168d00324dadfac83591ae12a7869c2fbe0fcbd9e24c2c5"
+        },
+        {
+          "path": "sounds/game/wc3_music_tragic_confrontation_high.ogg",
+          "sha256": "46413435848f840f67eedcfaaea7b35a070f28e0cb2e61da9f8776ef6d2d4ad3"
+        },
+        {
+          "path": "sounds/game/wc3_music_tragic_confrontation_low.ogg",
+          "sha256": "e68c893bde13532d73b9e6c94cf2504792407b9ee24b04532cdf75ba0df8529f"
+        },
+        {
+          "path": "sounds/game/wc3_music_tragic_confrontation_med.ogg",
+          "sha256": "d458c65541e181fa2ae7a842bc63ab27431dfa7b19550156780415b9b9295c31"
+        },
+        {
+          "path": "sounds/game/witcher_3-1_high.ogg",
+          "sha256": "fd7b4078dd040718b68ab5d9356354c3f0aca320331e67e69c8963938e279bb8"
+        },
+        {
+          "path": "sounds/game/witcher_3-1_low.ogg",
+          "sha256": "1f1b7656391d4574d7a76342b57916d54ce79f58b60acc2355479a2408d690ed"
+        },
+        {
+          "path": "sounds/game/witcher_3-1_med.ogg",
+          "sha256": "14d034ccd07e425398471deec90170b4e01be1eaee6b8d27c0f77b1bcad923db"
+        },
+        {
+          "path": "sounds/game/witcher_3-2_high.ogg",
+          "sha256": "c1eddb976a2c8d5d7ee0c55a3fdab4251371830a1965ccda8355aefcbb494130"
+        },
+        {
+          "path": "sounds/game/witcher_3-2_low.ogg",
+          "sha256": "336ee219c4e1ed489890e5c54d2c1841d7362611e7226c11349ca805f6e3fe71"
+        },
+        {
+          "path": "sounds/game/witcher_3-2_med.ogg",
+          "sha256": "cce9172dc5939bc7a81c627eb1d0459ac1f5bdde6337f9e8411c2d691f9fb99c"
+        },
+        {
+          "path": "sounds/wow_default/achievement_default_high.ogg",
+          "sha256": "2c140771b0bdac71a4782877a0248f0a5359fd01a9a54a31c088f47e9eda4199"
+        },
+        {
+          "path": "sounds/wow_default/achievement_default_low.ogg",
+          "sha256": "fb1368203bf5e76f56567a51a4afb1d2e3db5ff0afaf1cda4a61da34b3a5b3ee"
+        },
+        {
+          "path": "sounds/wow_default/achievement_default_med.ogg",
+          "sha256": "bd6a66c9289b43304809640b6baead9f80d6b7ed6cd8de5215387097de61bc10"
+        },
+        {
+          "path": "sounds/wow_default/battle_pet_level_default_high.ogg",
+          "sha256": "26f83c7b93386ac198b741f3bf46f253dc2d0e9270f847424d85283ca6c63ca7"
+        },
+        {
+          "path": "sounds/wow_default/battle_pet_level_default_low.ogg",
+          "sha256": "71517ad1b769fee6c39878f9c7218c47d469e3176f71d94e842044f25cd04777"
+        },
+        {
+          "path": "sounds/wow_default/battle_pet_level_default_med.ogg",
+          "sha256": "ec7a887f103b916c31473452dd3e270a5d40877b3509aa5a383512bd480b1ed3"
+        },
+        {
+          "path": "sounds/wow_default/honor_default_high.ogg",
+          "sha256": "58df64136b972b3d8e0d281aad5fbfce2a823270789d6f5dff72e66be3c90a17"
+        },
+        {
+          "path": "sounds/wow_default/honor_default_low.ogg",
+          "sha256": "81719e6d6439bbe5a567802b7888906bd59807926555a4c45ad2becd5cc5d11d"
+        },
+        {
+          "path": "sounds/wow_default/honor_default_med.ogg",
+          "sha256": "263388aa29b4b9a3ceb4bba9186d8f7f16ae28564759a9dce781dbbcfd9529d0"
+        },
+        {
+          "path": "sounds/wow_default/level_default_high.ogg",
+          "sha256": "f3096f47f194807805c7c3dd7f3a239a3fa328829fbb6008aa59ddacb8fa84c1"
+        },
+        {
+          "path": "sounds/wow_default/level_default_low.ogg",
+          "sha256": "b1c6333c5942be46f8a0d6ab75e2819d8964668ebc219859cfad03a80a9e7b86"
+        },
+        {
+          "path": "sounds/wow_default/level_default_med.ogg",
+          "sha256": "ce64d4e08c0fd87373f24e6760b2d3c0f8a0e49e662833af449b28b1c5d63d97"
+        },
+        {
+          "path": "sounds/wow_default/post_default_high.ogg",
+          "sha256": "5b1092bf9128ff6715da56526ec95f3eeee9b9a228f4022ad44409ecb7634f5a"
+        },
+        {
+          "path": "sounds/wow_default/post_default_low.ogg",
+          "sha256": "5e076deb588cc77a0c6dbfe04dc2b1ef0159b579c4375ec1787a8fd198b09705"
+        },
+        {
+          "path": "sounds/wow_default/post_default_med.ogg",
+          "sha256": "98e83e43e1f857f92ef5c1fdcafeb6c2b8d0dbd45ce8a30c9dd6a2d955a8e212"
+        },
+        {
+          "path": "sounds/wow_default/quest_accept_default_high.ogg",
+          "sha256": "ab5c1e88025ca6cd1b34eebf6fb47f3b3d92f9f1923d12682e8436fe56cf9f06"
+        },
+        {
+          "path": "sounds/wow_default/quest_accept_default_low.ogg",
+          "sha256": "feaf3042d7d9376b873e1455cabc783dee618650a890afa3df2bb0d27eb8abd0"
+        },
+        {
+          "path": "sounds/wow_default/quest_accept_default_med.ogg",
+          "sha256": "ccbd2d609ee4f732a7e27bb68801e393dbe15ca6b444e2456cf9591ef3af0d7a"
+        },
+        {
+          "path": "sounds/wow_default/quest_default_high.ogg",
+          "sha256": "1ac654333a4cb28402ff2ff74376bce097943b3eeb5488f906bbcb3480a58526"
+        },
+        {
+          "path": "sounds/wow_default/quest_default_low.ogg",
+          "sha256": "b633c38cc464b7374c4bd94647c1d4a7919514852a3adc9db13d0d475793d062"
+        },
+        {
+          "path": "sounds/wow_default/quest_default_med.ogg",
+          "sha256": "2dac6e2495c35230d2b303d6bf70f95846c42f8fc34a008c1662039bb00374a1"
+        },
+        {
+          "path": "sounds/wow_default/renown_default_high.ogg",
+          "sha256": "e0a414724e368b6af12e56c738e498d0d4896d81a1c837aaa5c2dffc93ada22c"
+        },
+        {
+          "path": "sounds/wow_default/renown_default_low.ogg",
+          "sha256": "2658d39192ebf45630d09e7b98c6b0f399ccc78814fa5e35ec669518ca3f3fb3"
+        },
+        {
+          "path": "sounds/wow_default/renown_default_med.ogg",
+          "sha256": "0e451a92984617d9f1a21d930c7734d4b3c2fed3dec14ee89105f84c4cc56983"
+        },
+        {
+          "path": "sounds/wow_default/rep_default_high.ogg",
+          "sha256": "45ff3fd6ab628520d45e3f5bad592c098643d800e47a1fe8d90da7c90d6c6a9d"
+        },
+        {
+          "path": "sounds/wow_default/rep_default_low.ogg",
+          "sha256": "f723eb7971584e1eaf0dbbc8b875d49f96087bceddc7a1673f5a70342326a8aa"
+        },
+        {
+          "path": "sounds/wow_default/rep_default_med.ogg",
+          "sha256": "e6e3cc88afa3676548e6cf56149b9ab5ec3a2c0f30d47406d884916ad25b7d4b"
+        }
+      ]
+    },
+    "forever": {
+      "commit": "95f933b9e70992baa61946b8659e233501e95261",
+      "toc": "BLU_Forever.toc",
+      "metadata": {
+        "Interface": "16001",
+        "X-Wago-ID": "L6JbPd6v",
+        "Version": "v1.1.18",
+        "X-WoWI-ID": "27290",
+        "Title": "|cff05dffaB|r|cffffffffetter|r |cff05dffaL|r|cffffffffevel-|r|cff05dffaU|r|cffffffffp|r|cff05dffa!|r |cffFFD700(Forever)|r",
+        "Notes": "|n|r  |cff05dffa/blu -|r Open options panel",
+        "Author": "DonnieDice",
+        "Category": "RealmGX",
+        "Group": "RealmGX",
+        "RequiredDeps": "RGX-Framework",
+        "X-RGX-Framework-MinVersion": "2.19.0",
+        "DefaultState": "Enabled",
+        "SavedVariables": "BLUForeverDB",
+        "X-Curse-Project-ID": "1712132",
+        "IconTexture": "Interface\\AddOns\\BLU_Forever\\media\\Textures\\icon.tga"
+      },
+      "manifests": {
+        "BLU_Forever.xml": "ebb7a9b83ebbf5dd56472141e19ae14e0c4d1d2fedd100096244c3801eed627b"
+      },
+      "loadOrder": [
+        {
+          "path": "core/core.lua",
+          "sha256": "342b87d58723e0cdec75b86534fc387448ecbb011635b06434e0eb565a6ebadb"
+        },
+        {
+          "path": "core/systems/database.lua",
+          "sha256": "770e89c305cee7124741247d9bed9159c7757828df56f7a7f665b9234239a92b"
+        },
+        {
+          "path": "core/sounds/sounds.lua",
+          "sha256": "135ca1e3f4c7cb636689daecce2a38390ce0c3ee26c211ac714ffbeab2ddc801"
+        },
+        {
+          "path": "core/systems/config.lua",
+          "sha256": "fb86e5d8d381978537880e533aa2dd8b38fc20e2d2c1918f91bd15bd65c9e2fd"
+        },
+        {
+          "path": "core/systems/flavors.lua",
+          "sha256": "432a8b0878c4a2053e81b2d83dfe8e8807520b03ac34a590fe78ada4864baf6d"
+        },
+        {
+          "path": "core/systems/utils.lua",
+          "sha256": "3f4f88fae6e0c1be218282d60b0fd52ea5dbb0c72e11f7fa01d5e2dbd319525e"
+        },
+        {
+          "path": "core/systems/registry.lua",
+          "sha256": "557fcc49d95441594e591abc9ce889311dde56dbca1cda4b7b2266a7866d21b4"
+        },
+        {
+          "path": "core/systems/loader.lua",
+          "sha256": "e12dc5502853cb5da5e92395e4b3a11f020ffea5052140c2fd36835d6bfd27de"
+        },
+        {
+          "path": "core/sounds/internal_sounds.lua",
+          "sha256": "f14599eeec8e2ced269c63d69f7d4ccce40197260a46b5f5e2294de249649a9e"
+        },
+        {
+          "path": "core/sounds/sharedmedia.lua",
+          "sha256": "fe33f18d8280cb1d30a37062a1030ce0827693066cf2391c1afc417997760756"
+        },
+        {
+          "path": "core/sounds/user_sounds.lua",
+          "sha256": "7f5205aeb3c2a261e9305b11223444691323b57c1ec64242c6a3f016eae76ce2"
+        },
+        {
+          "path": "core/sounds/user_sounds_generated.lua",
+          "sha256": "cdc15c1727f7da09025f1f8e33488bdd780a1d3bfcdd65eb92c4137006d56cf0"
+        },
+        {
+          "path": "core/sounds/usersounds.lua",
+          "sha256": "bfe149ec32fe41b50304d6e91b4c4f557c957b268a4b4935f26edf6d1d94994f"
+        },
+        {
+          "path": "Localization/enUS.lua",
+          "sha256": "13f589889c4c4e0e99e76df826dd464167b689a64724bbd73e4d80526584c3cf"
+        },
+        {
+          "path": "core/interface/design.lua",
+          "sha256": "741f4b62326688f2f7f98ac88ac1c0f94d48bd110abfc73bcbdf56784f100502"
+        },
+        {
+          "path": "core/interface/widgets.lua",
+          "sha256": "d224a498640725a57d66635c51ad24f2033e86acf8723ea00d6f048ac8c6a413"
+        },
+        {
+          "path": "core/interface/minimap.lua",
+          "sha256": "c21bd686f583e46e77af4a81cf25f95b7955299bec8c25c5e6a5e5fa028b8b31"
+        },
+        {
+          "path": "core/interface/options/combat.lua",
+          "sha256": "aafef82216e71cfde6f8f54d87fb755823447e6ecb3a9c53ba03b1814f01853c"
+        },
+        {
+          "path": "core/interface/options/tabs.lua",
+          "sha256": "6020221a285e6b3021255e568fc95da09ef83ad7fc046965587735cb86ef372b"
+        },
+        {
+          "path": "core/interface/options/general.lua",
+          "sha256": "50541293cdc2aa93d1865bacc2575754d50be12c64da8b6c069a642d0ce301f8"
+        },
+        {
+          "path": "core/interface/options/hardcore.lua",
+          "sha256": "b9e91b1e8b09920c113cc87956dab4e94a8ac9cf533df973edd50bb208d0c8d3"
+        },
+        {
+          "path": "core/interface/options/profiles.lua",
+          "sha256": "7d17fc3ff619e8cd2bfbb99d01822d4838a757e15b5125bae4e67535b55dccdc"
+        },
+        {
+          "path": "core/interface/options/sounds.lua",
+          "sha256": "7f06fa02552d7ad46daa99ed16bfc0eff8e3434824ca38498cbd6232a08a688f"
+        },
+        {
+          "path": "core/interface/options/sound_panel.lua",
+          "sha256": "c18652fe85f3fa801af22b2f37ab3708b7b3140d2ded73d11e350cb18ed46f98"
+        },
+        {
+          "path": "core/interface/options/main.lua",
+          "sha256": "ebf4f81a611c2d5c367df7da3e5706d7a248c2cb9e644e4cf7a485a51566742e"
+        },
+        {
+          "path": "modules/Quest/Quest.lua",
+          "sha256": "8113c15f5f8f2403d85af128b5535e0816daddbc2f5022fe19b026a1792d57d2"
+        },
+        {
+          "path": "modules/Achievement/Achievement.lua",
+          "sha256": "ad774833276f6c29e472e1cc13b0eb85e431fc4fd9354a024a3243951bd9a07a"
+        },
+        {
+          "path": "modules/Hardcore/Hardcore.lua",
+          "sha256": "853dbf4d42a49131bd2fcd6f67e7c81a0bf7b1732aeefb63f9bb715c5153bc01"
+        },
+        {
+          "path": "modules/Debug/Debug.lua",
+          "sha256": "56d6fde2aa03419774643f1ca8fecdd7e8d83c7c7340b5109e79735203039fcc"
+        },
+        {
+          "path": "modules/Combat/Combat.lua",
+          "sha256": "7c97e7f8bfbdbab138605c34f91ad60120cbfa9a6eaeb10e1242790447809997"
+        },
+        {
+          "path": "modules/LevelUp/LevelUp.lua",
+          "sha256": "0ff6ccd5f2649d238ca107ef390d1f5cf0ca0eb0797d8f4d467c9e77d53e245a"
+        },
+        {
+          "path": "modules/Reputation/Reputation.lua",
+          "sha256": "c7a3f1de4e70cf724059bb4c3c4ccb24ff64efe6045835ffee9de63178629d0d"
+        },
+        {
+          "path": "modules/Honor/Honor.lua",
+          "sha256": "8eb4b3e6c4c2176170153765fc6441bea8f8f8d2f089a0f6992add7f9039a75a"
+        },
+        {
+          "path": "modules/Loot/Loot.lua",
+          "sha256": "b745a17a23663f1708b1578951f18a60634ab4c3953c296403228025cf58a50e"
+        },
+        {
+          "path": "modules/Collectibles/Collectibles.lua",
+          "sha256": "e54d721e2f78d2eee3078322ec8bb86143f2e29c775df786e32d84cba8e74d74"
+        },
+        {
+          "path": "core/commands.lua",
+          "sha256": "b6391864a6668d89d4a55daa4479f7aa06b40d2bd23cec7c1f2b4efd66855507"
+        },
+        {
+          "path": "core/initialization.lua",
+          "sha256": "1a632b6b51353a235f1701b13c6471b600f4eef31e8d823b8492826433548054"
+        }
+      ],
+      "assets": [
+        {
+          "path": "media/Textures/icon.tga",
+          "sha256": "c1a06b6b4ae18562181b7ef484355c762f62771bfc3b2cab3d193e644123082d"
+        },
+        {
+          "path": "media/Textures/logo.png",
+          "sha256": "e76aaf4949a08cf01ff451da67f67d8a5a1838d56dea59a883acdc16a029078a"
+        },
+        {
+          "path": "media/Textures/play.blp",
+          "sha256": "690bd796431609c81a4f53910c225e82360163dc50d3099854e4a18bd6b5d60c"
+        },
+        {
+          "path": "media/Textures/preview.png",
+          "sha256": "56870417a49673e1bc0f15bfea12bef6774baedb3c54eb4e73eb60cb419f7a27"
+        },
+        {
+          "path": "sounds/game/altered_beast_high.ogg",
+          "sha256": "7c219ed459cbe3831f14c6b2965970de95236103ed39c9ce18b2fc222984e854"
+        },
+        {
+          "path": "sounds/game/altered_beast_low.ogg",
+          "sha256": "3627afae4d335031d56f2873ba8d432c40a30bd5084711f3e0d4a2b8dd937e33"
+        },
+        {
+          "path": "sounds/game/altered_beast_med.ogg",
+          "sha256": "fc03d87e9c4c131d06e3e66672137a17e277f942f17250f910a830ce8711a2ca"
+        },
+        {
+          "path": "sounds/game/assassins_creed_high.ogg",
+          "sha256": "c2eb38020e08944e479d5aa6000d605f62c1875f5924020b732f7c144024f402"
+        },
+        {
+          "path": "sounds/game/assassins_creed_low.ogg",
+          "sha256": "202fbc3752d9b3ed940e9c7b46d194510261764042cf0378a015cc2c8fae8f66"
+        },
+        {
+          "path": "sounds/game/assassins_creed_med.ogg",
+          "sha256": "64d01a145fe346da7a838ca53123b319bfb29a42b4be1027014ec9bdb972d93c"
+        },
+        {
+          "path": "sounds/game/castlevania_high.ogg",
+          "sha256": "3ca40e103a4f4b5d9a6807995a1e759001d95a5b98bb07e5329d4a77b0959845"
+        },
+        {
+          "path": "sounds/game/castlevania_low.ogg",
+          "sha256": "502a187ad1e6e96e42c33fb48a1d2e09911f2f3960f262b037ecb326b9b4b99e"
+        },
+        {
+          "path": "sounds/game/castlevania_med.ogg",
+          "sha256": "2b334a0bb6eed243073dd430e930b8ff233e62dd3cb3545fb1099d8db889e812"
+        },
+        {
+          "path": "sounds/game/diablo_2_high.ogg",
+          "sha256": "19d08d0a8c224cd73269f036e5d89520f2eaf26c57332f6178cc889f6cb5f346"
+        },
+        {
+          "path": "sounds/game/diablo_2_low.ogg",
+          "sha256": "b03d54b2286dd91f703ea247b0a87469311fb4f739ee2f836368d550f6f96a5b"
+        },
+        {
+          "path": "sounds/game/diablo_2_med.ogg",
+          "sha256": "745e48bc43d5db128b6edca50adea20fdc74a9b818c22d95ffc5ac6b6121f02c"
+        },
+        {
+          "path": "sounds/game/dota_2_high.ogg",
+          "sha256": "75506ff55f54bd80aad93112fbfe5b42a36f61c15ea4de067c06c97a156a9d42"
+        },
+        {
+          "path": "sounds/game/dota_2_low.ogg",
+          "sha256": "ae28750b69d6cb33aa5822497c3e1267755edcf88db8c93ce6409086b6d09466"
+        },
+        {
+          "path": "sounds/game/dota_2_med.ogg",
+          "sha256": "16758200ea7a572a1e1deac4ee0d648ca4516a4286b3694fcfedb0f38b44ee06"
+        },
+        {
+          "path": "sounds/game/dragon_quest_high.ogg",
+          "sha256": "7bcf16c0c2113b518602ba7bbca4ffaa2a7d30ba14461dacc34e1a442cf870b7"
+        },
+        {
+          "path": "sounds/game/dragon_quest_low.ogg",
+          "sha256": "9696e0beb8043510eac049b3c0a8029039cdf5cb4711e72c0d1d8a35a4276321"
+        },
+        {
+          "path": "sounds/game/dragon_quest_med.ogg",
+          "sha256": "fe293ffbcfa5f7156e44b4a02cb56ac18b9ff5a99e0d9633c01eb50ab02f2a85"
+        },
+        {
+          "path": "sounds/game/elden_ring-1_high.ogg",
+          "sha256": "e447037bdef1807edfe63096e65420debd61e3961fa6fa068baafcaff8edc378"
+        },
+        {
+          "path": "sounds/game/elden_ring-1_low.ogg",
+          "sha256": "89eb315cbd919d783def9fb0b3247cad802f85576764cf82e95611dcbfad1bd8"
+        },
+        {
+          "path": "sounds/game/elden_ring-1_med.ogg",
+          "sha256": "23e6f7df61a2b081bea09782f4d5c73eb9039d4e60fb0af964401d5b27929e79"
+        },
+        {
+          "path": "sounds/game/elden_ring-2_high.ogg",
+          "sha256": "84fee0e29dfc8559f6092e4be7da8fa545da1f012d85429de89199f504dd698d"
+        },
+        {
+          "path": "sounds/game/elden_ring-2_low.ogg",
+          "sha256": "059a959ce8b22f541573e982b44f8d42339fb43f675386ee9f494cab375db68c"
+        },
+        {
+          "path": "sounds/game/elden_ring-2_med.ogg",
+          "sha256": "dce9b9244fe9e80f4513b530f9e152c452f5dc7e26bf87e9e1d5e3d90cb722bf"
+        },
+        {
+          "path": "sounds/game/elden_ring-3_high.ogg",
+          "sha256": "ec982ae8e2758237b52c2d10f930f8219d91871dc212421a843fd90f0cecbe54"
+        },
+        {
+          "path": "sounds/game/elden_ring-3_low.ogg",
+          "sha256": "6a2277c37d4fb7561be911b7831a230f8ec9930d21c6f2d56f92132b13410be7"
+        },
+        {
+          "path": "sounds/game/elden_ring-3_med.ogg",
+          "sha256": "b8cc6b76366a915529b915f1291d4f38aab9490cfff6886ea84a1499b82f0fdd"
+        },
+        {
+          "path": "sounds/game/elden_ring-4_high.ogg",
+          "sha256": "5c6180bbc4a3d6cdacba65a7d8d9e1ded0e571d16a28379a20e3169edb468563"
+        },
+        {
+          "path": "sounds/game/elden_ring-4_low.ogg",
+          "sha256": "b99ec18db0ebf27e485da552c24d2c5679c42d8e2fc1d96c98252d18a6d6b3f2"
+        },
+        {
+          "path": "sounds/game/elden_ring-4_med.ogg",
+          "sha256": "732d704d96cca4d9c3cdd165cd51748257ebb65a8aaf7cbf0c7854e7f36a4ab2"
+        },
+        {
+          "path": "sounds/game/elden_ring-5_high.ogg",
+          "sha256": "38c170fe87c90ebd8e110424f5a7df5b0371655f6bdad12b9eb4a431fa999e1c"
+        },
+        {
+          "path": "sounds/game/elden_ring-5_low.ogg",
+          "sha256": "1f3d3bdf5e54fbd6ff31353d483d25a0b77bd0bc21d72d0e30205d0ddd37df86"
+        },
+        {
+          "path": "sounds/game/elden_ring-5_med.ogg",
+          "sha256": "dd34ea9c68f8781ffbbf2647240b279f24afe63caa4a2d5ad6e83bb1aea02ea5"
+        },
+        {
+          "path": "sounds/game/elden_ring-6_high.ogg",
+          "sha256": "7c59dbc1aedcd2d6516474c9170b03bf203bc49a6655ea0ff378510bc1e3dc62"
+        },
+        {
+          "path": "sounds/game/elden_ring-6_low.ogg",
+          "sha256": "8958e96be4d39ebd5ac463b9e807ebffca0ed087bf848d1827646acc54f99aa5"
+        },
+        {
+          "path": "sounds/game/elden_ring-6_med.ogg",
+          "sha256": "c82e65cc830c38943f55494f8083b1d1d49ce94ae4e09f932cfd8a47cfa4395c"
+        },
+        {
+          "path": "sounds/game/everquest_high.ogg",
+          "sha256": "00814bdbd2631de7ace1e2811567b4c0931216d9ac2375112817f9a2ae932739"
+        },
+        {
+          "path": "sounds/game/everquest_low.ogg",
+          "sha256": "70a63ae9e390bb10dcfcaa901e6bf8947dbc9514241fbe820bb0010810793bbe"
+        },
+        {
+          "path": "sounds/game/everquest_med.ogg",
+          "sha256": "4e9ee12ff92ee2d71d69c02966f6973b78438deb2cc88a94c0b6607f5665e3ea"
+        },
+        {
+          "path": "sounds/game/fallout_3_high.ogg",
+          "sha256": "d108c412a3c44f880fb251e2751f09fe13f386dd5810ebebf5f98c04aada7dac"
+        },
+        {
+          "path": "sounds/game/fallout_3_low.ogg",
+          "sha256": "efe12713ba5276f129e3306bb20288d533a93a50ea0934295d71d7903902ccc8"
+        },
+        {
+          "path": "sounds/game/fallout_3_med.ogg",
+          "sha256": "482457bc704dc9973059aac4c3972a12e464f08f75379279b4d0d2b715dc6bc5"
+        },
+        {
+          "path": "sounds/game/fallout_new_vegas_high.ogg",
+          "sha256": "791f4abb13094aa3b3d15d6c87238d78f4446cb77ea7318f5a241f18cd29e1ab"
+        },
+        {
+          "path": "sounds/game/fallout_new_vegas_low.ogg",
+          "sha256": "7e7211e6527ea4c5f7ce418017ec6df011e1c1021af04605ae959a90ebc63824"
+        },
+        {
+          "path": "sounds/game/fallout_new_vegas_med.ogg",
+          "sha256": "8d169a249f336c9198fa0e4890a4ae827320e07904444a387cc1fc668bfed3b5"
+        },
+        {
+          "path": "sounds/game/final_fantasy_high.ogg",
+          "sha256": "9e956323fb16095e5cc982a7d17960cd141534b992645abab3ae18f28207b67e"
+        },
+        {
+          "path": "sounds/game/final_fantasy_low.ogg",
+          "sha256": "e96e8c82c7c3023f7837927c85f3f0e8440aa553c52c8c81bffe8e6725647170"
+        },
+        {
+          "path": "sounds/game/final_fantasy_med.ogg",
+          "sha256": "b7639fefb214500d9beb685eb3a882b516f48bafdf4265d4b226d7e1a3776ff3"
+        },
+        {
+          "path": "sounds/game/fire_emblem_awakening_high.ogg",
+          "sha256": "d54268f58995c2048bde41c7a78d7f1b1adae4e2525a2c2071f656c70a8f7d3a"
+        },
+        {
+          "path": "sounds/game/fire_emblem_awakening_low.ogg",
+          "sha256": "a32d16243493c6cb600fe7d8f67d7bcc8d74d6d9f2fc586a4b915cea313c5451"
+        },
+        {
+          "path": "sounds/game/fire_emblem_awakening_med.ogg",
+          "sha256": "c6d6e78c91687b0b118dfbefb7e446c70e47869326b42d81626ec6a03e04ccbc"
+        },
+        {
+          "path": "sounds/game/fire_emblem_high.ogg",
+          "sha256": "1335efca36bf389b7974b6a29debeb5c7fe7d0d9a2ea986527a798d7edd045e4"
+        },
+        {
+          "path": "sounds/game/fire_emblem_low.ogg",
+          "sha256": "8650f45e5038ff1071b2ceb33495ae580f67a80ac290b5e2ec6f826f6c7812fa"
+        },
+        {
+          "path": "sounds/game/fire_emblem_med.ogg",
+          "sha256": "ef0a60912e2be07de5fb6161d8c10d2846e560ffabf0bc17720c3e6b2a46b3a3"
+        },
+        {
+          "path": "sounds/game/fly_for_fun_high.ogg",
+          "sha256": "04a8fc8f17714000eeba8e26659ef25cb7d8dbdd15b2d5c90838b30313ec80d1"
+        },
+        {
+          "path": "sounds/game/fly_for_fun_low.ogg",
+          "sha256": "924be5b8fdd11ece01178ff03c163b018dc3af81b02155e5c8194ba85ff9d9fa"
+        },
+        {
+          "path": "sounds/game/fly_for_fun_med.ogg",
+          "sha256": "1b7a9d2ddffb9dedae9950b9451d1358fba4ded43014efc9fd7accb5b7d495f4"
+        },
+        {
+          "path": "sounds/game/fortnite_high.ogg",
+          "sha256": "c581b7d517f763e1959c605fb3fe03c10d3bb847000fca35fb7c0b7244bcb49b"
+        },
+        {
+          "path": "sounds/game/fortnite_low.ogg",
+          "sha256": "a59138dc00d5854938e15000f017cc4871ea3967c755617f9c9f180944a6ce38"
+        },
+        {
+          "path": "sounds/game/fortnite_med.ogg",
+          "sha256": "f68ac479336a66fde52e5a6b6af432a8da4efc5f0a0a75e0fcf85955c54b9f99"
+        },
+        {
+          "path": "sounds/game/gta_san_andreas_high.ogg",
+          "sha256": "3ececd1dfeed04f6050d0ef5af06bb0528ad3f33915fa8d5a797cdda0883ab3c"
+        },
+        {
+          "path": "sounds/game/gta_san_andreas_low.ogg",
+          "sha256": "5714d38e1adaf9c20667104179d7aed4829ace0249454a97920a5690041ed00a"
+        },
+        {
+          "path": "sounds/game/gta_san_andreas_med.ogg",
+          "sha256": "55962a871bab20661cccf06a7bc2ce33f91ea2167138eb7d815fef1595a1fb55"
+        },
+        {
+          "path": "sounds/game/kingdom_hearts_3_high.ogg",
+          "sha256": "90be3e118175f18d1ee38b0b64e93719eb02130ec37d6740eeae20f3e66274ad"
+        },
+        {
+          "path": "sounds/game/kingdom_hearts_3_low.ogg",
+          "sha256": "e96273e3f5cb1810b224271769e6d83c21f23776d839c1f0d2fe81067adfbe88"
+        },
+        {
+          "path": "sounds/game/kingdom_hearts_3_med.ogg",
+          "sha256": "69285a716f2b8fd1e8cb8ec11413c968bfe3cb74441a46ba53bae651d066735a"
+        },
+        {
+          "path": "sounds/game/kirby-1_high.ogg",
+          "sha256": "87f8702a505fc74c04ddc3686c93db7027de56ba1987b9a299134ad3882345ae"
+        },
+        {
+          "path": "sounds/game/kirby-1_low.ogg",
+          "sha256": "a6e6192dc7d22c38d1ed1bff06ff92fccbe147ee99f246d195b0393a38dacf20"
+        },
+        {
+          "path": "sounds/game/kirby-1_med.ogg",
+          "sha256": "e2552140bed246a51968d6e4163824c7a7067fd5a3a5ab1a3a1ab1cecdeb7e88"
+        },
+        {
+          "path": "sounds/game/kirby-2_high.ogg",
+          "sha256": "cd7107f0cc114baa776f62d6d58713ba54da057998e761b3d129f33ca15cdc6e"
+        },
+        {
+          "path": "sounds/game/kirby-2_low.ogg",
+          "sha256": "3f869bdc5f38f2cfd19aa8e0dd3967c05c5d7c220da0584cf2782bfb99c244d5"
+        },
+        {
+          "path": "sounds/game/kirby-2_med.ogg",
+          "sha256": "4311aad73fbcaf9a43ab8fc28ef111cb5022cff1d3a589b45d5c8dfa05208138"
+        },
+        {
+          "path": "sounds/game/league_of_legends_high.ogg",
+          "sha256": "a7e8793f7883250b1131cc60c99c1d188f29658e16f9572f3fc96bec8b280990"
+        },
+        {
+          "path": "sounds/game/league_of_legends_low.ogg",
+          "sha256": "50b8fb4ad2e962fdcb9e03249afd625033859c84f1ed1a7d88faf2a13814df0e"
+        },
+        {
+          "path": "sounds/game/league_of_legends_med.ogg",
+          "sha256": "1759326a6d6a801adec47a89b53ac5556f69a9f98ba1620b9d308ed95ff8fa5d"
+        },
+        {
+          "path": "sounds/game/legend_of_zelda_high.ogg",
+          "sha256": "5327042c37cb63f97965ce83f5f59cb5f89358eb0e1b6276fad8a715fd06d544"
+        },
+        {
+          "path": "sounds/game/legend_of_zelda_low.ogg",
+          "sha256": "0771b397f65e5e6b8c0d233588896fa988dd697590f2e0571d7f1e31e3a42f52"
+        },
+        {
+          "path": "sounds/game/legend_of_zelda_med.ogg",
+          "sha256": "b1ac177701522c2555fd304a1033f930511d65efeecdb5eea414cfd52bed9144"
+        },
+        {
+          "path": "sounds/game/maplestory_high.ogg",
+          "sha256": "e632c96b3465c52ff06a40f88e7ce5006ff05c119a6085aba53913981c59d5be"
+        },
+        {
+          "path": "sounds/game/maplestory_low.ogg",
+          "sha256": "2ca6ce6c075bf9bb69c7d8cdb8a459f5214b6958775dfc7030eeb03110b21bf5"
+        },
+        {
+          "path": "sounds/game/maplestory_med.ogg",
+          "sha256": "76504f19cc39ffd054e043e70a59e4e2a5942d7278374fb0612f09b6aa72e6fa"
+        },
+        {
+          "path": "sounds/game/metalgear_solid_high.ogg",
+          "sha256": "777a7fd9f0f2579c148708c46155d0b5d2bd7cedab29c9e6ed26ebc352fd21b0"
+        },
+        {
+          "path": "sounds/game/metalgear_solid_low.ogg",
+          "sha256": "6c0b4ceeda14e01ae32e95a0c74d4f5b1a851c4763edec6cbe106eb8c3ad0594"
+        },
+        {
+          "path": "sounds/game/metalgear_solid_med.ogg",
+          "sha256": "1c7abfff81b73c6a1f8c052c636b55a5a204071c024e30ae30abc2cd852637ac"
+        },
+        {
+          "path": "sounds/game/minecraft_high.ogg",
+          "sha256": "89797ab9368b810e1fd4a25b4d91cdce352fa36e94640001bfd31d6d852aaedd"
+        },
+        {
+          "path": "sounds/game/minecraft_low.ogg",
+          "sha256": "fe594a14bb836971f5280283b146cec2af74a155428ebb9c761d6b61cd2f0cb0"
+        },
+        {
+          "path": "sounds/game/minecraft_med.ogg",
+          "sha256": "1baf521bb37819427c4451907eef185de7b703145c000724d5fca724ccdef1bb"
+        },
+        {
+          "path": "sounds/game/modern_warfare_2_high.ogg",
+          "sha256": "5cfaf75a099860d437047fe12712cae99b8faad4a2a1a6c24c3715682d86fe82"
+        },
+        {
+          "path": "sounds/game/modern_warfare_2_low.ogg",
+          "sha256": "45945adf72f54958f35098d38bee0618d59653d72ef0c4a3071d5d5bf670392c"
+        },
+        {
+          "path": "sounds/game/modern_warfare_2_med.ogg",
+          "sha256": "c79a2709a93d45db9152f5b30659ece2a0f2e01a2248d7f439ea26b093fd5343"
+        },
+        {
+          "path": "sounds/game/morrowind_high.ogg",
+          "sha256": "a5aad49dc4bc5d6ed0f318fa23e056b97ad6a3db4677016911c519585375984a"
+        },
+        {
+          "path": "sounds/game/morrowind_low.ogg",
+          "sha256": "5f5d47cd96d449781792f621bd059c54019f2896c805169530083a90b76927d9"
+        },
+        {
+          "path": "sounds/game/morrowind_med.ogg",
+          "sha256": "bb1cc3f4fc5a6bbf77b101645596ea4715607180a604da0ad4266c222619e716"
+        },
+        {
+          "path": "sounds/game/old_school_runescape_high.ogg",
+          "sha256": "e603763665779afff4ff18843585bf209cfb5e0f23ce2c2b8fcb16cb9dfe7470"
+        },
+        {
+          "path": "sounds/game/old_school_runescape_low.ogg",
+          "sha256": "d8f9750938d356d4ef2fd9389b28c1a87e2690ed95d7821348b452d8a1eddf75"
+        },
+        {
+          "path": "sounds/game/old_school_runescape_med.ogg",
+          "sha256": "27edde59c8454b1bd2d959368150d26bd1e0c14fa3a693769b402e76070b6c3f"
+        },
+        {
+          "path": "sounds/game/palworld_high.ogg",
+          "sha256": "626018abbf5e2177e40bf7f6d50cfe47fdcd501543fe881d6e5c6b933c857f9d"
+        },
+        {
+          "path": "sounds/game/palworld_low.ogg",
+          "sha256": "cbbf1ac15f736240538b2421dae22972815ab908cde6049597fd8fac6602a1b2"
+        },
+        {
+          "path": "sounds/game/palworld_med.ogg",
+          "sha256": "31cad81117fc3cc41dfc4ce4f69ff51107f6d62fbbe86696d600532ca5d5636c"
+        },
+        {
+          "path": "sounds/game/path_of_exile_high.ogg",
+          "sha256": "32a840a8e1bfcb5b4133404e82332d6568a3eddc566a3ac11bc40bd2aa0ef6c7"
+        },
+        {
+          "path": "sounds/game/path_of_exile_low.ogg",
+          "sha256": "bbb056257908bc705a6198180e1190dea627856b8451e278545fdbb28a7784f6"
+        },
+        {
+          "path": "sounds/game/path_of_exile_med.ogg",
+          "sha256": "633dc874f28c808225b631b7db4f4004c8f0aa9a2d5bedb47fec000d02f8dc0e"
+        },
+        {
+          "path": "sounds/game/pokemon_high.ogg",
+          "sha256": "81dbf30b22183204a7df94b785572592d33ff326dcb0fa8aed17448cb140de1f"
+        },
+        {
+          "path": "sounds/game/pokemon_low.ogg",
+          "sha256": "3e95a0c46bb737e4e38bc4002166adec41a8814868e6414736a4bf69e8e70c67"
+        },
+        {
+          "path": "sounds/game/pokemon_med.ogg",
+          "sha256": "501d57a04b7bcfcad75140d3d52bf9cd2adf04ea9283b6cb88eff07a4b33285e"
+        },
+        {
+          "path": "sounds/game/ragnarok_online_high.ogg",
+          "sha256": "1078ce90b043b2cacfaceea48e5e47514a3ffec08bd9253136f48b85124b9e53"
+        },
+        {
+          "path": "sounds/game/ragnarok_online_low.ogg",
+          "sha256": "4c0eafb1b7d1cb68b721e54cca7f4b385ba0ba958e72fabb3403c204e1535635"
+        },
+        {
+          "path": "sounds/game/ragnarok_online_med.ogg",
+          "sha256": "fbbc1840501de5483757b1642227659136f99c1d832e1af8efcfc709d96c975d"
+        },
+        {
+          "path": "sounds/game/shining_force_2_high.ogg",
+          "sha256": "75a8a15f181a2cb13d416bad8b9334102d3fa35020d7d2d0da3a1bd9d656ce3b"
+        },
+        {
+          "path": "sounds/game/shining_force_2_low.ogg",
+          "sha256": "1cf396ba56ef0159f01362d7d8597d0aab983cbce3e2b279ea69af9382d9e33d"
+        },
+        {
+          "path": "sounds/game/shining_force_2_med.ogg",
+          "sha256": "578db472cbfaaac331b465a44deab8edc1bee7747d779851caa18759226aff82"
+        },
+        {
+          "path": "sounds/game/shining_force_3-10_high.ogg",
+          "sha256": "483c1296b7c1c19e9d43e32137a8f80a3d4ee609e4ce3d53556d6c6417b3c876"
+        },
+        {
+          "path": "sounds/game/shining_force_3-10_low.ogg",
+          "sha256": "7c7e3581d068f09ee64c1a0912f1ff3002ebedb83596b7c6f20df2c04a67178f"
+        },
+        {
+          "path": "sounds/game/shining_force_3-10_med.ogg",
+          "sha256": "02476cff934b73a7928188f4c2bcba47cbd164d3f5cf6beff771853bbbc109bd"
+        },
+        {
+          "path": "sounds/game/shining_force_3-11_high.ogg",
+          "sha256": "18991d3b1824950a347782e0278bff3e2b655bd483ba009d87fa8f17239de928"
+        },
+        {
+          "path": "sounds/game/shining_force_3-11_low.ogg",
+          "sha256": "b523b7f5f51d9eb4c08eb66c087dcadd37a5befb11c3ddc560dcb04d34c5027f"
+        },
+        {
+          "path": "sounds/game/shining_force_3-11_med.ogg",
+          "sha256": "22aa84a4aaa27371406458c194a57507f812336410a4c3c8de7edfbbf6eacfa5"
+        },
+        {
+          "path": "sounds/game/shining_force_3-1_high.ogg",
+          "sha256": "57a6a0a9800e19145d05987c35409929d75bd205c9b84b864d6ed8e66be8817c"
+        },
+        {
+          "path": "sounds/game/shining_force_3-1_low.ogg",
+          "sha256": "fe842f0e980d1d857dcb769bfb7b0ca14148ba704d09a09419c8a00f876bb5e2"
+        },
+        {
+          "path": "sounds/game/shining_force_3-1_med.ogg",
+          "sha256": "1011659d0d457033051caf3cf13eb33ca56519d619429bbcf7bf2c1309b61066"
+        },
+        {
+          "path": "sounds/game/shining_force_3-2_high.ogg",
+          "sha256": "5524533c75c2b05f36bf0084195ad089878b8e858bc8d1ed2fecc8ca31d630a1"
+        },
+        {
+          "path": "sounds/game/shining_force_3-2_low.ogg",
+          "sha256": "25515e373285366a90fab9b43f86eb3ed783bfdc0066e5ae40210f271bfbc5b5"
+        },
+        {
+          "path": "sounds/game/shining_force_3-2_med.ogg",
+          "sha256": "24901e021935ada4a58606011bb9a6690f8d8316ac4c403f9abcd0e230b4f67e"
+        },
+        {
+          "path": "sounds/game/shining_force_3-3_high.ogg",
+          "sha256": "d1c698b7a045f08629e10632de291ebf84a1fc00188384c9f3757823a60a65e8"
+        },
+        {
+          "path": "sounds/game/shining_force_3-3_low.ogg",
+          "sha256": "50597c4ea3b377da2e2d8e82b4fb99f37510d0500234403f8d8b4ee81d3459fc"
+        },
+        {
+          "path": "sounds/game/shining_force_3-3_med.ogg",
+          "sha256": "3fbc29102b1aa4f4203f92e0ad87eae1ffb4fc40d17f74954e880a032e73a8a4"
+        },
+        {
+          "path": "sounds/game/shining_force_3-4_high.ogg",
+          "sha256": "d0e2742dc0e3d46d59db816650ea5f08f37b7c6ccc6c694106c31d26548d51e3"
+        },
+        {
+          "path": "sounds/game/shining_force_3-4_low.ogg",
+          "sha256": "4317e790f551553ff18361e7b6d4ee16cb3219ffc2417538a62844d7f0efe6b6"
+        },
+        {
+          "path": "sounds/game/shining_force_3-4_med.ogg",
+          "sha256": "2eca9a35f9f6dafe8695988aa2d8b680e0a481839526d2fcc85526e31b98c340"
+        },
+        {
+          "path": "sounds/game/shining_force_3-5_high.ogg",
+          "sha256": "f634f3c8b39aacc464e340680a4e73fdab2a56757d7e042e2ccfa32488107984"
+        },
+        {
+          "path": "sounds/game/shining_force_3-5_low.ogg",
+          "sha256": "7d47eee2849ada5314fb307bb822980bb64b52285df7877fff14b142ac1e4180"
+        },
+        {
+          "path": "sounds/game/shining_force_3-5_med.ogg",
+          "sha256": "a8d98b0b7c2356515c3eb2d617e4132addb3aa71eb418634cd6757e2af1d8551"
+        },
+        {
+          "path": "sounds/game/shining_force_3-6_high.ogg",
+          "sha256": "c89ac3435d42f7022b7d9044eb512c0e24e5e3e7299f8e621675425f3983ef6d"
+        },
+        {
+          "path": "sounds/game/shining_force_3-6_low.ogg",
+          "sha256": "a37dbc3b12da9ac8c4132cd71a071db6faf6a8261b41865da83d1a99cae49fd8"
+        },
+        {
+          "path": "sounds/game/shining_force_3-6_med.ogg",
+          "sha256": "85eb378adf43129ebb0082d554ded90b5c9a94367374fad58538315825de2a16"
+        },
+        {
+          "path": "sounds/game/shining_force_3-7_high.ogg",
+          "sha256": "c75dddb54898e13f97c7061fa46d3a455248c64076f79606d8f47c71a5100639"
+        },
+        {
+          "path": "sounds/game/shining_force_3-7_low.ogg",
+          "sha256": "b0ad68f986f622eadddbdf96ddc859d5e396d2c7b0c6ea9a2f0d83e7932008b6"
+        },
+        {
+          "path": "sounds/game/shining_force_3-7_med.ogg",
+          "sha256": "e0252ecb922f1f4ef0131a5fb7666d79a5ca12ac6cc99a180826fd4935d8786f"
+        },
+        {
+          "path": "sounds/game/shining_force_3-8_high.ogg",
+          "sha256": "f9ab99ef6133b56686beb9c8f3b26ffb5907e0cb46bf0c4e6c6709d017afec0e"
+        },
+        {
+          "path": "sounds/game/shining_force_3-8_low.ogg",
+          "sha256": "43a431889e336fd70d5a7ae340d77d927c53ff41f98c3481b2fe427acf7c6808"
+        },
+        {
+          "path": "sounds/game/shining_force_3-8_med.ogg",
+          "sha256": "1097252de98cb813d093784be1adcf324fca24de84e0c0dcc255f24e71a3ecfa"
+        },
+        {
+          "path": "sounds/game/shining_force_3-9_high.ogg",
+          "sha256": "847c30a1915495cbfa94fcb82800a571c0b80d4e5a9953cd47c25fdcfcb2fee1"
+        },
+        {
+          "path": "sounds/game/shining_force_3-9_low.ogg",
+          "sha256": "208ae734e6d845e1e5a06dbdfb0847c59575331b9e65f97861c3cae637bc9166"
+        },
+        {
+          "path": "sounds/game/shining_force_3-9_med.ogg",
+          "sha256": "b0fca612620ed131a0adb4d8b8cbac8b69eecb595953070917d308a84c1a69e0"
+        },
+        {
+          "path": "sounds/game/skyrim_high.ogg",
+          "sha256": "1fe05235a871ff48a55b12b53b1cbe59311023f355a90302476685e0e3bbf991"
+        },
+        {
+          "path": "sounds/game/skyrim_low.ogg",
+          "sha256": "e2c2989a4ad0134677a1434d2e4db10923a11303022c3807d9fa10adf8054c05"
+        },
+        {
+          "path": "sounds/game/skyrim_med.ogg",
+          "sha256": "6bb01b59de130783d3ba83a89dec4a43815174db5f34697500d3cb5488068e40"
+        },
+        {
+          "path": "sounds/game/sonic_the_hedgehog_high.ogg",
+          "sha256": "a3518de067f310c14aad10193c816c38cb7d4cfaf6e6db17fa2e0beceafcdda2"
+        },
+        {
+          "path": "sounds/game/sonic_the_hedgehog_low.ogg",
+          "sha256": "ccaebefa99c822fdae3242b459c545f68adc41fadcb9c477ea8b5b369b344107"
+        },
+        {
+          "path": "sounds/game/sonic_the_hedgehog_med.ogg",
+          "sha256": "8b1b4270f42f3e34679d0c256f727804f62d2c3babc7a4943cd44950d11f25f0"
+        },
+        {
+          "path": "sounds/game/spyro_the_dragon_high.ogg",
+          "sha256": "9ba31928485e6582ba40cfdfc808b8c471a464f6d8dcb416e99a8eba31566aaa"
+        },
+        {
+          "path": "sounds/game/spyro_the_dragon_low.ogg",
+          "sha256": "84e39cbafc2c6a2721aa13b5335a3e4d6e6457bf77c72837853b775ba1bc61a7"
+        },
+        {
+          "path": "sounds/game/spyro_the_dragon_med.ogg",
+          "sha256": "5bafad4783a57d40d990d200c451bc06e1ffc990487cf1ac3a2f5bc284636b93"
+        },
+        {
+          "path": "sounds/game/super_mario_bros_3_high.ogg",
+          "sha256": "067a7c4609fcbc1a21fc6250b7eb35216a9ce2a085225cb1d6618058091471d5"
+        },
+        {
+          "path": "sounds/game/super_mario_bros_3_low.ogg",
+          "sha256": "724a96b0128bf33a07149c42bcb3a965ad8339b52b6753d8221322eba4f6b58c"
+        },
+        {
+          "path": "sounds/game/super_mario_bros_3_med.ogg",
+          "sha256": "73b226ba12975e12692a77a3b9ec7b82ab40cebf9efd37c1549a241b464bd04c"
+        },
+        {
+          "path": "sounds/game/warcraft_3-2_high.ogg",
+          "sha256": "0b2b9375bc481295c13470c0383a7307c731ec2e659e55fd85852cad1a414618"
+        },
+        {
+          "path": "sounds/game/warcraft_3-2_low.ogg",
+          "sha256": "4a91dfa86eba35b164b1cba30a8fb61026581488dde78894f958fa1c0a62f9a5"
+        },
+        {
+          "path": "sounds/game/warcraft_3-2_med.ogg",
+          "sha256": "f8c32a5c4ce2f5f79e4c6577d787e1ef7da700f91874eb6fc06f7b04153bdfda"
+        },
+        {
+          "path": "sounds/game/warcraft_3-3_high.ogg",
+          "sha256": "a56799fa4bd05e03d1ddd6ab1c58025b70208b36cfead8abe596b9b125b77f10"
+        },
+        {
+          "path": "sounds/game/warcraft_3-3_low.ogg",
+          "sha256": "abbc66ff29ca4a52308e4a43600c495c4adf11e533b0bff30281af91eeb1872a"
+        },
+        {
+          "path": "sounds/game/warcraft_3-3_med.ogg",
+          "sha256": "2c1427d67673795eea694beb9ef4e6cf36cd5ef4c1aa9efee8717ae19121fb87"
+        },
+        {
+          "path": "sounds/game/warcraft_3_high.ogg",
+          "sha256": "70e5093ae17836d6ab282bc42ab6a11860826a4c0152741401f79c9dde545bb3"
+        },
+        {
+          "path": "sounds/game/warcraft_3_low.ogg",
+          "sha256": "ee0b1c43f7c46f2660cec9af9c1fdae5846a1d7f5fe6bb5b01d34b56a308b6c5"
+        },
+        {
+          "path": "sounds/game/warcraft_3_med.ogg",
+          "sha256": "fccc91c0da00b6f101315134319eece16c7ef95066acbe532413a9aa8a744219"
+        },
+        {
+          "path": "sounds/game/wc3_music_alliance_battle_march_high.ogg",
+          "sha256": "ab39977fd52c3365686905d25c87196acae406d86e0de07d18999122ae387372"
+        },
+        {
+          "path": "sounds/game/wc3_music_alliance_battle_march_low.ogg",
+          "sha256": "4e09dc1eee03cb4ca6b0b60ec26eb5ed8f829fbd742cdc89efd66ae51b150763"
+        },
+        {
+          "path": "sounds/game/wc3_music_alliance_battle_march_med.ogg",
+          "sha256": "a30fcbb97676147600625ae678cf97ef3e663b4451e5d029d77e335145f2f82a"
+        },
+        {
+          "path": "sounds/game/wc3_music_arthas_theme_high.ogg",
+          "sha256": "1947b08347d9b1afa09c7d3793716a7d346ec33556b9ecefc7ae75fe7bec0b9b"
+        },
+        {
+          "path": "sounds/game/wc3_music_arthas_theme_low.ogg",
+          "sha256": "131e976cf9aa3f6f57bcf4feab9f833cebc4573596e3c2b9faa04e8524e624d2"
+        },
+        {
+          "path": "sounds/game/wc3_music_arthas_theme_med.ogg",
+          "sha256": "373a97a34ce756b0655fde7bec848ffa9f0f45fd8a52e3c6fdf9d18e142553d2"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_a_high.ogg",
+          "sha256": "8be955b6ec405345a5080a3c4521232d410c2830b4fc03f8a12328f0e71c8ddd"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_a_low.ogg",
+          "sha256": "39334e61ca71a40a0952a5f1079d01e6e4f97c156b2ad8cfb8da56d3420034fc"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_a_med.ogg",
+          "sha256": "e4c644cc5f919f7477c1b2456a85fd1dd0c53a2740c804671416cc360cac2e34"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_b_high.ogg",
+          "sha256": "94dc12f29facf88b1fc3bf27705216e2216c020dda3a75bded4838800ae4fe2e"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_b_low.ogg",
+          "sha256": "7664d89b60943ebf4d76677db55cdca95e6c3fafc7a9f21d8327cf460be22c44"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_b_med.ogg",
+          "sha256": "1b84e91998e7b276c46c1e7a4f3c9c247835cbec3e168e02b8ded4385a5f36c6"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_a_high.ogg",
+          "sha256": "f83cc5f9947a31c75432e410dda5e8984d997e36473df66dbcc2be69b487b933"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_a_low.ogg",
+          "sha256": "68fb320c899416ad4d0e41b2b894ed402d7edee80cba7f28c4ef0519046a6cc2"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_a_med.ogg",
+          "sha256": "7860f3bc15c1abdc3ff03819aa0de459af34b4e26ab2a4812d7e675966b0f816"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_b_high.ogg",
+          "sha256": "55a2d5a76f952563364c4bee9938a17d46ba0aedbc7723455d361c9cd2d779e0"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_b_low.ogg",
+          "sha256": "b15937ae841beb898950f34344d54010adbf22220a75e09bba338a2a2b44effa"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_b_med.ogg",
+          "sha256": "0e21e19f0b2f94eb9d384b3b3e1723ebd7b78969773adc3d7d45a649119635b5"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_c_high.ogg",
+          "sha256": "b750ee8f338a992bba7a1e1772032f2df600af1912c7f223150efe56db031c59"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_c_low.ogg",
+          "sha256": "dd2a067a7740abda6cf63f21e5a99d2621017cab7f9b1b69eab829eca9beebd7"
+        },
+        {
+          "path": "sounds/game/wc3_music_battle_intense_c_med.ogg",
+          "sha256": "2143bca6150b47829ed6505b38738bd944232a21e181ff1745d92b1f09c480a5"
+        },
+        {
+          "path": "sounds/game/wc3_music_blood_elf_theme_high.ogg",
+          "sha256": "89138184702c739c6fce4ea642f40dd6cb56387db7bd7462c74baf2241b814a0"
+        },
+        {
+          "path": "sounds/game/wc3_music_blood_elf_theme_low.ogg",
+          "sha256": "f063bb807a3e121b4da3dc84af84540f113d89c4ab3397a1ad44cf3900c0a936"
+        },
+        {
+          "path": "sounds/game/wc3_music_blood_elf_theme_med.ogg",
+          "sha256": "d69aae43e12ef28e2f6dd742d68bcdc61ec4867cd31f1e94396338d052a19c1e"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_1_high.ogg",
+          "sha256": "285d47f01044dcf8ff64b2993991538f2e0c64c667be0baf3d6b5bdc2a7a36ec"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_1_low.ogg",
+          "sha256": "c7edc43d3f98be5c34391601868e9c38f15b3e8e1de4ce523345d7ecabc4a07e"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_1_med.ogg",
+          "sha256": "747bb10805ac47cc5e5958b50221169fc6722ff4a3162706631b55804e7692f5"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_2_high.ogg",
+          "sha256": "58ba5b514bdcd2080b1e94e410397ce164483f9580c3abdaec28a137a76f3df3"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_2_low.ogg",
+          "sha256": "d97e7b34651b7c50e55c300a8efa279d0067ee58c84b56b9e99f873dc742915a"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_2_med.ogg",
+          "sha256": "5ed483cb17f529b82cc0b03e877e7350977bb73c2e675d696e46ba3f56ac4457"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_3_high.ogg",
+          "sha256": "47553d5f544d121127338e8d7ecccb42bfa42c62d470fcdbc0775fd90890ce16"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_3_low.ogg",
+          "sha256": "4f08781ecc5bc1a8553c2740854af7ed25d79ca7fe0f68eeec7f35f4b3fece76"
+        },
+        {
+          "path": "sounds/game/wc3_music_combat_3_med.ogg",
+          "sha256": "7869f7c07bc7976629dfe8781d4391d2125dbb545eabeea8a7ee44a5fc24db99"
+        },
+        {
+          "path": "sounds/game/wc3_music_dark_victory_high.ogg",
+          "sha256": "ef56fe1ae47bf0f3bafaf13ca9c83bbb1df31a3bd14daa0ebb053bd4e0baa43e"
+        },
+        {
+          "path": "sounds/game/wc3_music_dark_victory_low.ogg",
+          "sha256": "682cb229998b46eba53037da4528a75f875e2d614cbd6bf73cc732bfe3d4b5e0"
+        },
+        {
+          "path": "sounds/game/wc3_music_dark_victory_med.ogg",
+          "sha256": "d8af8463f41d01affe451e817f601daa74480366da0a187d8f6f83a62ead81e2"
+        },
+        {
+          "path": "sounds/game/wc3_music_doom_high.ogg",
+          "sha256": "1c4a951938d203e9fd02f292f4b4f82dce0718c0c6723a9c1c85db301b887edd"
+        },
+        {
+          "path": "sounds/game/wc3_music_doom_low.ogg",
+          "sha256": "0fdd14d9be3f95998ff824c1a62b6e322b95007ef782b3029634b8572e761a8a"
+        },
+        {
+          "path": "sounds/game/wc3_music_doom_med.ogg",
+          "sha256": "e8b0825e26cc4600855e32f012d2461bf704e6e9302c92ea326265de9180af57"
+        },
+        {
+          "path": "sounds/game/wc3_music_frozen_throne_main_theme_high.ogg",
+          "sha256": "0e8b914b3df201842d021ea91ffdde591138377694382461feb70bbba2e46f93"
+        },
+        {
+          "path": "sounds/game/wc3_music_frozen_throne_main_theme_low.ogg",
+          "sha256": "b9d810d1a38d0cc6912a3199d1fdf5b9263eb543b8b2610a470b03f7b78f9732"
+        },
+        {
+          "path": "sounds/game/wc3_music_frozen_throne_main_theme_med.ogg",
+          "sha256": "c4d82968b237665ad18e412303f24415bf8f15b74c9f68edd413b61709c47f52"
+        },
+        {
+          "path": "sounds/game/wc3_music_heroic_victory_high.ogg",
+          "sha256": "7ec51a9176a2e0bb19a3ee8612709ca03f2bba3f2bcb12b7b58e7c669f36620c"
+        },
+        {
+          "path": "sounds/game/wc3_music_heroic_victory_low.ogg",
+          "sha256": "b390c295875cf2653b9b1b1f618690ad260ca803d9d7408cb4770437f6092381"
+        },
+        {
+          "path": "sounds/game/wc3_music_heroic_victory_med.ogg",
+          "sha256": "4fbe1f53098f85723d56f0672f79b894d8dcef0e104453d520c0ca01b9031e8a"
+        },
+        {
+          "path": "sounds/game/wc3_music_human_theme_high.ogg",
+          "sha256": "2494e5fffd1c58cb72c607e01012c9f0b10ada910180dd6e8c4b99290c5c82c7"
+        },
+        {
+          "path": "sounds/game/wc3_music_human_theme_low.ogg",
+          "sha256": "877040352feb21ae1bc39d6310c685806c1a1caf8e192ef4709075a816b5de5b"
+        },
+        {
+          "path": "sounds/game/wc3_music_human_theme_med.ogg",
+          "sha256": "60f6d36af4e8b908c31d559e0773c6210f3be8db1816e296c2d7502001e33ff6"
+        },
+        {
+          "path": "sounds/game/wc3_music_illidans_theme_high.ogg",
+          "sha256": "0fccfbfe6e673a1c80d5fcfc240fba7d71af79de116447ee4b99404c11840c75"
+        },
+        {
+          "path": "sounds/game/wc3_music_illidans_theme_low.ogg",
+          "sha256": "4b69bde2d4e784d6219f398131aeb7830c216a805f02ba5d10163c2139c6033a"
+        },
+        {
+          "path": "sounds/game/wc3_music_illidans_theme_med.ogg",
+          "sha256": "d95b9e4c8bb191cd0ad50a5c969a1af4ce5033894ced4bb8ca31c2457b85853c"
+        },
+        {
+          "path": "sounds/game/wc3_music_lich_king_theme_high.ogg",
+          "sha256": "42a950316517ad2f2672576236a05b85f5ea65a39495f69ab989b25521626aaf"
+        },
+        {
+          "path": "sounds/game/wc3_music_lich_king_theme_low.ogg",
+          "sha256": "c4a2eb95824b6052fb903c469f774b17a033174a50780278c1174bc772db120e"
+        },
+        {
+          "path": "sounds/game/wc3_music_lich_king_theme_med.ogg",
+          "sha256": "7d8010aa64f29d567398eee2ed7adeb9451dbdd0b6df4270a17423fa54e3e034"
+        },
+        {
+          "path": "sounds/game/wc3_music_main_theme_high.ogg",
+          "sha256": "4f29b8e420a59fffff83e93178e7e93307820f1476b263a0d9466d548c5b651d"
+        },
+        {
+          "path": "sounds/game/wc3_music_main_theme_low.ogg",
+          "sha256": "16b20c2a0a122f5823a1923d5db51df32d4d6c34b5d1e328b81fd19629b8d4c8"
+        },
+        {
+          "path": "sounds/game/wc3_music_main_theme_med.ogg",
+          "sha256": "85196350b0e371eb82de7fc11bfbb14ad8fe4568a8f1ed6d75742ede7f8ffcd2"
+        },
+        {
+          "path": "sounds/game/wc3_music_pursuit_theme_high.ogg",
+          "sha256": "5b22573d254d22863a5048c6eef4b1003a705e619637e7b7a2c6e17a795fdd57"
+        },
+        {
+          "path": "sounds/game/wc3_music_pursuit_theme_low.ogg",
+          "sha256": "4e765e501040d955215292f73ca04dab1bb000d0d9792b8a509bd2826be862ba"
+        },
+        {
+          "path": "sounds/game/wc3_music_pursuit_theme_med.ogg",
+          "sha256": "745d714d08c4c2b82168d00324dadfac83591ae12a7869c2fbe0fcbd9e24c2c5"
+        },
+        {
+          "path": "sounds/game/wc3_music_tragic_confrontation_high.ogg",
+          "sha256": "46413435848f840f67eedcfaaea7b35a070f28e0cb2e61da9f8776ef6d2d4ad3"
+        },
+        {
+          "path": "sounds/game/wc3_music_tragic_confrontation_low.ogg",
+          "sha256": "e68c893bde13532d73b9e6c94cf2504792407b9ee24b04532cdf75ba0df8529f"
+        },
+        {
+          "path": "sounds/game/wc3_music_tragic_confrontation_med.ogg",
+          "sha256": "d458c65541e181fa2ae7a842bc63ab27431dfa7b19550156780415b9b9295c31"
+        },
+        {
+          "path": "sounds/game/witcher_3-1_high.ogg",
+          "sha256": "fd7b4078dd040718b68ab5d9356354c3f0aca320331e67e69c8963938e279bb8"
+        },
+        {
+          "path": "sounds/game/witcher_3-1_low.ogg",
+          "sha256": "1f1b7656391d4574d7a76342b57916d54ce79f58b60acc2355479a2408d690ed"
+        },
+        {
+          "path": "sounds/game/witcher_3-1_med.ogg",
+          "sha256": "14d034ccd07e425398471deec90170b4e01be1eaee6b8d27c0f77b1bcad923db"
+        },
+        {
+          "path": "sounds/game/witcher_3-2_high.ogg",
+          "sha256": "c1eddb976a2c8d5d7ee0c55a3fdab4251371830a1965ccda8355aefcbb494130"
+        },
+        {
+          "path": "sounds/game/witcher_3-2_low.ogg",
+          "sha256": "336ee219c4e1ed489890e5c54d2c1841d7362611e7226c11349ca805f6e3fe71"
+        },
+        {
+          "path": "sounds/game/witcher_3-2_med.ogg",
+          "sha256": "cce9172dc5939bc7a81c627eb1d0459ac1f5bdde6337f9e8411c2d691f9fb99c"
+        },
+        {
+          "path": "sounds/wow_default/achievement_default_high.ogg",
+          "sha256": "2c140771b0bdac71a4782877a0248f0a5359fd01a9a54a31c088f47e9eda4199"
+        },
+        {
+          "path": "sounds/wow_default/achievement_default_low.ogg",
+          "sha256": "fb1368203bf5e76f56567a51a4afb1d2e3db5ff0afaf1cda4a61da34b3a5b3ee"
+        },
+        {
+          "path": "sounds/wow_default/achievement_default_med.ogg",
+          "sha256": "bd6a66c9289b43304809640b6baead9f80d6b7ed6cd8de5215387097de61bc10"
+        },
+        {
+          "path": "sounds/wow_default/battle_pet_level_default_high.ogg",
+          "sha256": "26f83c7b93386ac198b741f3bf46f253dc2d0e9270f847424d85283ca6c63ca7"
+        },
+        {
+          "path": "sounds/wow_default/battle_pet_level_default_low.ogg",
+          "sha256": "71517ad1b769fee6c39878f9c7218c47d469e3176f71d94e842044f25cd04777"
+        },
+        {
+          "path": "sounds/wow_default/battle_pet_level_default_med.ogg",
+          "sha256": "ec7a887f103b916c31473452dd3e270a5d40877b3509aa5a383512bd480b1ed3"
+        },
+        {
+          "path": "sounds/wow_default/honor_default_high.ogg",
+          "sha256": "58df64136b972b3d8e0d281aad5fbfce2a823270789d6f5dff72e66be3c90a17"
+        },
+        {
+          "path": "sounds/wow_default/honor_default_low.ogg",
+          "sha256": "81719e6d6439bbe5a567802b7888906bd59807926555a4c45ad2becd5cc5d11d"
+        },
+        {
+          "path": "sounds/wow_default/honor_default_med.ogg",
+          "sha256": "263388aa29b4b9a3ceb4bba9186d8f7f16ae28564759a9dce781dbbcfd9529d0"
+        },
+        {
+          "path": "sounds/wow_default/level_default_high.ogg",
+          "sha256": "f3096f47f194807805c7c3dd7f3a239a3fa328829fbb6008aa59ddacb8fa84c1"
+        },
+        {
+          "path": "sounds/wow_default/level_default_low.ogg",
+          "sha256": "b1c6333c5942be46f8a0d6ab75e2819d8964668ebc219859cfad03a80a9e7b86"
+        },
+        {
+          "path": "sounds/wow_default/level_default_med.ogg",
+          "sha256": "ce64d4e08c0fd87373f24e6760b2d3c0f8a0e49e662833af449b28b1c5d63d97"
+        },
+        {
+          "path": "sounds/wow_default/post_default_high.ogg",
+          "sha256": "5b1092bf9128ff6715da56526ec95f3eeee9b9a228f4022ad44409ecb7634f5a"
+        },
+        {
+          "path": "sounds/wow_default/post_default_low.ogg",
+          "sha256": "5e076deb588cc77a0c6dbfe04dc2b1ef0159b579c4375ec1787a8fd198b09705"
+        },
+        {
+          "path": "sounds/wow_default/post_default_med.ogg",
+          "sha256": "98e83e43e1f857f92ef5c1fdcafeb6c2b8d0dbd45ce8a30c9dd6a2d955a8e212"
+        },
+        {
+          "path": "sounds/wow_default/quest_accept_default_high.ogg",
+          "sha256": "ab5c1e88025ca6cd1b34eebf6fb47f3b3d92f9f1923d12682e8436fe56cf9f06"
+        },
+        {
+          "path": "sounds/wow_default/quest_accept_default_low.ogg",
+          "sha256": "feaf3042d7d9376b873e1455cabc783dee618650a890afa3df2bb0d27eb8abd0"
+        },
+        {
+          "path": "sounds/wow_default/quest_accept_default_med.ogg",
+          "sha256": "ccbd2d609ee4f732a7e27bb68801e393dbe15ca6b444e2456cf9591ef3af0d7a"
+        },
+        {
+          "path": "sounds/wow_default/quest_default_high.ogg",
+          "sha256": "1ac654333a4cb28402ff2ff74376bce097943b3eeb5488f906bbcb3480a58526"
+        },
+        {
+          "path": "sounds/wow_default/quest_default_low.ogg",
+          "sha256": "b633c38cc464b7374c4bd94647c1d4a7919514852a3adc9db13d0d475793d062"
+        },
+        {
+          "path": "sounds/wow_default/quest_default_med.ogg",
+          "sha256": "2dac6e2495c35230d2b303d6bf70f95846c42f8fc34a008c1662039bb00374a1"
+        },
+        {
+          "path": "sounds/wow_default/renown_default_high.ogg",
+          "sha256": "e0a414724e368b6af12e56c738e498d0d4896d81a1c837aaa5c2dffc93ada22c"
+        },
+        {
+          "path": "sounds/wow_default/renown_default_low.ogg",
+          "sha256": "2658d39192ebf45630d09e7b98c6b0f399ccc78814fa5e35ec669518ca3f3fb3"
+        },
+        {
+          "path": "sounds/wow_default/renown_default_med.ogg",
+          "sha256": "0e451a92984617d9f1a21d930c7734d4b3c2fed3dec14ee89105f84c4cc56983"
+        },
+        {
+          "path": "sounds/wow_default/rep_default_high.ogg",
+          "sha256": "45ff3fd6ab628520d45e3f5bad592c098643d800e47a1fe8d90da7c90d6c6a9d"
+        },
+        {
+          "path": "sounds/wow_default/rep_default_low.ogg",
+          "sha256": "f723eb7971584e1eaf0dbbc8b875d49f96087bceddc7a1673f5a70342326a8aa"
+        },
+        {
+          "path": "sounds/wow_default/rep_default_med.ogg",
+          "sha256": "e6e3cc88afa3676548e6cf56149b9ab5ec3a2c0f30d47406d884916ad25b7d4b"
+        }
+      ]
+    },
+    "classic": {
+      "commit": "c609760afac07b07ce090429324f58a5c391bd6e",
+      "toc": "BLU_Classic.toc",
+      "metadata": {
+        "Interface": "11509,20506,50504",
+        "Version": "v1.4.4",
+        "X-WoWI-ID": "26945",
+        "Title": "|cff05dffaB|r|cffffffffetter|r |cff05dffaL|r|cffffffffevel-|r|cff05dffaU|r|cffffffffp|cff05dffa!|r |cffFFD700(Classic)|r",
+        "Notes": "|cff05dffaClassic-only sound replacement addon.|r |n|r |cff05dffa/blu|r opens options. Includes a movable minimap button.",
+        "Author": "DonnieDice",
+        "Category": "RGX",
+        "Group": "RGX",
+        "SavedVariables": "BLUClassicDB",
+        "RequiredDeps": "RGX-Framework",
+        "X-RGX-Framework-MinVersion": "2.19.0",
+        "IconTexture": "Interface\\AddOns\\BLU_Classic\\media\\icon.tga",
+        "X-Category": "UI Media, Questing & Leveling, Audio & Video, Miscellaneous",
+        "X-Website": "https://github.com/RGXMods/BLU_Classic",
+        "X-Curse-Project-ID": "1114093",
+        "X-Wago-ID": "qGYM2MGg",
+        "X-Localizations": "enUS, deDE, esES, esMX, frFR, itIT, koKR, ptBR, ptPT, ruRU, zhCN, zhTW"
+      },
+      "manifests": {},
+      "loadOrder": [
+        {
+          "path": "data/localization.lua",
+          "sha256": "b017687f3b237d6bf1ee7fde8a3b721fe33b720fee251eede0909ac56c6babd5"
+        },
+        {
+          "path": "locales/deDE.lua",
+          "sha256": "926f745562f374baf1c240adb4ceb22ea9cc9f10a88edca561bd4a719740ca6e"
+        },
+        {
+          "path": "locales/esES.lua",
+          "sha256": "33f7881e88b049fdcade3f70fe9b90eebe6a3ec125d1f4753b595aaaa55d52d8"
+        },
+        {
+          "path": "locales/frFR.lua",
+          "sha256": "80ae3d4290351bcaf3780cf5588131d7d82fcf3f693c4573149d409480513c78"
+        },
+        {
+          "path": "locales/itIT.lua",
+          "sha256": "c95c557a407b60b91ba6eea6c8d0a9969a27ca5428aba85fe81b9cc914e8ab9b"
+        },
+        {
+          "path": "locales/koKR.lua",
+          "sha256": "7c321cf713c0a8de926d9fca39879ccf4dfd5304a2fe5304d86d094b78eedd56"
+        },
+        {
+          "path": "locales/ptBR.lua",
+          "sha256": "d1941a931eb39c78d3790f3969576e43ffa50a5ae92753f946e7ca3c851eba46"
+        },
+        {
+          "path": "locales/ptPT.lua",
+          "sha256": "20c1789af9e911e2048d4493112f2f29dc6367ecbe7f7d0b625e3d7ef8036854"
+        },
+        {
+          "path": "locales/ruRU.lua",
+          "sha256": "68936d621d7874ca5d760e03a910a14e84d3c4e3808cb112b2487f389a3074b2"
+        },
+        {
+          "path": "locales/zhCN.lua",
+          "sha256": "eee9849d71f817b6ca58e1865c557e061de03e0d5c34b4ef61f5f9bd1ce9a24e"
+        },
+        {
+          "path": "locales/zhTW.lua",
+          "sha256": "eb24fbbfc8db7a8d5ffbcd0b2db72246a8a9b866ce712da08dc25819aecf12c0"
+        },
+        {
+          "path": "data/initialization.lua",
+          "sha256": "d85eb6dc833f57b4d60625bfb7da0ffadd7fe8144770a1b78cd1663f8cb7b905"
+        },
+        {
+          "path": "data/sounds.lua",
+          "sha256": "d202e620bb5304fc8963ef358b0266aea4a1717641771b63e1a8f332b6297707"
+        },
+        {
+          "path": "data/core.lua",
+          "sha256": "74d614f12a0ce3a01f3c7ab062e737947c072dc02544d8879262b74b77954239"
+        },
+        {
+          "path": "data/utils.lua",
+          "sha256": "2e3f71b0cebd32334b7852a56bd5a979b11af10278b5012dbc4c62bd9749f03e"
+        },
+        {
+          "path": "data/usersounds.lua",
+          "sha256": "72d322d0a20d608b14d5b7266d0afb9e421ccf796253f1065a3ab33a5b0c8744"
+        },
+        {
+          "path": "data/triggers.lua",
+          "sha256": "1e8cff791785f6f3893958f5f3e50e71535ee88c4e064c74f8507bb7c80f3ecf"
+        },
+        {
+          "path": "data/options.lua",
+          "sha256": "f372c7bbe5e078b95d5ad5b0bc4d4f56a14213d2629abfdb975cdba0e0ae8d14"
+        },
+        {
+          "path": "data/ui/shim.lua",
+          "sha256": "e98893c7171cbf020a8bf2ebb19ab070396ea626ef6d753915b9d259ea14eea8"
+        },
+        {
+          "path": "data/ui/design.lua",
+          "sha256": "26ca4f512f540af57d7dc8780fa940b1cb03ee172d49f3615f3bdebeb864303e"
+        },
+        {
+          "path": "data/ui/tabs.lua",
+          "sha256": "3f242dcfb236e55b1ba765d28c4c40268249aa8b66ff5b8b2c04d636e350c2e1"
+        },
+        {
+          "path": "data/ui/events.lua",
+          "sha256": "f8b33f459a0625871192723eced0601373cc6b24c098bc0648140166f2f9ccc3"
+        },
+        {
+          "path": "data/ui/general.lua",
+          "sha256": "0bca16486a0ab38181f344102ad93b50ab157b51ad87f8b98cd544f1259e0ce1"
+        },
+        {
+          "path": "data/ui/profiles.lua",
+          "sha256": "2957899f33e519c6245ec6e528fe02a4a9e9f383ef15bf74327c561134bafe01"
+        },
+        {
+          "path": "data/ui/debug.lua",
+          "sha256": "e1e01e5a124095e83a56857de717bdfef4b1e61846989272a9bc2f22873f15f1"
+        },
+        {
+          "path": "data/ui/sounds.lua",
+          "sha256": "e9177500de04d055905f81f44182c8e0abedd69bd9fc26927dea44ef4ccb9aa0"
+        },
+        {
+          "path": "data/ui/main.lua",
+          "sha256": "cd873af03f2813eeffb3e574f478e5f24e67f24441fddc4f48e50621095e2c9e"
+        },
+        {
+          "path": "data/battlepets.lua",
+          "sha256": "f58128aabd29c63a862d475da090656f5b68b545f3da16e9efba2a1957f2de76"
+        }
+      ],
+      "assets": [
+        {
+          "path": "media/BLU_Logo.png",
+          "sha256": "133442f591b1ae7139cda36cc4f4d55980393439b98fa1b0e3b5d3609fe5fb04"
+        },
+        {
+          "path": "media/icon.tga",
+          "sha256": "c1a06b6b4ae18562181b7ef484355c762f62771bfc3b2cab3d193e644123082d"
+        },
+        {
+          "path": "media/play.blp",
+          "sha256": "690bd796431609c81a4f53910c225e82360163dc50d3099854e4a18bd6b5d60c"
+        },
+        {
+          "path": "media/preview.png",
+          "sha256": "56870417a49673e1bc0f15bfea12bef6774baedb3c54eb4e73eb60cb419f7a27"
+        },
+        {
+          "path": "sounds/game/altered_beast_high.ogg",
+          "sha256": "7c219ed459cbe3831f14c6b2965970de95236103ed39c9ce18b2fc222984e854"
+        },
+        {
+          "path": "sounds/game/altered_beast_low.ogg",
+          "sha256": "3627afae4d335031d56f2873ba8d432c40a30bd5084711f3e0d4a2b8dd937e33"
+        },
+        {
+          "path": "sounds/game/altered_beast_med.ogg",
+          "sha256": "fc03d87e9c4c131d06e3e66672137a17e277f942f17250f910a830ce8711a2ca"
+        },
+        {
+          "path": "sounds/game/assassins_creed_high.ogg",
+          "sha256": "c2eb38020e08944e479d5aa6000d605f62c1875f5924020b732f7c144024f402"
+        },
+        {
+          "path": "sounds/game/assassins_creed_low.ogg",
+          "sha256": "202fbc3752d9b3ed940e9c7b46d194510261764042cf0378a015cc2c8fae8f66"
+        },
+        {
+          "path": "sounds/game/assassins_creed_med.ogg",
+          "sha256": "64d01a145fe346da7a838ca53123b319bfb29a42b4be1027014ec9bdb972d93c"
+        },
+        {
+          "path": "sounds/game/castlevania_high.ogg",
+          "sha256": "3ca40e103a4f4b5d9a6807995a1e759001d95a5b98bb07e5329d4a77b0959845"
+        },
+        {
+          "path": "sounds/game/castlevania_low.ogg",
+          "sha256": "502a187ad1e6e96e42c33fb48a1d2e09911f2f3960f262b037ecb326b9b4b99e"
+        },
+        {
+          "path": "sounds/game/castlevania_med.ogg",
+          "sha256": "2b334a0bb6eed243073dd430e930b8ff233e62dd3cb3545fb1099d8db889e812"
+        },
+        {
+          "path": "sounds/game/diablo_2_high.ogg",
+          "sha256": "19d08d0a8c224cd73269f036e5d89520f2eaf26c57332f6178cc889f6cb5f346"
+        },
+        {
+          "path": "sounds/game/diablo_2_low.ogg",
+          "sha256": "b03d54b2286dd91f703ea247b0a87469311fb4f739ee2f836368d550f6f96a5b"
+        },
+        {
+          "path": "sounds/game/diablo_2_med.ogg",
+          "sha256": "745e48bc43d5db128b6edca50adea20fdc74a9b818c22d95ffc5ac6b6121f02c"
+        },
+        {
+          "path": "sounds/game/dota_2_high.ogg",
+          "sha256": "75506ff55f54bd80aad93112fbfe5b42a36f61c15ea4de067c06c97a156a9d42"
+        },
+        {
+          "path": "sounds/game/dota_2_low.ogg",
+          "sha256": "ae28750b69d6cb33aa5822497c3e1267755edcf88db8c93ce6409086b6d09466"
+        },
+        {
+          "path": "sounds/game/dota_2_med.ogg",
+          "sha256": "16758200ea7a572a1e1deac4ee0d648ca4516a4286b3694fcfedb0f38b44ee06"
+        },
+        {
+          "path": "sounds/game/dragon_quest_high.ogg",
+          "sha256": "7bcf16c0c2113b518602ba7bbca4ffaa2a7d30ba14461dacc34e1a442cf870b7"
+        },
+        {
+          "path": "sounds/game/dragon_quest_low.ogg",
+          "sha256": "9696e0beb8043510eac049b3c0a8029039cdf5cb4711e72c0d1d8a35a4276321"
+        },
+        {
+          "path": "sounds/game/dragon_quest_med.ogg",
+          "sha256": "fe293ffbcfa5f7156e44b4a02cb56ac18b9ff5a99e0d9633c01eb50ab02f2a85"
+        },
+        {
+          "path": "sounds/game/elden_ring-1_high.ogg",
+          "sha256": "e447037bdef1807edfe63096e65420debd61e3961fa6fa068baafcaff8edc378"
+        },
+        {
+          "path": "sounds/game/elden_ring-1_low.ogg",
+          "sha256": "89eb315cbd919d783def9fb0b3247cad802f85576764cf82e95611dcbfad1bd8"
+        },
+        {
+          "path": "sounds/game/elden_ring-1_med.ogg",
+          "sha256": "23e6f7df61a2b081bea09782f4d5c73eb9039d4e60fb0af964401d5b27929e79"
+        },
+        {
+          "path": "sounds/game/elden_ring-2_high.ogg",
+          "sha256": "84fee0e29dfc8559f6092e4be7da8fa545da1f012d85429de89199f504dd698d"
+        },
+        {
+          "path": "sounds/game/elden_ring-2_low.ogg",
+          "sha256": "059a959ce8b22f541573e982b44f8d42339fb43f675386ee9f494cab375db68c"
+        },
+        {
+          "path": "sounds/game/elden_ring-2_med.ogg",
+          "sha256": "dce9b9244fe9e80f4513b530f9e152c452f5dc7e26bf87e9e1d5e3d90cb722bf"
+        },
+        {
+          "path": "sounds/game/elden_ring-3_high.ogg",
+          "sha256": "ec982ae8e2758237b52c2d10f930f8219d91871dc212421a843fd90f0cecbe54"
+        },
+        {
+          "path": "sounds/game/elden_ring-3_low.ogg",
+          "sha256": "6a2277c37d4fb7561be911b7831a230f8ec9930d21c6f2d56f92132b13410be7"
+        },
+        {
+          "path": "sounds/game/elden_ring-3_med.ogg",
+          "sha256": "b8cc6b76366a915529b915f1291d4f38aab9490cfff6886ea84a1499b82f0fdd"
+        },
+        {
+          "path": "sounds/game/elden_ring-4_high.ogg",
+          "sha256": "5c6180bbc4a3d6cdacba65a7d8d9e1ded0e571d16a28379a20e3169edb468563"
+        },
+        {
+          "path": "sounds/game/elden_ring-4_low.ogg",
+          "sha256": "b99ec18db0ebf27e485da552c24d2c5679c42d8e2fc1d96c98252d18a6d6b3f2"
+        },
+        {
+          "path": "sounds/game/elden_ring-4_med.ogg",
+          "sha256": "732d704d96cca4d9c3cdd165cd51748257ebb65a8aaf7cbf0c7854e7f36a4ab2"
+        },
+        {
+          "path": "sounds/game/elden_ring-5_high.ogg",
+          "sha256": "38c170fe87c90ebd8e110424f5a7df5b0371655f6bdad12b9eb4a431fa999e1c"
+        },
+        {
+          "path": "sounds/game/elden_ring-5_low.ogg",
+          "sha256": "1f3d3bdf5e54fbd6ff31353d483d25a0b77bd0bc21d72d0e30205d0ddd37df86"
+        },
+        {
+          "path": "sounds/game/elden_ring-5_med.ogg",
+          "sha256": "dd34ea9c68f8781ffbbf2647240b279f24afe63caa4a2d5ad6e83bb1aea02ea5"
+        },
+        {
+          "path": "sounds/game/elden_ring-6_high.ogg",
+          "sha256": "7c59dbc1aedcd2d6516474c9170b03bf203bc49a6655ea0ff378510bc1e3dc62"
+        },
+        {
+          "path": "sounds/game/elden_ring-6_low.ogg",
+          "sha256": "8958e96be4d39ebd5ac463b9e807ebffca0ed087bf848d1827646acc54f99aa5"
+        },
+        {
+          "path": "sounds/game/elden_ring-6_med.ogg",
+          "sha256": "c82e65cc830c38943f55494f8083b1d1d49ce94ae4e09f932cfd8a47cfa4395c"
+        },
+        {
+          "path": "sounds/game/everquest_high.ogg",
+          "sha256": "00814bdbd2631de7ace1e2811567b4c0931216d9ac2375112817f9a2ae932739"
+        },
+        {
+          "path": "sounds/game/everquest_low.ogg",
+          "sha256": "70a63ae9e390bb10dcfcaa901e6bf8947dbc9514241fbe820bb0010810793bbe"
+        },
+        {
+          "path": "sounds/game/everquest_med.ogg",
+          "sha256": "4e9ee12ff92ee2d71d69c02966f6973b78438deb2cc88a94c0b6607f5665e3ea"
+        },
+        {
+          "path": "sounds/game/fallout_3_high.ogg",
+          "sha256": "d108c412a3c44f880fb251e2751f09fe13f386dd5810ebebf5f98c04aada7dac"
+        },
+        {
+          "path": "sounds/game/fallout_3_low.ogg",
+          "sha256": "efe12713ba5276f129e3306bb20288d533a93a50ea0934295d71d7903902ccc8"
+        },
+        {
+          "path": "sounds/game/fallout_3_med.ogg",
+          "sha256": "482457bc704dc9973059aac4c3972a12e464f08f75379279b4d0d2b715dc6bc5"
+        },
+        {
+          "path": "sounds/game/fallout_new_vegas_high.ogg",
+          "sha256": "791f4abb13094aa3b3d15d6c87238d78f4446cb77ea7318f5a241f18cd29e1ab"
+        },
+        {
+          "path": "sounds/game/fallout_new_vegas_low.ogg",
+          "sha256": "7e7211e6527ea4c5f7ce418017ec6df011e1c1021af04605ae959a90ebc63824"
+        },
+        {
+          "path": "sounds/game/fallout_new_vegas_med.ogg",
+          "sha256": "8d169a249f336c9198fa0e4890a4ae827320e07904444a387cc1fc668bfed3b5"
+        },
+        {
+          "path": "sounds/game/final_fantasy_high.ogg",
+          "sha256": "9e956323fb16095e5cc982a7d17960cd141534b992645abab3ae18f28207b67e"
+        },
+        {
+          "path": "sounds/game/final_fantasy_low.ogg",
+          "sha256": "e96e8c82c7c3023f7837927c85f3f0e8440aa553c52c8c81bffe8e6725647170"
+        },
+        {
+          "path": "sounds/game/final_fantasy_med.ogg",
+          "sha256": "b7639fefb214500d9beb685eb3a882b516f48bafdf4265d4b226d7e1a3776ff3"
+        },
+        {
+          "path": "sounds/game/fire_emblem_awakening_high.ogg",
+          "sha256": "d54268f58995c2048bde41c7a78d7f1b1adae4e2525a2c2071f656c70a8f7d3a"
+        },
+        {
+          "path": "sounds/game/fire_emblem_awakening_low.ogg",
+          "sha256": "a32d16243493c6cb600fe7d8f67d7bcc8d74d6d9f2fc586a4b915cea313c5451"
+        },
+        {
+          "path": "sounds/game/fire_emblem_awakening_med.ogg",
+          "sha256": "c6d6e78c91687b0b118dfbefb7e446c70e47869326b42d81626ec6a03e04ccbc"
+        },
+        {
+          "path": "sounds/game/fire_emblem_high.ogg",
+          "sha256": "1335efca36bf389b7974b6a29debeb5c7fe7d0d9a2ea986527a798d7edd045e4"
+        },
+        {
+          "path": "sounds/game/fire_emblem_low.ogg",
+          "sha256": "8650f45e5038ff1071b2ceb33495ae580f67a80ac290b5e2ec6f826f6c7812fa"
+        },
+        {
+          "path": "sounds/game/fire_emblem_med.ogg",
+          "sha256": "ef0a60912e2be07de5fb6161d8c10d2846e560ffabf0bc17720c3e6b2a46b3a3"
+        },
+        {
+          "path": "sounds/game/fly_for_fun_high.ogg",
+          "sha256": "04a8fc8f17714000eeba8e26659ef25cb7d8dbdd15b2d5c90838b30313ec80d1"
+        },
+        {
+          "path": "sounds/game/fly_for_fun_low.ogg",
+          "sha256": "924be5b8fdd11ece01178ff03c163b018dc3af81b02155e5c8194ba85ff9d9fa"
+        },
+        {
+          "path": "sounds/game/fly_for_fun_med.ogg",
+          "sha256": "1b7a9d2ddffb9dedae9950b9451d1358fba4ded43014efc9fd7accb5b7d495f4"
+        },
+        {
+          "path": "sounds/game/fortnite_high.ogg",
+          "sha256": "c581b7d517f763e1959c605fb3fe03c10d3bb847000fca35fb7c0b7244bcb49b"
+        },
+        {
+          "path": "sounds/game/fortnite_low.ogg",
+          "sha256": "a59138dc00d5854938e15000f017cc4871ea3967c755617f9c9f180944a6ce38"
+        },
+        {
+          "path": "sounds/game/fortnite_med.ogg",
+          "sha256": "f68ac479336a66fde52e5a6b6af432a8da4efc5f0a0a75e0fcf85955c54b9f99"
+        },
+        {
+          "path": "sounds/game/gta_san_andreas_high.ogg",
+          "sha256": "3ececd1dfeed04f6050d0ef5af06bb0528ad3f33915fa8d5a797cdda0883ab3c"
+        },
+        {
+          "path": "sounds/game/gta_san_andreas_low.ogg",
+          "sha256": "5714d38e1adaf9c20667104179d7aed4829ace0249454a97920a5690041ed00a"
+        },
+        {
+          "path": "sounds/game/gta_san_andreas_med.ogg",
+          "sha256": "55962a871bab20661cccf06a7bc2ce33f91ea2167138eb7d815fef1595a1fb55"
+        },
+        {
+          "path": "sounds/game/kingdom_hearts_3_high.ogg",
+          "sha256": "90be3e118175f18d1ee38b0b64e93719eb02130ec37d6740eeae20f3e66274ad"
+        },
+        {
+          "path": "sounds/game/kingdom_hearts_3_low.ogg",
+          "sha256": "e96273e3f5cb1810b224271769e6d83c21f23776d839c1f0d2fe81067adfbe88"
+        },
+        {
+          "path": "sounds/game/kingdom_hearts_3_med.ogg",
+          "sha256": "69285a716f2b8fd1e8cb8ec11413c968bfe3cb74441a46ba53bae651d066735a"
+        },
+        {
+          "path": "sounds/game/kirby-1_high.ogg",
+          "sha256": "87f8702a505fc74c04ddc3686c93db7027de56ba1987b9a299134ad3882345ae"
+        },
+        {
+          "path": "sounds/game/kirby-1_low.ogg",
+          "sha256": "a6e6192dc7d22c38d1ed1bff06ff92fccbe147ee99f246d195b0393a38dacf20"
+        },
+        {
+          "path": "sounds/game/kirby-1_med.ogg",
+          "sha256": "e2552140bed246a51968d6e4163824c7a7067fd5a3a5ab1a3a1ab1cecdeb7e88"
+        },
+        {
+          "path": "sounds/game/kirby-2_high.ogg",
+          "sha256": "cd7107f0cc114baa776f62d6d58713ba54da057998e761b3d129f33ca15cdc6e"
+        },
+        {
+          "path": "sounds/game/kirby-2_low.ogg",
+          "sha256": "3f869bdc5f38f2cfd19aa8e0dd3967c05c5d7c220da0584cf2782bfb99c244d5"
+        },
+        {
+          "path": "sounds/game/kirby-2_med.ogg",
+          "sha256": "4311aad73fbcaf9a43ab8fc28ef111cb5022cff1d3a589b45d5c8dfa05208138"
+        },
+        {
+          "path": "sounds/game/league_of_legends_high.ogg",
+          "sha256": "a7e8793f7883250b1131cc60c99c1d188f29658e16f9572f3fc96bec8b280990"
+        },
+        {
+          "path": "sounds/game/league_of_legends_low.ogg",
+          "sha256": "50b8fb4ad2e962fdcb9e03249afd625033859c84f1ed1a7d88faf2a13814df0e"
+        },
+        {
+          "path": "sounds/game/league_of_legends_med.ogg",
+          "sha256": "1759326a6d6a801adec47a89b53ac5556f69a9f98ba1620b9d308ed95ff8fa5d"
+        },
+        {
+          "path": "sounds/game/legend_of_zelda_high.ogg",
+          "sha256": "5327042c37cb63f97965ce83f5f59cb5f89358eb0e1b6276fad8a715fd06d544"
+        },
+        {
+          "path": "sounds/game/legend_of_zelda_low.ogg",
+          "sha256": "0771b397f65e5e6b8c0d233588896fa988dd697590f2e0571d7f1e31e3a42f52"
+        },
+        {
+          "path": "sounds/game/legend_of_zelda_med.ogg",
+          "sha256": "b1ac177701522c2555fd304a1033f930511d65efeecdb5eea414cfd52bed9144"
+        },
+        {
+          "path": "sounds/game/maplestory_high.ogg",
+          "sha256": "e632c96b3465c52ff06a40f88e7ce5006ff05c119a6085aba53913981c59d5be"
+        },
+        {
+          "path": "sounds/game/maplestory_low.ogg",
+          "sha256": "2ca6ce6c075bf9bb69c7d8cdb8a459f5214b6958775dfc7030eeb03110b21bf5"
+        },
+        {
+          "path": "sounds/game/maplestory_med.ogg",
+          "sha256": "76504f19cc39ffd054e043e70a59e4e2a5942d7278374fb0612f09b6aa72e6fa"
+        },
+        {
+          "path": "sounds/game/metalgear_solid_high.ogg",
+          "sha256": "777a7fd9f0f2579c148708c46155d0b5d2bd7cedab29c9e6ed26ebc352fd21b0"
+        },
+        {
+          "path": "sounds/game/metalgear_solid_low.ogg",
+          "sha256": "6c0b4ceeda14e01ae32e95a0c74d4f5b1a851c4763edec6cbe106eb8c3ad0594"
+        },
+        {
+          "path": "sounds/game/metalgear_solid_med.ogg",
+          "sha256": "1c7abfff81b73c6a1f8c052c636b55a5a204071c024e30ae30abc2cd852637ac"
+        },
+        {
+          "path": "sounds/game/minecraft_high.ogg",
+          "sha256": "89797ab9368b810e1fd4a25b4d91cdce352fa36e94640001bfd31d6d852aaedd"
+        },
+        {
+          "path": "sounds/game/minecraft_low.ogg",
+          "sha256": "fe594a14bb836971f5280283b146cec2af74a155428ebb9c761d6b61cd2f0cb0"
+        },
+        {
+          "path": "sounds/game/minecraft_med.ogg",
+          "sha256": "1baf521bb37819427c4451907eef185de7b703145c000724d5fca724ccdef1bb"
+        },
+        {
+          "path": "sounds/game/modern_warfare_2_high.ogg",
+          "sha256": "5cfaf75a099860d437047fe12712cae99b8faad4a2a1a6c24c3715682d86fe82"
+        },
+        {
+          "path": "sounds/game/modern_warfare_2_low.ogg",
+          "sha256": "45945adf72f54958f35098d38bee0618d59653d72ef0c4a3071d5d5bf670392c"
+        },
+        {
+          "path": "sounds/game/modern_warfare_2_med.ogg",
+          "sha256": "c79a2709a93d45db9152f5b30659ece2a0f2e01a2248d7f439ea26b093fd5343"
+        },
+        {
+          "path": "sounds/game/morrowind_high.ogg",
+          "sha256": "a5aad49dc4bc5d6ed0f318fa23e056b97ad6a3db4677016911c519585375984a"
+        },
+        {
+          "path": "sounds/game/morrowind_low.ogg",
+          "sha256": "5f5d47cd96d449781792f621bd059c54019f2896c805169530083a90b76927d9"
+        },
+        {
+          "path": "sounds/game/morrowind_med.ogg",
+          "sha256": "bb1cc3f4fc5a6bbf77b101645596ea4715607180a604da0ad4266c222619e716"
+        },
+        {
+          "path": "sounds/game/old_school_runescape_high.ogg",
+          "sha256": "e603763665779afff4ff18843585bf209cfb5e0f23ce2c2b8fcb16cb9dfe7470"
+        },
+        {
+          "path": "sounds/game/old_school_runescape_low.ogg",
+          "sha256": "d8f9750938d356d4ef2fd9389b28c1a87e2690ed95d7821348b452d8a1eddf75"
+        },
+        {
+          "path": "sounds/game/old_school_runescape_med.ogg",
+          "sha256": "27edde59c8454b1bd2d959368150d26bd1e0c14fa3a693769b402e76070b6c3f"
+        },
+        {
+          "path": "sounds/game/palworld_high.ogg",
+          "sha256": "626018abbf5e2177e40bf7f6d50cfe47fdcd501543fe881d6e5c6b933c857f9d"
+        },
+        {
+          "path": "sounds/game/palworld_low.ogg",
+          "sha256": "cbbf1ac15f736240538b2421dae22972815ab908cde6049597fd8fac6602a1b2"
+        },
+        {
+          "path": "sounds/game/palworld_med.ogg",
+          "sha256": "31cad81117fc3cc41dfc4ce4f69ff51107f6d62fbbe86696d600532ca5d5636c"
+        },
+        {
+          "path": "sounds/game/path_of_exile_high.ogg",
+          "sha256": "32a840a8e1bfcb5b4133404e82332d6568a3eddc566a3ac11bc40bd2aa0ef6c7"
+        },
+        {
+          "path": "sounds/game/path_of_exile_low.ogg",
+          "sha256": "bbb056257908bc705a6198180e1190dea627856b8451e278545fdbb28a7784f6"
+        },
+        {
+          "path": "sounds/game/path_of_exile_med.ogg",
+          "sha256": "633dc874f28c808225b631b7db4f4004c8f0aa9a2d5bedb47fec000d02f8dc0e"
+        },
+        {
+          "path": "sounds/game/pokemon_high.ogg",
+          "sha256": "81dbf30b22183204a7df94b785572592d33ff326dcb0fa8aed17448cb140de1f"
+        },
+        {
+          "path": "sounds/game/pokemon_low.ogg",
+          "sha256": "3e95a0c46bb737e4e38bc4002166adec41a8814868e6414736a4bf69e8e70c67"
+        },
+        {
+          "path": "sounds/game/pokemon_med.ogg",
+          "sha256": "501d57a04b7bcfcad75140d3d52bf9cd2adf04ea9283b6cb88eff07a4b33285e"
+        },
+        {
+          "path": "sounds/game/ragnarok_online_high.ogg",
+          "sha256": "1078ce90b043b2cacfaceea48e5e47514a3ffec08bd9253136f48b85124b9e53"
+        },
+        {
+          "path": "sounds/game/ragnarok_online_low.ogg",
+          "sha256": "4c0eafb1b7d1cb68b721e54cca7f4b385ba0ba958e72fabb3403c204e1535635"
+        },
+        {
+          "path": "sounds/game/ragnarok_online_med.ogg",
+          "sha256": "fbbc1840501de5483757b1642227659136f99c1d832e1af8efcfc709d96c975d"
+        },
+        {
+          "path": "sounds/game/shining_force_2_high.ogg",
+          "sha256": "75a8a15f181a2cb13d416bad8b9334102d3fa35020d7d2d0da3a1bd9d656ce3b"
+        },
+        {
+          "path": "sounds/game/shining_force_2_low.ogg",
+          "sha256": "1cf396ba56ef0159f01362d7d8597d0aab983cbce3e2b279ea69af9382d9e33d"
+        },
+        {
+          "path": "sounds/game/shining_force_2_med.ogg",
+          "sha256": "578db472cbfaaac331b465a44deab8edc1bee7747d779851caa18759226aff82"
+        },
+        {
+          "path": "sounds/game/shining_force_3-10_high.ogg",
+          "sha256": "483c1296b7c1c19e9d43e32137a8f80a3d4ee609e4ce3d53556d6c6417b3c876"
+        },
+        {
+          "path": "sounds/game/shining_force_3-10_low.ogg",
+          "sha256": "7c7e3581d068f09ee64c1a0912f1ff3002ebedb83596b7c6f20df2c04a67178f"
+        },
+        {
+          "path": "sounds/game/shining_force_3-10_med.ogg",
+          "sha256": "02476cff934b73a7928188f4c2bcba47cbd164d3f5cf6beff771853bbbc109bd"
+        },
+        {
+          "path": "sounds/game/shining_force_3-11_high.ogg",
+          "sha256": "18991d3b1824950a347782e0278bff3e2b655bd483ba009d87fa8f17239de928"
+        },
+        {
+          "path": "sounds/game/shining_force_3-11_low.ogg",
+          "sha256": "b523b7f5f51d9eb4c08eb66c087dcadd37a5befb11c3ddc560dcb04d34c5027f"
+        },
+        {
+          "path": "sounds/game/shining_force_3-11_med.ogg",
+          "sha256": "22aa84a4aaa27371406458c194a57507f812336410a4c3c8de7edfbbf6eacfa5"
+        },
+        {
+          "path": "sounds/game/shining_force_3-1_high.ogg",
+          "sha256": "57a6a0a9800e19145d05987c35409929d75bd205c9b84b864d6ed8e66be8817c"
+        },
+        {
+          "path": "sounds/game/shining_force_3-1_low.ogg",
+          "sha256": "fe842f0e980d1d857dcb769bfb7b0ca14148ba704d09a09419c8a00f876bb5e2"
+        },
+        {
+          "path": "sounds/game/shining_force_3-1_med.ogg",
+          "sha256": "1011659d0d457033051caf3cf13eb33ca56519d619429bbcf7bf2c1309b61066"
+        },
+        {
+          "path": "sounds/game/shining_force_3-2_high.ogg",
+          "sha256": "5524533c75c2b05f36bf0084195ad089878b8e858bc8d1ed2fecc8ca31d630a1"
+        },
+        {
+          "path": "sounds/game/shining_force_3-2_low.ogg",
+          "sha256": "25515e373285366a90fab9b43f86eb3ed783bfdc0066e5ae40210f271bfbc5b5"
+        },
+        {
+          "path": "sounds/game/shining_force_3-2_med.ogg",
+          "sha256": "24901e021935ada4a58606011bb9a6690f8d8316ac4c403f9abcd0e230b4f67e"
+        },
+        {
+          "path": "sounds/game/shining_force_3-3_high.ogg",
+          "sha256": "d1c698b7a045f08629e10632de291ebf84a1fc00188384c9f3757823a60a65e8"
+        },
+        {
+          "path": "sounds/game/shining_force_3-3_low.ogg",
+          "sha256": "50597c4ea3b377da2e2d8e82b4fb99f37510d0500234403f8d8b4ee81d3459fc"
+        },
+        {
+          "path": "sounds/game/shining_force_3-3_med.ogg",
+          "sha256": "3fbc29102b1aa4f4203f92e0ad87eae1ffb4fc40d17f74954e880a032e73a8a4"
+        },
+        {
+          "path": "sounds/game/shining_force_3-4_high.ogg",
+          "sha256": "d0e2742dc0e3d46d59db816650ea5f08f37b7c6ccc6c694106c31d26548d51e3"
+        },
+        {
+          "path": "sounds/game/shining_force_3-4_low.ogg",
+          "sha256": "4317e790f551553ff18361e7b6d4ee16cb3219ffc2417538a62844d7f0efe6b6"
+        },
+        {
+          "path": "sounds/game/shining_force_3-4_med.ogg",
+          "sha256": "2eca9a35f9f6dafe8695988aa2d8b680e0a481839526d2fcc85526e31b98c340"
+        },
+        {
+          "path": "sounds/game/shining_force_3-5_high.ogg",
+          "sha256": "f634f3c8b39aacc464e340680a4e73fdab2a56757d7e042e2ccfa32488107984"
+        },
+        {
+          "path": "sounds/game/shining_force_3-5_low.ogg",
+          "sha256": "7d47eee2849ada5314fb307bb822980bb64b52285df7877fff14b142ac1e4180"
+        },
+        {
+          "path": "sounds/game/shining_force_3-5_med.ogg",
+          "sha256": "a8d98b0b7c2356515c3eb2d617e4132addb3aa71eb418634cd6757e2af1d8551"
+        },
+        {
+          "path": "sounds/game/shining_force_3-6_high.ogg",
+          "sha256": "c89ac3435d42f7022b7d9044eb512c0e24e5e3e7299f8e621675425f3983ef6d"
+        },
+        {
+          "path": "sounds/game/shining_force_3-6_low.ogg",
+          "sha256": "a37dbc3b12da9ac8c4132cd71a071db6faf6a8261b41865da83d1a99cae49fd8"
+        },
+        {
+          "path": "sounds/game/shining_force_3-6_med.ogg",
+          "sha256": "85eb378adf43129ebb0082d554ded90b5c9a94367374fad58538315825de2a16"
+        },
+        {
+          "path": "sounds/game/shining_force_3-7_high.ogg",
+          "sha256": "c75dddb54898e13f97c7061fa46d3a455248c64076f79606d8f47c71a5100639"
+        },
+        {
+          "path": "sounds/game/shining_force_3-7_low.ogg",
+          "sha256": "b0ad68f986f622eadddbdf96ddc859d5e396d2c7b0c6ea9a2f0d83e7932008b6"
+        },
+        {
+          "path": "sounds/game/shining_force_3-7_med.ogg",
+          "sha256": "e0252ecb922f1f4ef0131a5fb7666d79a5ca12ac6cc99a180826fd4935d8786f"
+        },
+        {
+          "path": "sounds/game/shining_force_3-8_high.ogg",
+          "sha256": "f9ab99ef6133b56686beb9c8f3b26ffb5907e0cb46bf0c4e6c6709d017afec0e"
+        },
+        {
+          "path": "sounds/game/shining_force_3-8_low.ogg",
+          "sha256": "43a431889e336fd70d5a7ae340d77d927c53ff41f98c3481b2fe427acf7c6808"
+        },
+        {
+          "path": "sounds/game/shining_force_3-8_med.ogg",
+          "sha256": "1097252de98cb813d093784be1adcf324fca24de84e0c0dcc255f24e71a3ecfa"
+        },
+        {
+          "path": "sounds/game/shining_force_3-9_high.ogg",
+          "sha256": "847c30a1915495cbfa94fcb82800a571c0b80d4e5a9953cd47c25fdcfcb2fee1"
+        },
+        {
+          "path": "sounds/game/shining_force_3-9_low.ogg",
+          "sha256": "208ae734e6d845e1e5a06dbdfb0847c59575331b9e65f97861c3cae637bc9166"
+        },
+        {
+          "path": "sounds/game/shining_force_3-9_med.ogg",
+          "sha256": "b0fca612620ed131a0adb4d8b8cbac8b69eecb595953070917d308a84c1a69e0"
+        },
+        {
+          "path": "sounds/game/skyrim_high.ogg",
+          "sha256": "1fe05235a871ff48a55b12b53b1cbe59311023f355a90302476685e0e3bbf991"
+        },
+        {
+          "path": "sounds/game/skyrim_low.ogg",
+          "sha256": "e2c2989a4ad0134677a1434d2e4db10923a11303022c3807d9fa10adf8054c05"
+        },
+        {
+          "path": "sounds/game/skyrim_med.ogg",
+          "sha256": "6bb01b59de130783d3ba83a89dec4a43815174db5f34697500d3cb5488068e40"
+        },
+        {
+          "path": "sounds/game/sonic_the_hedgehog_high.ogg",
+          "sha256": "a3518de067f310c14aad10193c816c38cb7d4cfaf6e6db17fa2e0beceafcdda2"
+        },
+        {
+          "path": "sounds/game/sonic_the_hedgehog_low.ogg",
+          "sha256": "ccaebefa99c822fdae3242b459c545f68adc41fadcb9c477ea8b5b369b344107"
+        },
+        {
+          "path": "sounds/game/sonic_the_hedgehog_med.ogg",
+          "sha256": "8b1b4270f42f3e34679d0c256f727804f62d2c3babc7a4943cd44950d11f25f0"
+        },
+        {
+          "path": "sounds/game/spyro_the_dragon_high.ogg",
+          "sha256": "9ba31928485e6582ba40cfdfc808b8c471a464f6d8dcb416e99a8eba31566aaa"
+        },
+        {
+          "path": "sounds/game/spyro_the_dragon_low.ogg",
+          "sha256": "84e39cbafc2c6a2721aa13b5335a3e4d6e6457bf77c72837853b775ba1bc61a7"
+        },
+        {
+          "path": "sounds/game/spyro_the_dragon_med.ogg",
+          "sha256": "5bafad4783a57d40d990d200c451bc06e1ffc990487cf1ac3a2f5bc284636b93"
+        },
+        {
+          "path": "sounds/game/super_mario_bros_3_high.ogg",
+          "sha256": "067a7c4609fcbc1a21fc6250b7eb35216a9ce2a085225cb1d6618058091471d5"
+        },
+        {
+          "path": "sounds/game/super_mario_bros_3_low.ogg",
+          "sha256": "724a96b0128bf33a07149c42bcb3a965ad8339b52b6753d8221322eba4f6b58c"
+        },
+        {
+          "path": "sounds/game/super_mario_bros_3_med.ogg",
+          "sha256": "73b226ba12975e12692a77a3b9ec7b82ab40cebf9efd37c1549a241b464bd04c"
+        },
+        {
+          "path": "sounds/game/warcraft_3-2_high.ogg",
+          "sha256": "0b2b9375bc481295c13470c0383a7307c731ec2e659e55fd85852cad1a414618"
+        },
+        {
+          "path": "sounds/game/warcraft_3-2_low.ogg",
+          "sha256": "4a91dfa86eba35b164b1cba30a8fb61026581488dde78894f958fa1c0a62f9a5"
+        },
+        {
+          "path": "sounds/game/warcraft_3-2_med.ogg",
+          "sha256": "f8c32a5c4ce2f5f79e4c6577d787e1ef7da700f91874eb6fc06f7b04153bdfda"
+        },
+        {
+          "path": "sounds/game/warcraft_3-3_high.ogg",
+          "sha256": "a56799fa4bd05e03d1ddd6ab1c58025b70208b36cfead8abe596b9b125b77f10"
+        },
+        {
+          "path": "sounds/game/warcraft_3-3_low.ogg",
+          "sha256": "abbc66ff29ca4a52308e4a43600c495c4adf11e533b0bff30281af91eeb1872a"
+        },
+        {
+          "path": "sounds/game/warcraft_3-3_med.ogg",
+          "sha256": "2c1427d67673795eea694beb9ef4e6cf36cd5ef4c1aa9efee8717ae19121fb87"
+        },
+        {
+          "path": "sounds/game/warcraft_3_high.ogg",
+          "sha256": "70e5093ae17836d6ab282bc42ab6a11860826a4c0152741401f79c9dde545bb3"
+        },
+        {
+          "path": "sounds/game/warcraft_3_low.ogg",
+          "sha256": "ee0b1c43f7c46f2660cec9af9c1fdae5846a1d7f5fe6bb5b01d34b56a308b6c5"
+        },
+        {
+          "path": "sounds/game/warcraft_3_med.ogg",
+          "sha256": "fccc91c0da00b6f101315134319eece16c7ef95066acbe532413a9aa8a744219"
+        },
+        {
+          "path": "sounds/game/witcher_3-1_high.ogg",
+          "sha256": "fd7b4078dd040718b68ab5d9356354c3f0aca320331e67e69c8963938e279bb8"
+        },
+        {
+          "path": "sounds/game/witcher_3-1_low.ogg",
+          "sha256": "1f1b7656391d4574d7a76342b57916d54ce79f58b60acc2355479a2408d690ed"
+        },
+        {
+          "path": "sounds/game/witcher_3-1_med.ogg",
+          "sha256": "14d034ccd07e425398471deec90170b4e01be1eaee6b8d27c0f77b1bcad923db"
+        },
+        {
+          "path": "sounds/game/witcher_3-2_high.ogg",
+          "sha256": "c1eddb976a2c8d5d7ee0c55a3fdab4251371830a1965ccda8355aefcbb494130"
+        },
+        {
+          "path": "sounds/game/witcher_3-2_low.ogg",
+          "sha256": "336ee219c4e1ed489890e5c54d2c1841d7362611e7226c11349ca805f6e3fe71"
+        },
+        {
+          "path": "sounds/game/witcher_3-2_med.ogg",
+          "sha256": "cce9172dc5939bc7a81c627eb1d0459ac1f5bdde6337f9e8411c2d691f9fb99c"
+        },
+        {
+          "path": "sounds/wow_default/achievement_default_high.ogg",
+          "sha256": "2c140771b0bdac71a4782877a0248f0a5359fd01a9a54a31c088f47e9eda4199"
+        },
+        {
+          "path": "sounds/wow_default/achievement_default_low.ogg",
+          "sha256": "fb1368203bf5e76f56567a51a4afb1d2e3db5ff0afaf1cda4a61da34b3a5b3ee"
+        },
+        {
+          "path": "sounds/wow_default/achievement_default_med.ogg",
+          "sha256": "bd6a66c9289b43304809640b6baead9f80d6b7ed6cd8de5215387097de61bc10"
+        },
+        {
+          "path": "sounds/wow_default/battle_pet_level_default_high.ogg",
+          "sha256": "26f83c7b93386ac198b741f3bf46f253dc2d0e9270f847424d85283ca6c63ca7"
+        },
+        {
+          "path": "sounds/wow_default/battle_pet_level_default_low.ogg",
+          "sha256": "71517ad1b769fee6c39878f9c7218c47d469e3176f71d94e842044f25cd04777"
+        },
+        {
+          "path": "sounds/wow_default/battle_pet_level_default_med.ogg",
+          "sha256": "ec7a887f103b916c31473452dd3e270a5d40877b3509aa5a383512bd480b1ed3"
+        },
+        {
+          "path": "sounds/wow_default/honor_default_high.ogg",
+          "sha256": "58df64136b972b3d8e0d281aad5fbfce2a823270789d6f5dff72e66be3c90a17"
+        },
+        {
+          "path": "sounds/wow_default/honor_default_low.ogg",
+          "sha256": "81719e6d6439bbe5a567802b7888906bd59807926555a4c45ad2becd5cc5d11d"
+        },
+        {
+          "path": "sounds/wow_default/honor_default_med.ogg",
+          "sha256": "263388aa29b4b9a3ceb4bba9186d8f7f16ae28564759a9dce781dbbcfd9529d0"
+        },
+        {
+          "path": "sounds/wow_default/level_default_high.ogg",
+          "sha256": "f3096f47f194807805c7c3dd7f3a239a3fa328829fbb6008aa59ddacb8fa84c1"
+        },
+        {
+          "path": "sounds/wow_default/level_default_low.ogg",
+          "sha256": "b1c6333c5942be46f8a0d6ab75e2819d8964668ebc219859cfad03a80a9e7b86"
+        },
+        {
+          "path": "sounds/wow_default/level_default_med.ogg",
+          "sha256": "ce64d4e08c0fd87373f24e6760b2d3c0f8a0e49e662833af449b28b1c5d63d97"
+        },
+        {
+          "path": "sounds/wow_default/post_default_high.ogg",
+          "sha256": "5b1092bf9128ff6715da56526ec95f3eeee9b9a228f4022ad44409ecb7634f5a"
+        },
+        {
+          "path": "sounds/wow_default/post_default_low.ogg",
+          "sha256": "5e076deb588cc77a0c6dbfe04dc2b1ef0159b579c4375ec1787a8fd198b09705"
+        },
+        {
+          "path": "sounds/wow_default/post_default_med.ogg",
+          "sha256": "98e83e43e1f857f92ef5c1fdcafeb6c2b8d0dbd45ce8a30c9dd6a2d955a8e212"
+        },
+        {
+          "path": "sounds/wow_default/quest_accept_default_high.ogg",
+          "sha256": "ab5c1e88025ca6cd1b34eebf6fb47f3b3d92f9f1923d12682e8436fe56cf9f06"
+        },
+        {
+          "path": "sounds/wow_default/quest_accept_default_low.ogg",
+          "sha256": "feaf3042d7d9376b873e1455cabc783dee618650a890afa3df2bb0d27eb8abd0"
+        },
+        {
+          "path": "sounds/wow_default/quest_accept_default_med.ogg",
+          "sha256": "ccbd2d609ee4f732a7e27bb68801e393dbe15ca6b444e2456cf9591ef3af0d7a"
+        },
+        {
+          "path": "sounds/wow_default/quest_default_high.ogg",
+          "sha256": "1ac654333a4cb28402ff2ff74376bce097943b3eeb5488f906bbcb3480a58526"
+        },
+        {
+          "path": "sounds/wow_default/quest_default_low.ogg",
+          "sha256": "b633c38cc464b7374c4bd94647c1d4a7919514852a3adc9db13d0d475793d062"
+        },
+        {
+          "path": "sounds/wow_default/quest_default_med.ogg",
+          "sha256": "2dac6e2495c35230d2b303d6bf70f95846c42f8fc34a008c1662039bb00374a1"
+        },
+        {
+          "path": "sounds/wow_default/renown_default_high.ogg",
+          "sha256": "e0a414724e368b6af12e56c738e498d0d4896d81a1c837aaa5c2dffc93ada22c"
+        },
+        {
+          "path": "sounds/wow_default/renown_default_low.ogg",
+          "sha256": "2658d39192ebf45630d09e7b98c6b0f399ccc78814fa5e35ec669518ca3f3fb3"
+        },
+        {
+          "path": "sounds/wow_default/renown_default_med.ogg",
+          "sha256": "0e451a92984617d9f1a21d930c7734d4b3c2fed3dec14ee89105f84c4cc56983"
+        },
+        {
+          "path": "sounds/wow_default/rep_default_high.ogg",
+          "sha256": "45ff3fd6ab628520d45e3f5bad592c098643d800e47a1fe8d90da7c90d6c6a9d"
+        },
+        {
+          "path": "sounds/wow_default/rep_default_low.ogg",
+          "sha256": "f723eb7971584e1eaf0dbbc8b875d49f96087bceddc7a1673f5a70342326a8aa"
+        },
+        {
+          "path": "sounds/wow_default/rep_default_med.ogg",
+          "sha256": "e6e3cc88afa3676548e6cf56149b9ab5ec3a2c0f30d47406d884916ad25b7d4b"
+        }
+      ]
+    }
+  }
+}
