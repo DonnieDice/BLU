@@ -239,12 +239,22 @@ async function publishCurseForge({ projectId, apiKey, flavors, version, releaseT
     headers: { "x-api-token": apiKey },
     body: form,
   });
+  const detail = (await upload.text().catch(() => "")).slice(0, 2000);
   if (upload.status !== 200) {
-    let detail = "";
-    try { detail = (await upload.text()).slice(0, 2000); } catch { /* body unavailable */ }
     fail(`CurseForge upload failed (HTTP ${upload.status}) ${detail}`);
   }
-  console.log(`CURSEFORGE OK  project ${projectId}, v${version} (${releaseType})`);
+  // A 200 can still carry an error payload. Only a file id confirms that
+  // CurseForge accepted the archive into the project.
+  let result;
+  try {
+    result = JSON.parse(detail);
+  } catch {
+    fail(`CurseForge returned a non-JSON response: ${detail}`);
+  }
+  if (result.error || result.errorCode || !result.id) {
+    fail(`CurseForge rejected the upload: ${detail}`);
+  }
+  console.log(`CURSEFORGE OK  project ${projectId}, v${version} (${releaseType}), file ${result.id}`);
 }
 
 // ── Wago ──────────────────────────────────────────────────────────────────────
