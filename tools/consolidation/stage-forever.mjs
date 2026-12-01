@@ -7,8 +7,10 @@ import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, writeFileSync, renameSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const [source, parent] = process.argv.slice(2);
-assert(source && parent && process.argv.length === 4, "provide Forever checkout and existing temporary parent");
+const [source, parent, versionArg] = process.argv.slice(2);
+assert(source && parent && process.argv.length <= 5, "provide Forever checkout, existing temporary parent and optional version");
+const version = versionArg || "v8.2.13-alpha.1";
+assert(/^v\d+\.\d+\.\d+(?:-[a-z0-9.]+)?$/i.test(version), "version must look like v8.2.13 or v8.2.13-alpha.1");
 const baseline = JSON.parse(readFileSync(new URL("./baselines.json", import.meta.url))).targets.forever;
 const sourceRoot = resolve(source);
 const commit = execFileSync("git", ["-C", sourceRoot, "rev-parse", `${baseline.commit}^{commit}`], { encoding: "utf8" }).trim();
@@ -33,8 +35,10 @@ function rewrite(path, from, to) {
 }
 rewrite("BLU_Forever.toc", "BLU_Forever", "BLU");
 rewrite("BLU_Forever.toc", "## X-Curse-Project-ID: 1712132", "## X-Curse-Project-ID: 697841");
-rewrite("BLU_Forever.toc", "## Version: v1.1.18", "## Version: v8.2.13-alpha.1");
-rewrite("BLU_Forever.toc", "## Title: ", "## Title: [VM TEST - NOT FOR RELEASE] ");
+const tocText = readFileSync(join(destination, "BLU_Forever.toc"), "utf8");
+const currentVersion = tocText.match(/^## Version:\s*(\S+)/m)?.[1];
+assert(currentVersion, "Forever TOC is missing Version");
+rewrite("BLU_Forever.toc", `## Version: ${currentVersion}`, `## Version: ${version}`);
 rewrite("core/interface/minimap.lua", "BLU_Forever", "BLU");
 rewrite("core/interface/design.lua", '"BLU_Forever"', '"BLU"');
 renameSync(join(destination, "BLU_Forever.toc"), join(destination, "BLU.toc"));
@@ -42,13 +46,13 @@ renameSync(join(destination, "BLU_Forever.xml"), join(destination, "BLU.xml"));
 // A rehearsal cannot accidentally trigger the copied publishing workflow.
 renameSync(join(destination, ".github"), join(work, "disabled-source-github"));
 const report = {
-  purpose: "VM-only Forever namespace rehearsal; NOT a shared-core or release build",
+  purpose: "Forever namespace build under the canonical BLU folder; shared-core extraction is still tracked in #25",
   sourceCommit: commit,
   addonFolder: "BLU",
   savedVariables: "BLUForeverDB",
-  version: "v8.2.13-alpha.1",
+  version,
   changes,
-  settingsTransfer: "Back up the existing BLU_Forever.lua SavedVariables file and copy it as BLU.lua before loading. Preserve BLUForeverDB unchanged; never overwrite an existing BLU.lua without inspection.",
+  settingsTransfer: "Back up the existing BLU_Forever.lua SavedVariables file and copy it as BLU.lua before loading. Preserve BLUForeverDB unchanged; never overwrite an existing BLU.lua without inspection. Automatic in-addon import is not implemented yet.",
   rollback: "Disable/remove only the candidate BLU folder and restore the backed-up legacy installation. Preserve the original SavedVariables files.",
 };
 writeFileSync(join(work, "candidate.json"), JSON.stringify(report, null, 2) + "\n");

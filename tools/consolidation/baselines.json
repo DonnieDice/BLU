@@ -4,7 +4,7 @@
   "curseProjectId": 697841,
   "targets": {
     "retail": {
-      "commit": "59ad9482bd46bbbe650300c0ca7bb34c6171a9f9",
+      "commit": "778351c356534eed4bec77bd3d7913193285b202",
       "toc": "BLU.toc",
       "metadata": {
         "Interface": "120105",
@@ -1251,12 +1251,12 @@
       ]
     },
     "forever": {
-      "commit": "95f933b9e70992baa61946b8659e233501e95261",
+      "commit": "bde806444a49e5b2a34efe4d324b32c21a57b447",
       "toc": "BLU_Forever.toc",
       "metadata": {
         "Interface": "16001",
         "X-Wago-ID": "L6JbPd6v",
-        "Version": "v1.1.18",
+        "Version": "v1.2.0",
         "X-WoWI-ID": "27290",
         "Title": "|cff05dffaB|r|cffffffffetter|r |cff05dffaL|r|cffffffffevel-|r|cff05dffaU|r|cffffffffp|r|cff05dffa!|r |cffFFD700(Forever)|r",
         "Notes": "|n|r  |cff05dffa/blu -|r Open options panel",
@@ -1264,19 +1264,19 @@
         "Category": "RealmGX",
         "Group": "RealmGX",
         "RequiredDeps": "RGX-Framework",
-        "X-RGX-Framework-MinVersion": "2.19.0",
+        "X-RGX-Framework-MinVersion": "2.23.0",
         "DefaultState": "Enabled",
         "SavedVariables": "BLUForeverDB",
         "X-Curse-Project-ID": "1712132",
         "IconTexture": "Interface\\AddOns\\BLU_Forever\\media\\Textures\\icon.tga"
       },
       "manifests": {
-        "BLU_Forever.xml": "ebb7a9b83ebbf5dd56472141e19ae14e0c4d1d2fedd100096244c3801eed627b"
+        "BLU_Forever.xml": "bf0e9364da3aae76627993e621d263c6eab5f88b2276cb7df2f1e7df91fd85b7"
       },
       "loadOrder": [
         {
           "path": "core/core.lua",
-          "sha256": "342b87d58723e0cdec75b86534fc387448ecbb011635b06434e0eb565a6ebadb"
+          "sha256": "937265bae3917fa958ef1f390ed2be2e7fbcebc4c5e9e9fd5a517af0746a068d"
         },
         {
           "path": "core/systems/database.lua",
@@ -1288,7 +1288,7 @@
         },
         {
           "path": "core/systems/config.lua",
-          "sha256": "fb86e5d8d381978537880e533aa2dd8b38fc20e2d2c1918f91bd15bd65c9e2fd"
+          "sha256": "2b1f3de94c48ec40deca93574aaf31832e2e433aa874ed8a42a532e12c7db73b"
         },
         {
           "path": "core/systems/flavors.lua",
@@ -1300,11 +1300,11 @@
         },
         {
           "path": "core/systems/registry.lua",
-          "sha256": "557fcc49d95441594e591abc9ce889311dde56dbca1cda4b7b2266a7866d21b4"
+          "sha256": "6f2e599a504964d2f31ced5a98b68b2f208bafc25710ad0194139da47aa65859"
         },
         {
           "path": "core/systems/loader.lua",
-          "sha256": "e12dc5502853cb5da5e92395e4b3a11f020ffea5052140c2fd36835d6bfd27de"
+          "sha256": "782ec18e1fbc079f75fbf51b9a8a9f7342d220aa00dcd32ef233af120e97b30b"
         },
         {
           "path": "core/sounds/internal_sounds.lua",
@@ -1344,11 +1344,11 @@
         },
         {
           "path": "core/interface/options/combat.lua",
-          "sha256": "aafef82216e71cfde6f8f54d87fb755823447e6ecb3a9c53ba03b1814f01853c"
+          "sha256": "8938b7a6ab0c889d80fb6de9e8978be26cec0ce333d193203e506da6203f774b"
         },
         {
           "path": "core/interface/options/tabs.lua",
-          "sha256": "6020221a285e6b3021255e568fc95da09ef83ad7fc046965587735cb86ef372b"
+          "sha256": "3cdf9beb1549c63d7509bbc9e60ffff7be3fb43717aee5b7ae499c6e67507473"
         },
         {
           "path": "core/interface/options/general.lua",
@@ -1363,12 +1363,16 @@
           "sha256": "7d17fc3ff619e8cd2bfbb99d01822d4838a757e15b5125bae4e67535b55dccdc"
         },
         {
+          "path": "core/interface/options/professions.lua",
+          "sha256": "d81abf252ec139d7601d89d437bdca89231c844a34326ff57326be681427b925"
+        },
+        {
           "path": "core/interface/options/sounds.lua",
           "sha256": "7f06fa02552d7ad46daa99ed16bfc0eff8e3434824ca38498cbd6232a08a688f"
         },
         {
           "path": "core/interface/options/sound_panel.lua",
-          "sha256": "c18652fe85f3fa801af22b2f37ab3708b7b3140d2ded73d11e350cb18ed46f98"
+          "sha256": "a8b9be50f29bb77e7dd6a0c7112c18a29ca06a2e25c00652fecb62f64bedba7b"
         },
         {
           "path": "core/interface/options/main.lua",
@@ -1392,7 +1396,7 @@
         },
         {
           "path": "modules/Combat/Combat.lua",
-          "sha256": "7c97e7f8bfbdbab138605c34f91ad60120cbfa9a6eaeb10e1242790447809997"
+          "sha256": "76248367e259086b31dbf4a2bbb65a99470c89bd817713bcb28ee25d424a8e40"
         },
         {
           "path": "modules/LevelUp/LevelUp.lua",
@@ -1415,12 +1419,16 @@
           "sha256": "e54d721e2f78d2eee3078322ec8bb86143f2e29c775df786e32d84cba8e74d74"
         },
         {
+          "path": "modules/Profession/Profession.lua",
+          "sha256": "7a979962d40a8bd5590edc67bd5a7442a2bc688231636578526becf7b7894e08"
+        },
+        {
           "path": "core/commands.lua",
           "sha256": "b6391864a6668d89d4a55daa4479f7aa06b40d2bd23cec7c1f2b4efd66855507"
         },
         {
           "path": "core/initialization.lua",
-          "sha256": "1a632b6b51353a235f1701b13c6471b600f4eef31e8d823b8492826433548054"
+          "sha256": "1a8116af0d928f8d682154b0e75d91a2586f9bead1278d783254cdc2327b352b"
         }
       ],
       "assets": [
