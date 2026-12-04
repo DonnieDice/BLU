@@ -63,11 +63,8 @@ check(classicTabs:find('CreateOptionsScrollPage(scrollHost', 1, true)
 check(classicTabs:find('spacing.soundRowHeight + spacing.gap', 1, true),
     "Classic simple pages share the standard sound-row spacing")
 check(classicTabs:find('row = 2, col = 3, feature = "honorrank"', 1, true)
-    and classicTabs:find('row = 2, col = 4, feature = "hardcore"', 1, true)
-    and classicTabs:find('row = 3, col = 1, feature = "loot"', 1, true)
-    and classicTabs:find('row = 3, col = 2, feature = "collectibles"', 1, true)
     and not classicTabs:find('Reserved(', 1, true),
-    "Classic common features use the approved four-column, one-home ordering")
+    "Classic keeps Honor next to Combat and Bosses without reserved tabs")
 local tabs = read("core/interface/options/tabs.lua")
 check(tabs:find('function BLU.GetOptionIcon(key)', 1, true)
     and panel:find('icon = BLU.GetOptionIcon(eventType)', 1, true),

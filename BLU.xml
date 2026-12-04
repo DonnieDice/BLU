@@ -30,6 +30,7 @@
     <!-- <Script file="core/interface/dropdown.lua"/> — replaced by RGX-Framework dropdowns -->
     <Script file="core/interface/options/combat.lua"/>
     <Script file="core/interface/options/tabs.lua"/>
+    <Script file="core/interface/options/tabs-navigation.lua"/>
 <Script file="core/interface/options/general.lua"/>
 <Script file="core/interface/options/profiles.lua"/>
     <Script file="core/interface/options/reputation.lua"/>

@@ -585,7 +585,7 @@ function BLU.CreateProfilesPanel(panel)
     cardsHost:SetPoint("BOTTOMRIGHT", content, "BOTTOMRIGHT", 0, 0)
     local cardsCanvas = BLU.Modules.design:CreateOptionsScrollPage(cardsHost, 306)
 
-    local mainSection = BLU.Modules.design:CreateSection(cardsCanvas, "Profiles", "Interface\\Icons\\Ability_Marksmanship")
+    local mainSection = BLU.Modules.design:CreateSection(cardsCanvas, "Saved Profiles", "Interface\\Icons\\Ability_Marksmanship")
     mainSection:SetPoint("TOPLEFT", 0, 0)
     mainSection:SetPoint("TOPRIGHT", 0, 0)
     mainSection:SetHeight(176)
@@ -706,7 +706,7 @@ function BLU.CreateProfilesPanel(panel)
     end)
 
     -- ── Presets section: full width bottom section ───────────────────────────
-    local presetsSection = BLU.Modules.design:CreateSection(cardsCanvas, "Presets", "Interface\\Icons\\INV_Inscription_Scroll")
+    local presetsSection = BLU.Modules.design:CreateSection(cardsCanvas, "Presets", "Interface\\Icons\\INV_Misc_Book_11")
     presetsSection:SetPoint("TOPLEFT", mainSection, "BOTTOMLEFT", 0, -8)
     presetsSection:SetPoint("TOPRIGHT", mainSection, "BOTTOMRIGHT", 0, -8)
     presetsSection:SetHeight(122)

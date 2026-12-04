@@ -1,5 +1,4 @@
--- Forever owns the revised strip; the shared Retail/Classic implementation
--- and its existing geometry assertions remain unchanged.
+-- Verify the shared navigation against the Forever, Retail and Classic inventories.
 local function check(value, message) assert(value, message) end
 local function close(a, b) return math.abs(a - b) < 0.001 end
 local function region(parent)
@@ -64,8 +63,10 @@ _G.BLU = {
     Color = function(_, ...) return ... end,
 }
 assert(loadfile("core/interface/options/tabs.lua"))("BLU")
-assert(loadfile("core/interface/options/tabs-forever.lua"))("BLU")
+assert(loadfile("core/interface/options/tabs-navigation.lua"))("BLU")
 local tabs = BLU.Modules.tabs
+local retailInit = tabs.Init
+assert(loadfile("core/interface/options/tabs-forever.lua"))("BLU")
 tabs:Init()
 check(#BLU.OptionsTabs == 16, "four pages and twelve categories, no lost content or empty slots")
 local byName = {}
@@ -116,23 +117,9 @@ for _, width in ipairs({ 600, 682, 900 }) do
     check(close(pages[4].y - pages[4].height, groups[3][1].y - groups[3][1].height), "shared bottom edge")
     check(pages[1].y == groups[1][1].y, "shared top edge")
 end
-local selected, sounds = tabs:ResolveSelection(byName.Sounds)
-check(selected == byName["Level Up"] and sounds == byName.Sounds, "first Sounds visit opens first category")
-tabs:ResolveSelection(byName.Combat)
-tabs:ResolveSelection(byName.General)
-check(not tabs.viewingSounds, "General hides categories")
-selected = tabs:ResolveSelection(byName.Sounds)
-check(selected == byName.Combat, "Sounds restores last category")
-for _, name in ipairs({ "General", "Profiles", "Debug" }) do
-    tabs:ResolveSelection(byName[name])
-    check(not tabs.viewingSounds, name .. " hides the categories")
-end
-local managerIndex = tabs:ResolveSelection(byName.Sounds, true)
-check(managerIndex == byName.Sounds and tabs.lastCategory == byName.Combat, "manager preserves last category")
-
 local parent, panel = region(), {}
 parent:SetSize(682, 123)
-function panel:SelectTab(index, manager) self.index, self.manager = index, manager end
+function panel:SelectTab(index) self.index = index end
 tabs.container, tabs.buttons = parent, {}
 for i, spec in ipairs(BLU.OptionsTabs) do
     tabs.buttons[i] = BLU.CreateTabButton(parent, spec.text, i, spec.row, spec.col, panel, spec.icon)
@@ -141,16 +128,19 @@ local soundsButton = tabs.buttons[byName.Sounds]
 soundsButton.onClick(soundsButton, "RightButton")
 check(dropdowns.lastMenu.items[1].text == "Manage Sounds…", "management remains discoverable in Sounds context menu")
 dropdowns.lastMenu.items[1].func()
-check(panel.index == byName.Sounds and panel.manager, "context menu opens original sound management content")
+check(panel.index == byName.Sounds, "context menu opens original sound management content")
+local combatButton = tabs.buttons[byName.Combat]
+combatButton.onClick(combatButton, "LeftButton")
+check(panel.index == byName.Combat, "category opens from its own button")
 soundsButton.onClick(soundsButton, "LeftButton")
-check(panel.index == byName.Sounds and not panel.manager, "normal click uses last-category routing")
-check(soundsButton.tooltipBody:find("Right-click", 1, true), "tooltip explains management access")
-tabs:ResolveSelection(byName.General)
+check(panel.index == byName.Sounds, "normal click opens the manager after visiting a category")
+check(soundsButton.tooltipBody:find("Manage sound packs", 1, true), "tooltip describes the manager")
+panel:SelectTab(byName.General)
 tabs:RefreshLayout()
 local pageY = soundsButton.point[5]
 check(tabs.buttons[byName.Combat].shown and soundsButton.shown,
     "every page and category stays visible while pages are selected")
-tabs:ResolveSelection(byName.Sounds)
+panel:SelectTab(byName.Sounds)
 tabs:RefreshLayout()
 check(tabs.buttons[byName.Combat].shown and soundsButton.point[5] == pageY, "page list never moves")
 soundsButton:SetActive(true)
@@ -162,6 +152,12 @@ soundsButton:Fire("OnEnter")
 check(close(soundsButton.border.color[1], 34/255), "hover lights the border")
 soundsButton:Fire("OnLeave")
 check(close(soundsButton.bg.color[1], 19/255) and close(soundsButton.border.color[1], 43/255), "leave restores exact unselected colors")
+BLU.Modules.design = { IsOverride = function() return true end }
+BLU.TextColor = function() return 0.4, 0.8, 0.6 end
+soundsButton:SetActive(true)
+check(close(soundsButton.border.color[1], 0.4) and close(soundsButton.label.color[2], 0.8),
+    "theme override uses the live accent for an unmistakable selected state")
+BLU.Modules.design, BLU.TextColor = nil, nil
 
 local pager = { page = 1, pillTabs = region() }
 function pager:GetPage() return self.page end
@@ -194,4 +190,89 @@ check(close(bar.buttons[4].bg.color[1], 14/255 + 0.01), "theme-token overrides s
 check(BLU.OptionsTabs[byName.Bosses].icon == "Interface\\Icons\\INV_Misc_Head_Dragon_01"
     and BLU.OptionsTabs[byName.Music].icon == "Interface\\Icons\\INV_Misc_Note_05",
     "Bosses and Music use built-in game icons")
-print("FOREVER NAVIGATION OK (uniform 4x3, routing, sound manager, square states, four Combat segments)")
+local function CheckFlavorLayout(expectedCounts, hasMusic, expectedOrder)
+    local layout = tabs:ComputeNavigationLayout(682)
+    local rows = #expectedCounts
+    check(layout.rows == rows and tabs:GetContainerHeight() == layout.height, "all feature rows fit inside the strip")
+    check(#layout.buttons == #BLU.OptionsTabs, "every declared tab receives a position")
+    local foundMusic = false
+    local counts, previous = {}, {}
+    for _, entry in ipairs(layout.buttons) do
+        check(-entry.y + entry.height <= layout.height, "the last row does not overlap content")
+        if not entry.management then
+            local row = entry.row
+            local last = previous[row]
+            if last then
+                check(close(entry.x - last.x - last.width, 5), "no reserved empty slots")
+                check(close(entry.width, last.width), "buttons in a row share its width equally")
+                check(BLU.OptionsTabs[last.index].col < BLU.OptionsTabs[entry.index].col, "declared column order survives packing")
+            else
+                check(close(entry.x, layout.dividerX + 9), "every feature row starts at the same edge")
+            end
+            counts[row] = (counts[row] or 0) + 1
+            if expectedOrder then
+                check(BLU.OptionsTabs[entry.index].feature == expectedOrder[row][counts[row]],
+                    "the Classic grid keeps its exact feature order")
+            end
+            previous[row] = entry
+        end
+        if BLU.OptionsTabs[entry.index].feature == "music" then
+            check(entry.row == rows and close(entry.x + entry.width, 682 - 17), "Music is bottom-right")
+            foundMusic = true
+        end
+    end
+    check(foundMusic == hasMusic, "Music is shown only on supported clients")
+    for row, count in ipairs(expectedCounts) do
+        check(counts[row] == count, "each row contains just the supported tabs")
+        local last = previous[row]
+        check(close(last.x + last.width, 682 - 17), "even sparse rows reach the right edge")
+    end
+end
+
+tabs.Init = retailInit
+tabs:Init()
+CheckFlavorLayout({ 4, 4, 4, 3 }, true)
+assert(loadfile("core/interface/options/tabs-classic.lua"))("BLU")
+BLU.Catalog = { combatPageTabs = { "Music" }, hasAchievements = true, hasBattlePets = true }
+tabs:Init()
+CheckFlavorLayout({ 4, 4, 4 }, true, {
+    { "levelup", "quest", "reputation", "achievement" },
+    { "combat", "encounter", "honorrank", "hardcore" },
+    { "loot", "collectibles", "battlepet", "music" },
+})
+BLU.Catalog = {}
+tabs:Init()
+CheckFlavorLayout({ 3, 3, 3 }, false, {
+    { "loot", "quest", "hardcore" },
+    { "combat", "encounter", "honorrank" },
+    { "reputation", "levelup", "collectibles" },
+})
+local lootTab
+for _, tab in ipairs(BLU.OptionsTabs) do
+    if tab.feature == "loot" then lootTab = tab end
+end
+local lootPages = { {}, {} }
+BLU.Modules.design = {
+    OptionsLayout = { soundRowHeight = 68, gap = 8 },
+    CreateOptionsScrollPage = function(_, host, height)
+        host.height = height
+        return host
+    end,
+}
+BLU.CreatePageHeader = function(_, opts)
+    check(opts.module == "loot", "one shared Loot switch owns both pages")
+end
+BLU.CreateSoundSubpages = function(_, labels)
+    check(#labels == 2 and labels[1] == "Everyday Loot" and labels[2] == "Epic & Legendary",
+        "Loot uses two named subpages")
+    return { frames = lootPages }
+end
+BLU.CreateSoundDropdown = function(host, category, _, _, trigger)
+    check(category == trigger, "Loot settings keep their original saved keys")
+    host[#host + 1] = trigger
+end
+lootTab.create(region())
+check(table.concat(lootPages[1], ",") == "lootuncommon,lootrare,lootcoin"
+    and table.concat(lootPages[2], ",") == "lootopepic,lootlegendary",
+    "both pages expose every original trigger exactly once and in order")
+print("SHARED NAVIGATION OK (Retail, Forever, Classic layouts, sound manager, square states, Combat segments)")

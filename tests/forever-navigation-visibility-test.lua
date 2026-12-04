@@ -1,11 +1,11 @@
--- Reproduces the live blank navigation on the main options page without
--- changing the older fixture that explicitly expects hidden feature buttons.
+-- Repeated layout refreshes must leave every supported tab visible.
 _G.BLU = {
     Modules = { tabs = { Init = function() end } },
     GetOptionIcon = function() return "icon" end,
     PrintDebug = function() end,
 }
 assert(loadfile("core/interface/options/tabs-forever.lua"))("BLU")
+assert(loadfile("core/interface/options/tabs-navigation.lua"))("BLU")
 local tabs = BLU.Modules.tabs
 tabs:Init()
 tabs.container = { GetWidth = function() return 682 end }
@@ -18,8 +18,7 @@ for index in ipairs(BLU.OptionsTabs) do
     }
 end
 for cycle = 1, 20 do
-    for index, page in ipairs(BLU.OptionsTabs) do
-        tabs:ResolveSelection(index, page.text == "Sounds")
+    for _, page in ipairs(BLU.OptionsTabs) do
         tabs:RefreshLayout()
         local features = 0
         for i, spec in ipairs(BLU.OptionsTabs) do
