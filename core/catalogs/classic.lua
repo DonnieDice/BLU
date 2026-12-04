@@ -162,6 +162,11 @@ BLU.Catalog = {
         },
     },
 
+    optionIcons = {
+        reputation = "Interface\\Icons\\INV_Misc_Book_11",
+        honorrank = "Interface\\Icons\\INV_Jewelry_TrinketPVP_01",
+    },
+
     profileDefaults = {
         modules = { combat = true, honorrank = true, loot = true, collectibles = true, hardcore = true },
         selectedSounds = {

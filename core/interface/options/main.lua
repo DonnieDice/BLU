@@ -209,7 +209,7 @@ function Options:CreateOptionsPanel()
                 Tabs.buttons = Tabs.buttons or {}
                 Tabs.buttons[i] = tab
             end
-            if tabInfo.placeholder then tab:SetPlaceholder(true) end
+            if tabInfo.hidden or tabInfo.placeholder then tab:Hide() end
             if tabInfo.greyed then tab.greyed = true tab:Disable() end
             panel.tabs[i] = tab
 
@@ -264,17 +264,12 @@ function Options:CreateOptionsPanel()
             end
         end
 
-        function panel:SelectTab(index, manageSounds)
-            local soundsIndex
-            if Tabs and Tabs.foreverNavigation then
-                index, soundsIndex = Tabs:ResolveSelection(index, manageSounds)
-            end
+        function panel:SelectTab(index)
             self._activeTab = index
-            self._managingSounds = manageSounds == true
             BLU:PrintDebug("[Options] Selecting tab index " .. tostring(index))
             for i, tab in ipairs(self.tabs) do
                 if self.tabs[i] and self.contents[i] then
-                    self.tabs[i]:SetActive(i == index or i == soundsIndex)
+                    self.tabs[i]:SetActive(i == index)
                     self.contents[i]:SetShown(i == index)
                     if i == index then
                         local content = self.contents[i]
@@ -288,7 +283,6 @@ function Options:CreateOptionsPanel()
                     end
                 end
             end
-            if Tabs and Tabs.foreverNavigation then Tabs:RefreshLayout() end
         end
 
         if #panel.tabs > 0 then
@@ -327,10 +321,9 @@ function Options:CreateOptionsPanel()
     function BLU:RebuildOptionsBody()
         if not panel._body then return end
         local active = panel._activeTab or 1
-        local managingSounds = panel._managingSounds
         panel._body:Hide()
         panel._body = Design and Design.Build and Design:Build(BuildBody) or BuildBody()
-        if panel.SelectTab and panel.tabs and panel.tabs[active] then panel:SelectTab(active, managingSounds) end
+        if panel.SelectTab and panel.tabs and panel.tabs[active] then panel:SelectTab(active) end
     end
 
     local category

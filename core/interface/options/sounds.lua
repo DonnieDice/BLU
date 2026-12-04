@@ -173,7 +173,7 @@ function BLU.CreateSoundsPanel(panel)
     installedPanel:SetBackdropColor(BLU.Color("fill", 0.06, 0.06, 0.06, 0.95))
     installedPanel:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
 
-    local header = BLU.Modules.design:CreateHeader(installedPanel, "Installed Sound Packs", "Interface\\Icons\\INV_Misc_Bag_33")
+    local header = BLU.Modules.design:CreateHeader(installedPanel, "Installed Sound Packs", "Interface\\Icons\\INV_Misc_Bag_10")
     header:SetPoint("TOPLEFT", 8, -8)
     header:SetPoint("TOPRIGHT", -8, -8)
     local scrollFrame = CreateFrame("ScrollFrame", nil, installedPanel, "UIPanelScrollFrameTemplate")
@@ -260,6 +260,7 @@ function BLU.CreateSoundsPanel(panel)
         return frame
     end
 
+    local customSoundIcon = "Interface\\Icons\\INV_Misc_Note_01"
     local packRows = {
         {
             id = "wow_default_blu",
@@ -278,7 +279,7 @@ function BLU.CreateSoundsPanel(panel)
         {
             id = "user_custom_sounds",
             name = "user custom sounds",
-            icon = "Interface\\Icons\\INV_Misc_Coin_18",
+            icon = customSoundIcon,
             status = "|cffffaa00No user custom sounds loaded|r",
             soundCount = 0,
         },
@@ -376,7 +377,7 @@ function BLU.CreateSoundsPanel(panel)
     managerPanel:SetBackdropColor(BLU.Color("fill", 0.06, 0.06, 0.06, 0.95))
     managerPanel:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
 
-    local managerHeader = BLU.Modules.design:CreateHeader(managerPanel, "User Custom Sounds", "Interface\\Icons\\INV_Misc_Coin_18")
+    local managerHeader = BLU.Modules.design:CreateHeader(managerPanel, "User Custom Sounds", customSoundIcon)
     managerHeader:SetPoint("TOPLEFT", 8, -8)
     managerHeader:SetPoint("TOPRIGHT", -8, -8)
 

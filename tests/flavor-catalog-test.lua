@@ -135,7 +135,7 @@ for _, case in ipairs({
         "Mists-only features stay out of Era and Anniversary")
     assert((classic.moduleAliases.battlepet ~= nil) == case.mists)
     assert((classic.moduleAliases.achievement ~= nil) == case.mists)
-    assert(classic.optionIcons == nil,
+    assert(not classic.optionIcons or classic.optionIcons.levelup == nil,
         "Classic inherits the shared Level Up icon used by the other clients")
     if case.mists then
         assert(classic.defaultSounds.battlepet == "battle_pet_level_default")

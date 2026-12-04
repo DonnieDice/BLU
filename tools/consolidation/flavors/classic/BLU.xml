@@ -22,6 +22,7 @@
     <Script file="core/interface/minimap.lua"/>
     <Script file="core/interface/options/combat.lua"/>
     <Script file="core/interface/options/tabs.lua"/>
+    <Script file="core/interface/options/tabs-navigation.lua"/>
     <Script file="core/interface/options/general.lua"/>
     <Script file="core/interface/options/hardcore.lua"/>
     <Script file="core/interface/options/profiles.lua"/>

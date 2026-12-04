@@ -11,7 +11,7 @@ if not Tabs or type(Tabs.Init) ~= "function" then
     return
 end
 
-local function CreateSimpleSoundPage(panel, title, icon, module, description, rows)
+local function CreateSimpleSoundPage(panel, title, icon, module, description)
     local content = CreateFrame("Frame", nil, panel)
     content:SetPoint("TOPLEFT", 10, -10)
     content:SetPoint("BOTTOMRIGHT", -10, 10)
@@ -21,63 +21,72 @@ local function CreateSimpleSoundPage(panel, title, icon, module, description, ro
     local header = BLU.CreatePageHeader(content, {
         title = title, icon = icon, module = module, description = description,
     })
+    return content, header
+end
 
-    -- Use the same cards and spacing as every other sound page. Long lists get
-    -- a real viewport and reserve space for the window's Close button.
+local function CreateSoundRows(scrollHost, rows)
+    -- Keep the standard sound cards and scroll on smaller viewports.
     local spacing = BLU.Modules.design.OptionsLayout
     local stride = spacing.soundRowHeight + spacing.gap
-    local scrollHost = CreateFrame("Frame", nil, content)
-    scrollHost:SetPoint("TOPLEFT", header.bar, "BOTTOMLEFT", 0, -12)
-    scrollHost:SetPoint("BOTTOMRIGHT", content, "BOTTOMRIGHT", 0, -32)
-    local canvas = BLU.Modules.design:CreateOptionsScrollPage(scrollHost, math.max(1, #rows * stride))
+    local canvas = BLU.Modules.design:CreateOptionsScrollPage(scrollHost, #rows * stride - spacing.gap)
     for index, row in ipairs(rows) do
         BLU.CreateSoundDropdown(canvas, row[1], row[2], -((index - 1) * stride), row[1])
     end
 end
 
 local function CreateClassicLootPanel(panel)
-    CreateSimpleSoundPage(panel, "Loot Sounds", BLU.GetOptionIcon("loot"),
-        "loot", "Item quality and coin sounds", {
-            { "lootuncommon", "Uncommon Item Looted" },
-            { "lootrare", "Rare Item Looted" },
-            { "lootopepic", "Epic Item Looted" },
-            { "lootlegendary", "Legendary Item Looted" },
-            { "lootcoin", "Coin Looted" },
-        })
+    local content = CreateSimpleSoundPage(panel, "Loot Sounds", BLU.GetOptionIcon("loot"),
+        "loot", "Item quality and coin sounds")
+    local pager = BLU.CreateSoundSubpages(content, { "Everyday Loot", "Epic & Legendary" })
+    CreateSoundRows(pager.frames[1], {
+        { "lootuncommon", "Uncommon Item Looted" },
+        { "lootrare", "Rare Item Looted" },
+        { "lootcoin", "Coin Looted" },
+    })
+    CreateSoundRows(pager.frames[2], {
+        { "lootopepic", "Epic Item Looted" },
+        { "lootlegendary", "Legendary Item Looted" },
+    })
 end
 
 local function CreateClassicCollectionsPanel(panel)
-    CreateSimpleSoundPage(panel, "Collection Sounds", BLU.GetOptionIcon("collectibles"),
-        "collectibles", "Mount and toy collection sounds", {
-            { "mount", "Mount Learned" },
-            { "toy", "Toy Learned" },
-        })
+    local content, header = CreateSimpleSoundPage(panel, "Collection Sounds", BLU.GetOptionIcon("collectibles"),
+        "collectibles", "Mount and toy collection sounds")
+    local scrollHost = CreateFrame("Frame", nil, content)
+    scrollHost:SetPoint("TOPLEFT", header.bar, "BOTTOMLEFT", 0, -12)
+    scrollHost:SetPoint("BOTTOMRIGHT", content, "BOTTOMRIGHT", 0, -32)
+    CreateSoundRows(scrollHost, {
+        { "mount", "Mount Learned" },
+        { "toy", "Toy Learned" },
+    })
 end
 
 local baseInit = Tabs.Init
 function Tabs:Init()
     baseInit(self)
+    -- Mists adds Achievement, Battle Pets and Music. The nine common
+    -- categories fit three equal rows on Era and Anniversary, with
+    -- Loot, Combat and Reputation subpages along the left.
+    local fullGrid = BLU.Catalog and BLU.Catalog.hasAchievements
     BLU.OptionsTabs = {
         -- Management
         {text = "General",      create = BLU.CreateGeneralPanel,   row = 1, col = 1, section = "management", icon = BLU.GetOptionIcon("general")},
         {text = "Profiles",     create = BLU.CreateProfilesPanel,  row = 1, col = 2, section = "management", icon = BLU.GetOptionIcon("profiles")},
         {text = "Sounds",       create = BLU.CreateSoundsPanel,    row = 1, col = 3, section = "management", icon = BLU.GetOptionIcon("sounds")},
         {text = "Debug",        create = BLU.CreateDebugPanel,     row = 1, col = 4, section = "management", icon = BLU.GetOptionIcon("debug")},
-        -- Feature row 1
-        {text = "Level Up",     eventType = "levelup",             row = 1, col = 1, feature = "levelup", icon = BLU.GetOptionIcon("levelup")},
+        {text = "Level Up", eventType = "levelup", row = fullGrid and 1 or 3, col = fullGrid and 1 or 2, feature = "levelup", icon = BLU.GetOptionIcon("levelup")},
         {text = "Quest",        eventType = "quest",               row = 1, col = 2, feature = "quest", icon = BLU.GetOptionIcon("quest")},
-        {text = "Reputation", eventType = "reputation", row = 1, col = 3, feature = "reputation", icon = BLU.GetOptionIcon("reputation")},
-        -- Feature row 2
+        {text = "Reputation", eventType = "reputation", row = fullGrid and 1 or 3, col = fullGrid and 3 or 1, feature = "reputation", icon = BLU.GetOptionIcon("reputation")},
         {text = "Combat", create = BLU.CreateCombatPanel, row = 2, col = 1, feature = "combat", icon = BLU.GetOptionIcon("combat")},
         {text = "Bosses", create = BLU.CreateCombatPagePanel, pageKind = "encounters", row = 2, col = 2, feature = "encounter", icon = BLU.GetOptionIcon("encounter")},
         {text = "Honor", eventType = "honorrank", row = 2, col = 3, feature = "honorrank", icon = BLU.GetOptionIcon("honorrank")},
-        {text = "Hardcore", create = BLU.CreateHardcorePanel, row = 2, col = 4, feature = "hardcore", icon = BLU.GetOptionIcon("hardcore")},
-        {text = "Loot", create = CreateClassicLootPanel, row = 3, col = 1, feature = "loot", icon = BLU.GetOptionIcon("loot")},
-        {text = "Collections", create = CreateClassicCollectionsPanel, row = 3, col = 2, feature = "collectibles", icon = BLU.GetOptionIcon("collectibles")},
+        {text = "Hardcore", create = BLU.CreateHardcorePanel, row = fullGrid and 2 or 1, col = fullGrid and 4 or 3, feature = "hardcore", icon = BLU.GetOptionIcon("hardcore")},
+        {text = "Loot", create = CreateClassicLootPanel, row = fullGrid and 3 or 1, col = 1, feature = "loot", icon = BLU.GetOptionIcon("loot")},
+        {text = "Collections", create = CreateClassicCollectionsPanel, row = 3, col = fullGrid and 2 or 3, feature = "collectibles", icon = BLU.GetOptionIcon("collectibles")},
     }
 
     -- Fill the progression and collection rows only where those options exist.
-    if BLU.Catalog and BLU.Catalog.hasAchievements then
+    if fullGrid then
         BLU.OptionsTabs[#BLU.OptionsTabs + 1] = {
             text = "Achievement", eventType = "achievement", row = 1, col = 4,
             feature = "achievement", icon = BLU.GetOptionIcon("achievement"),

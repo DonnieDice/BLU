@@ -1065,7 +1065,7 @@ function BLU.CreateSoundSubpages(content, labels, maxColumns)
         pager.pillTabs:Refresh()
     end
     local tabs = BLU.Modules and BLU.Modules.tabs
-    if pager.pillTabs and tabs and tabs.foreverNavigation then
+    if pager.pillTabs and tabs and tabs.CreateCombatSegments then
         segments = tabs:CreateCombatSegments(tabHost, pager, labels, columns)
     elseif pager.pillTabs and maxColumns then
         local bar = pager.pillTabs
