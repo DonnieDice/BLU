@@ -892,7 +892,8 @@ function BLU.CreateEventSoundPanel(panel, eventType, eventName)
 		reputation = "Reputation gain sounds",
 		achievement = "Completion and progress sounds",
 		loot = "Item and recipe-drop sounds",
-		collectibles = "Permanent collection unlocks and rewards",
+		collectibles = "Permanent collection unlocks",
+		tradingpost = "Trading Post activity and rewards",
 		honorrank = "Honor milestones, gains and PvP victories",
 	}
 	local header = BLU.CreatePageHeader(content, {
@@ -900,6 +901,7 @@ function BLU.CreateEventSoundPanel(panel, eventType, eventName)
 		icon = BLU.GetOptionIcon(eventType),
 		module = eventType,
 		loadName = EVENT_MODULE_MAP[eventType] or eventType,
+		legacyToggle = eventType == "tradingpost" and BLU.ModuleLegacyToggles.tradingpost or nil,
 		description = descriptions[eventType] or ("A sound for " .. eventName),
 	})
 
@@ -938,10 +940,11 @@ function BLU.CreateEventSoundPanel(panel, eventType, eventName)
 				{ label = "Mount Learned Sound", triggerId = "mount" },
 				{ label = "Pet Learned Sound", triggerId = "pet" },
 				{ label = "Toy Learned Sound", triggerId = "toy" },
-				{ label = "Trading Post Reward Sound", triggerId = "tradingpost" },
 			}
 		end
 		CreateScrollableSoundRows(content, header, eventType, rows)
+	elseif eventType == "tradingpost" then
+		CreateSoundDropdown(content, eventType, "Trading Post Reward Sound", dropY)
 	elseif eventType == "honorrank" and BLU.Catalog and BLU.Catalog.target == "forever" then
 		CreateSoundDropdown(content, eventType, eventName .. " Sound", dropY)
 		CreateSoundDropdown(content, eventType, "Honor Gained Sound", dropY - stride, "honorgain")

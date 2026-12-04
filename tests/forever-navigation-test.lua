@@ -1,4 +1,4 @@
--- Verify the shared navigation against the Forever, Retail and Classic inventories.
+-- Verify the shared navigation against all five supported client inventories.
 local function check(value, message) assert(value, message) end
 local function close(a, b) return math.abs(a - b) < 0.001 end
 local function region(parent)
@@ -197,9 +197,14 @@ local function CheckFlavorLayout(expectedCounts, hasMusic, expectedOrder)
     check(#layout.buttons == #BLU.OptionsTabs, "every declared tab receives a position")
     local foundMusic = false
     local counts, previous = {}, {}
+    local firstTile
     for _, entry in ipairs(layout.buttons) do
         check(-entry.y + entry.height <= layout.height, "the last row does not overlap content")
         if not entry.management then
+            firstTile = firstTile or entry
+            check(close(entry.width, firstTile.width) and close(entry.height, firstTile.height),
+                "every feature tile has the same width and height across rows")
+            check(not BLU.OptionsTabs[entry.index].placeholder, "every occupied cell is a real tab")
             local row = entry.row
             local last = previous[row]
             if last then
@@ -212,7 +217,7 @@ local function CheckFlavorLayout(expectedCounts, hasMusic, expectedOrder)
             counts[row] = (counts[row] or 0) + 1
             if expectedOrder then
                 check(BLU.OptionsTabs[entry.index].feature == expectedOrder[row][counts[row]],
-                    "the Classic grid keeps its exact feature order")
+                    "the client grid keeps its exact feature order")
             end
             previous[row] = entry
         end
@@ -225,27 +230,68 @@ local function CheckFlavorLayout(expectedCounts, hasMusic, expectedOrder)
     for row, count in ipairs(expectedCounts) do
         check(counts[row] == count, "each row contains just the supported tabs")
         local last = previous[row]
-        check(close(last.x + last.width, 682 - 17), "even sparse rows reach the right edge")
+        check(close(last.x + last.width, 682 - 17), "each full row reaches the right edge")
     end
 end
 
+CheckFlavorLayout({ 4, 4, 4 }, true, {
+    { "levelup", "quest", "reputation", "achievement" },
+    { "combat", "encounter", "honorrank", "hardcore" },
+    { "loot", "profession", "collectibles", "music" },
+})
+
 tabs.Init = retailInit
+assert(loadfile("core/catalogs/retail.lua"))("BLU")
 tabs:Init()
-CheckFlavorLayout({ 4, 4, 4, 3 }, true)
+CheckFlavorLayout({ 4, 4, 4, 4 }, true, {
+    { "levelup", "quest", "reputation", "renownrank" },
+    { "combat", "encounter", "honorrank", "delvecompanion" },
+    { "achievement", "battlepet", "collectibles", "housing" },
+    { "loot", "prey", "tradingpost", "music" },
+})
+-- A hidden tab must not widen its neighbors or move their declared columns.
+local tradingPost = BLU.OptionsTabs[#BLU.OptionsTabs - 1]
+check(tradingPost.eventType == "tradingpost", "Trading Post uses its own sound category and switch owner")
+local retailLayout = tabs:ComputeNavigationLayout(682)
+tradingPost.hidden = true
+local hiddenLayout = tabs:ComputeNavigationLayout(682)
+local musicBefore, musicAfter = retailLayout.buttons[#retailLayout.buttons], hiddenLayout.buttons[#hiddenLayout.buttons]
+check(close(musicBefore.x, musicAfter.x) and close(musicBefore.width, musicAfter.width),
+    "a missing tile does not resize or move adjacent grid slots")
+
 assert(loadfile("core/interface/options/tabs-classic.lua"))("BLU")
-BLU.Catalog = { combatPageTabs = { "Music" }, hasAchievements = true, hasBattlePets = true }
+local function LoadClassicCatalog(interface)
+    local loadCatalog = assert(loadfile("core/catalogs/classic.lua"))
+    setfenv(loadCatalog, setmetatable({
+        GetBuildInfo = function() return nil, nil, nil, interface end,
+    }, { __index = _G }))
+    loadCatalog("BLU")
+end
+LoadClassicCatalog(50504)
 tabs:Init()
 CheckFlavorLayout({ 4, 4, 4 }, true, {
     { "levelup", "quest", "reputation", "achievement" },
     { "combat", "encounter", "honorrank", "hardcore" },
     { "loot", "collectibles", "battlepet", "music" },
 })
-BLU.Catalog = {}
-tabs:Init()
-CheckFlavorLayout({ 3, 3, 3 }, false, {
+local reducedClassicOrder = {
     { "loot", "quest", "hardcore" },
     { "combat", "encounter", "honorrank" },
     { "reputation", "levelup", "collectibles" },
+}
+for _, interface in ipairs({ 11509, 20506 }) do
+    LoadClassicCatalog(interface)
+    tabs:Init()
+    CheckFlavorLayout({ 3, 3, 3 }, false, reducedClassicOrder)
+end
+
+-- Exercise the Era layout before #34 enables the capability in its catalog.
+LoadClassicCatalog(11509)
+table.insert(BLU.Catalog.combatPageTabs, "Music")
+tabs:Init()
+CheckFlavorLayout({ 5, 5 }, true, {
+    { "loot", "quest", "hardcore", "combat", "encounter" },
+    { "honorrank", "reputation", "levelup", "collectibles", "music" },
 })
 local lootTab
 for _, tab in ipairs(BLU.OptionsTabs) do
