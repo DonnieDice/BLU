@@ -2,7 +2,9 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
     <!-- Core Systems (Load Order Matters) -->
     <Script file="core/core.lua"/>
+    <Script file="core/catalogs/retail.lua"/>
     <Script file="core/systems/database.lua"/>
+    <Script file="core/systems/migration.lua"/>
     <!-- <Script file="core/systems/combat_protection.lua"/> — replaced by RGX-Framework runtime -->
     <Script file="core/sounds/sounds.lua"/>
     <Script file="core/systems/config.lua"/>
@@ -30,6 +32,7 @@
     <Script file="core/interface/options/tabs.lua"/>
 <Script file="core/interface/options/general.lua"/>
 <Script file="core/interface/options/profiles.lua"/>
+    <Script file="core/interface/options/reputation.lua"/>
  <Script file="core/interface/options/sounds.lua"/>
  <Script file="core/interface/options/sound_panel.lua"/>
 <Script file="core/interface/options/main.lua"/>

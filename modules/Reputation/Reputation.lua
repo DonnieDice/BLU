@@ -23,8 +23,27 @@ local REPUTATION_RANKS = {
     [8] = "Exalted"
 }
 
+Reputation.RANKS = REPUTATION_RANKS
+
+local function GetFactionCount()
+    local RGX = _G.RGXFramework
+    if RGX and RGX.API and type(RGX.API.GetFactionCount) == "function" then
+        return tonumber(RGX.API.GetFactionCount()) or 0
+    end
+    return 0
+end
+
+local function GetFactionData(index)
+    local RGX = _G.RGXFramework
+    if RGX and RGX.API and type(RGX.API.GetFactionDataByIndex) == "function" then
+        return RGX.API.GetFactionDataByIndex(index)
+    end
+    return nil
+end
+
 -- Module initialization
 function Reputation:Init()
+    if BLU.Catalog and BLU.Catalog.sections then self.lifecycleToken = (self.lifecycleToken or 0) + 1 end
     self.reputationData = {}
     self.pendingScan = false
 
@@ -40,18 +59,20 @@ function Reputation:Cleanup()
     BLU:UnregisterEvent("UPDATE_FACTION", REPUTATION_EVENT_ID_UPDATE)
     BLU:UnregisterEvent("PLAYER_ENTERING_WORLD", REPUTATION_EVENT_ID_LOGIN)
     self.pendingScan = false
+    if BLU.Catalog and BLU.Catalog.sections then
+        self.lifecycleToken = (self.lifecycleToken or 0) + 1
+        if self.scanTimer then BLU:CancelTimer(self.scanTimer) end
+        self.scanTimer = nil
+        self.reputationData = {}
+    end
     BLU:PrintDebug(BLU:Loc("MODULE_CLEANED_UP", "Reputation"))
 end
 
 -- Scan current reputation standings
 function Reputation:ScanReputation()
-    if not C_Reputation or not C_Reputation.GetNumFactions or not C_Reputation.GetFactionDataByIndex then
-        return
-    end
-
-    local numFactions = C_Reputation.GetNumFactions()
+    local numFactions = GetFactionCount()
     for i = 1, numFactions do
-        local factionData = C_Reputation.GetFactionDataByIndex(i)
+        local factionData = GetFactionData(i)
         if factionData and factionData.name and factionData.reaction then
             self.reputationData[factionData.name] = {
                 standing = factionData.reaction,
@@ -72,7 +93,10 @@ function Reputation:OnUpdateFaction(event)
     end
 
     self.pendingScan = true
-    _G.RGXFramework:After(REPUTATION_SCAN_DELAY_SECONDS, function()
+    local token = self.lifecycleToken
+    self.scanTimer = _G.RGXFramework:After(REPUTATION_SCAN_DELAY_SECONDS, function()
+        if token ~= self.lifecycleToken then return end
+        self.scanTimer = nil
         self.pendingScan = false
         self:CheckReputationChanges()
     end)
@@ -84,44 +108,69 @@ end
 
 -- Check for reputation standing changes
 function Reputation:CheckReputationChanges()
-    if not C_Reputation or not C_Reputation.GetNumFactions or not C_Reputation.GetFactionDataByIndex then
-        return
-    end
-
     local playSound = false
-    local numFactions = C_Reputation.GetNumFactions()
-    
+    local discovered = false
+    local factionGains = {}
+    local numFactions = GetFactionCount()
+
     for i = 1, numFactions do
-        local factionData = C_Reputation.GetFactionDataByIndex(i)
+        local factionData = GetFactionData(i)
         if factionData and factionData.name and factionData.reaction then
             local oldData = self.reputationData[factionData.name]
 
+            if oldData and factionData.factionID
+                and (factionData.reaction > oldData.standing
+                    or (factionData.currentStanding or 0) > (oldData.value or 0)) then
+                factionGains[#factionGains + 1] = factionData.factionID
+            end
+
             if oldData and factionData.reaction > oldData.standing then
                 playSound = true
-                
                 if BLU.db and BLU.db.debugMode then
                     BLU:Print(BLU:Loc("DEBUG_REPUTATION_INCREASED",
                         factionData.name,
                         REPUTATION_RANKS[oldData.standing] or BLU:Loc("UNKNOWN"),
                         REPUTATION_RANKS[factionData.reaction] or BLU:Loc("UNKNOWN")))
                 end
+            elseif not oldData and not factionData.isHeader
+                and BLU.Catalog and BLU.Catalog.target == "forever" then
+                discovered = true
+                if BLU.db and BLU.db.debugMode then
+                    BLU:Print("New faction discovered: " .. factionData.name)
+                end
             end
-            
+
             self.reputationData[factionData.name] = {
                 standing = factionData.reaction,
                 value = factionData.currentStanding
             }
         end
     end
-    
-    if playSound then
-        self:PlayReputationSound()
-    end
+
+    if playSound then self:PlayReputationSound() end
+    if discovered then self:PlayFactionDiscoverySound() end
+    for _, factionID in ipairs(factionGains) do self:PlayFactionSound(factionID) end
 end
 
 -- Play reputation sound
 function Reputation:PlayReputationSound()
     BLU:PlayCategorySound("reputation")
+end
+
+function Reputation:PlayFactionDiscoverySound()
+    BLU:PlayCategorySound("factiondiscovery")
+end
+
+function Reputation:PlayFactionSound(factionID)
+    if not factionID or not BLU.db then return end
+    local triggerId = "reputation_faction_" .. tostring(factionID)
+    local selected = BLU.db.selectedSounds and BLU.db.selectedSounds[triggerId]
+    if not selected or selected == "None" or selected == "none" then return end
+    local volume = (BLU.db.soundVolumes and BLU.db.soundVolumes[triggerId]) or "medium"
+    BLU:PlayCategorySound("reputation", selected, {
+        volumeSettingOverride = volume,
+        triggerIdOverride = triggerId,
+    })
 end
 
 -- Register module

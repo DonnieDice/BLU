@@ -78,3 +78,22 @@ if chunk then
 else
   print("user-sounds-framework-test OK (framework source not reachable; real resolver not exercised)")
 end
+
+-- Classic custom IDs remain attached to the same file when auto slots are added.
+do
+  local registered = {}
+  BLU.SoundRegistry.RegisterSound = function(_, id, data) registered[id] = data end
+  assert(loadfile("core/catalogs/classic.lua"))("BLU")
+  _G.RGXSound = { ResolveFile = function(_, path) return path, { path } end }
+  files = {}
+  local path = FOLDER .. "chosen.ogg"
+  BLU.db.userCustomSounds = { { file = path } }
+  US:Register()
+  local id = BLU.Catalog.customSoundID(path)
+  check(registered[id] and registered[id].file == path, "registration uses the migration path identity")
+  registered = {}
+  files[(FOLDER .. "custom01.ogg"):lower()] = true
+  US:Register()
+  check(registered[id] and registered[id].file == path, "prepending an auto slot cannot change the chosen file")
+  check(registered[BLU.Catalog.customSoundID(FOLDER .. "custom01.ogg")] ~= nil, "auto slot exercised")
+end

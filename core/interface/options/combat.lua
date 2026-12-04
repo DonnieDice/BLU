@@ -6,15 +6,60 @@
 local addonName = ...
 local BLU = _G["BLU"]
 
-local COMBAT_TRIGGER_PAGES = {
+local catalogPages = BLU.Catalog and BLU.Catalog.combatTriggerPages or {
     {
-        { id = "combat_start_sound", title = "Combat Start Sound" },
-        { id = "combat_end_sound", title = "Combat End Sound" },
-        { id = "combat_music_track", title = "Combat Music Track" },
+        { id = "combat_start_sound", title = "Enter Combat" },
+        { id = "combat_end_sound", title = "Leave Combat" },
+    },
+    {
         { id = "lust_sound", title = "Lust / Heroism Sound" },
-        { id = "pvpvictory", title = "PvP Victory Sound" },
+        { id = "power_infusion", title = "Power Infusion Sound" },
+        { id = "execute_window", title = "Execute Window Sound (target < 20%)" },
+        { id = "critical_hit", title = "Critical Hit Sound" },
+        { id = "critical_heal", title = "Your Critical Heals" },
+    },
+    {
+        { id = "low_health", title = "Low Health Sound (< 35%)" },
+        { id = "resource_low", title = "Low Resource Sound (< 20%)" },
+        { id = "resource_capped", title = "Resource Capped Sound" },
+        { id = "critical_heal_received", title = "Critical Heals On You" },
+    },
+    {
+        { id = "interrupt", title = "Interrupt Sound" },
+    },
+    {
+        { id = "encounterstart", title = "Boss Encounter Start Sound" },
+        { id = "encounterend", title = "Boss Encounter End (Victory or Wipe)" },
+        { id = "encountervictory", title = "Boss Encounter Victory Sound" },
+    },
+    {
+        { id = "combat_music_track", title = "Combat Music (General)" },
+        { id = "combat_boss_music_track", title = "Combat Music (Boss)" },
     },
 }
+local catalogTabs = BLU.Catalog and BLU.Catalog.combatPageTabs
+    or { "Combat", "Offensive", "Defensive", "Control", "Encounters", "Music" }
+local standalone = BLU.Catalog and BLU.Catalog.standaloneCombatPages or {}
+local COMBAT_PAGE_TABS, COMBAT_TRIGGER_PAGES = {}, {}
+local pageLabels = { Combat = "Combat State", Control = "Crowd Control" }
+for index, name in ipairs(catalogTabs) do
+    if name == "Encounters" or name == "Music" then
+        -- On these clients the Combat switch still owns both sets of rows.
+        local boss = name == "Encounters"
+        standalone[boss and "encounters" or "music"] = {
+            title = boss and "Boss Encounters" or "Combat Music",
+            description = boss and "Boss pulls, victories and wipes; uses the Combat switch"
+                or "General and boss tracks; uses the Combat switch",
+            triggers = catalogPages[index],
+        }
+    else
+        COMBAT_PAGE_TABS[#COMBAT_PAGE_TABS + 1] = pageLabels[name] or name
+        COMBAT_TRIGGER_PAGES[#COMBAT_TRIGGER_PAGES + 1] = catalogPages[index]
+    end
+end
+local COMBAT_OFFENSIVE_PAGE = 2
+local COMBAT_SINGLE_COLUMN_MAX = 4
+local COMBAT_ROW_POOL = 8
 
 local function EnsureCombatDB()
     if not BLU or not BLU.db then
@@ -205,7 +250,7 @@ local function PlayCombatTriggerPreview(triggerId)
             categoryOverride = "combat",
             volumeSettingOverride = volume,
             triggerIdOverride = triggerId,
-            forceMusicPreview = triggerId == "combat_music_track",
+            forceMusicPreview = triggerId == "combat_music_track" or triggerId == "combat_boss_music_track",
             previewKey = "combat:" .. tostring(triggerId),
         })
     end
@@ -372,7 +417,7 @@ local function BuildSoundButtonMenu(dropdownFrame, getTriggerId, labelFontString
                             categoryOverride = "combat",
                             volumeSettingOverride = GetSelectedVolume(getTriggerId()),
                             triggerIdOverride = getTriggerId(),
-                            forceMusicPreview = getTriggerId() == "combat_music_track",
+                            forceMusicPreview = getTriggerId() == "combat_music_track" or getTriggerId() == "combat_boss_music_track",
                             previewKey = "combat:inline:" .. tostring(getTriggerId()) .. ":" .. tostring(btn.soundId),
                         })
                         if btn.label then
@@ -792,27 +837,27 @@ end
 		end
 		apply(GetSelectedVolume(triggerId))
 	end
+    frame:HookScript("OnSizeChanged", function() frame:Refresh() end)
+    frame:HookScript("OnShow", function() frame:Refresh() end)
 
 	return frame
 	end
 
 	local function CreateCombatRow(parent)
 	local row = CreateFrame("Frame", nil, parent, "BackdropTemplate")
-	row:SetHeight(62)
-	row:SetBackdrop(BLU.Modules.design.Backdrops.Solid)
-	row:SetBackdropColor(BLU.Color("fill", 0.08, 0.11, 0.15, 0.92))
-	row:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
+	row:SetHeight(68)
+	BLU.Modules.design:ApplyBackdrop(row, "Solid", {0.08, 0.11, 0.15, 0.92}, {0.14, 0.20, 0.28, 1})
 
 	local title = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-	title:SetPoint("TOPLEFT", 8, -4)
-	title:SetPoint("RIGHT", -8, 0)
+	title:SetPoint("TOPLEFT", 10, -6)
+	title:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -6)
 	title:SetJustifyH("LEFT")
-	title:SetTextColor(BLU.Color("text", 1.0, 0.82, 0.18))
+	title:SetTextColor(BLU.TextColor("primary"))
 
 	local dropdownButton = CreateFrame("Button", nil, row, "BackdropTemplate")
-	dropdownButton:SetPoint("TOPLEFT", row, "TOPLEFT", 8, -22)
-	dropdownButton:SetHeight(20)
-	dropdownButton:SetWidth(136)
+    dropdownButton:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
+    dropdownButton:SetHeight(22)
+    dropdownButton:SetWidth(220)
     dropdownButton:SetBackdrop(BLU.Modules.design.Backdrops.Button)
     dropdownButton:SetBackdropColor(BLU.Color("fill", 0.10, 0.14, 0.19, 0.96))
     dropdownButton:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
@@ -822,6 +867,8 @@ end
     dropdownLabel:SetPoint("LEFT", 8, 0)
     dropdownLabel:SetPoint("RIGHT", -18, 0)
     dropdownLabel:SetJustifyH("LEFT")
+    dropdownLabel:SetWordWrap(false)
+    dropdownLabel:SetMaxLines(1)
     dropdownLabel:SetTextColor(BLU.Color("text", 0.84, 0.84, 0.84, 1))
     dropdownLabel:SetText("Select Sound")
 
@@ -857,15 +904,7 @@ end
         return row._combatTriggerId
     end)
 
-	local testButton = BLU.Modules.design:CreateActionButton(
-		row,
-		"Test",
-		40,
-		18,
-		"Test Combat Trigger",
-		"Preview the currently selected sound for this trigger."
-	)
-	testButton:SetPoint("TOPRIGHT", row, "TOPRIGHT", -8, -24)
+	local testButton = BLU.Modules.design:CreateButton(row, "Test", 60, 22)
     testButton:SetScript("OnClick", function()
         if row._combatTriggerId then
             PlayCombatTriggerPreview(row._combatTriggerId)
@@ -893,17 +932,20 @@ end
 		volumeControl:ClearAllPoints()
 		testButton:ClearAllPoints()
 
-		dropdownButton:SetPoint("TOPLEFT", row, "TOPLEFT", 8, -22)
-		dropdownButton:SetWidth(136)
+		dropdownButton:SetPoint("LEFT", row, "LEFT", 10, 0)
+		dropdownButton:SetPoint("TOP", title, "BOTTOM", 0, -8)
+		local width = row:GetWidth() or 300
+		dropdownButton:SetWidth(BLU.Modules.design:GetSoundSelectorWidth(width))
 
-		testButton:SetPoint("TOPRIGHT", row, "TOPRIGHT", -8, -24)
+		testButton:SetPoint("RIGHT", row, "RIGHT", -10, 0)
+		testButton:SetPoint("TOP", title, "BOTTOM", 0, -8)
 
-	if showVolume then
-		volumeControl:SetPoint("CENTER", dropdownButton, "CENTER", 0, 0)
-		volumeControl:SetPoint("LEFT", dropdownButton, "RIGHT", 8, 0)
-		volumeControl:SetPoint("RIGHT", testButton, "LEFT", -8, 0)
-		volumeControl:Show()
-		volumeControl.Refresh()
+		if showVolume then
+			volumeControl:SetPoint("TOP", dropdownButton, "TOP", 0, -2)
+			volumeControl:SetPoint("LEFT", dropdownButton, "RIGHT", 12, 0)
+			volumeControl:SetPoint("RIGHT", testButton, "LEFT", -12, 0)
+			volumeControl:Show()
+			volumeControl.Refresh()
 		else
 			volumeControl:Hide()
 		end
@@ -951,139 +993,154 @@ end
     return row
 end
 
+local function CreateStandaloneCombatPage(panel, pageInfo, icon)
+    for _, child in ipairs({panel:GetChildren()}) do
+        child:Hide()
+        child:SetParent(nil)
+    end
+    local content = CreateFrame("Frame", nil, panel)
+    content:SetPoint("TOPLEFT", 10, -10)
+    content:SetPoint("BOTTOMRIGHT", -10, 10)
+    local contentBg = content:CreateTexture(nil, "BACKGROUND")
+    contentBg:SetAllPoints()
+    contentBg:SetColorTexture(BLU.Color("fill", 0.04, 0.06, 0.08, 0.35))
+    if not EnsureCombatDB() then return end
+    BLU.CreatePageHeader(content, {
+        title = pageInfo.title, icon = icon, module = pageInfo.module,
+        loadName = pageInfo.loadName, description = pageInfo.description,
+    })
+    for index, trigger in ipairs(pageInfo.triggers or {}) do
+        local row = CreateCombatRow(content)
+        row:SetPoint("TOPLEFT", 0, -56 - (index - 1) * 76)
+        row:SetPoint("TOPRIGHT", 0, -56 - (index - 1) * 76)
+        row:SetTriggerInfo(trigger)
+    end
+end
+
+function BLU.CreateCombatPagePanel(panel, tabInfo)
+    local pageInfo = standalone[tabInfo.pageKind]
+    if pageInfo then CreateStandaloneCombatPage(panel, pageInfo, tabInfo.icon or pageInfo.icon) end
+end
+
+function BLU.CreateSoundSubpages(content, labels, maxColumns)
+    local columns = math.min(#labels, maxColumns or #labels)
+    local rows = math.ceil(#labels / columns)
+    local tabHost = CreateFrame("Frame", nil, content)
+    tabHost:SetPoint("TOPLEFT", 0, -50)
+    tabHost:SetPoint("TOPRIGHT", 0, -50)
+    tabHost:SetHeight(rows * 22)
+
+    local pagerHost = CreateFrame("Frame", nil, content)
+    pagerHost:SetPoint("TOPLEFT", tabHost, "BOTTOMLEFT", 0, -6)
+    pagerHost:SetPoint("BOTTOMRIGHT", 0, 0)
+    if #labels == 1 then
+        tabHost:Hide()
+        pagerHost:ClearAllPoints()
+        pagerHost:SetPoint("TOPLEFT", 0, -50)
+        pagerHost:SetPoint("BOTTOMRIGHT", 0, 0)
+    end
+
+    local segments
+    local pagerOpts = {
+        pages = #labels,
+        tabs = labels,
+        tabHost = tabHost,
+        tabAlign = "center",
+        onPageChanged = function()
+            if segments then segments:Refresh() end
+        end,
+    }
+    -- Subpages use rounded pills, not the top-level feature buttons' cut corners.
+    -- Build their chrome once through the framework's pill style.
+    local design = _G.RGXFramework:GetDesign()
+    local pager
+    if design and type(design.WithStyle) == "function" then
+        design:WithStyle("materialround", function()
+            pager = _G.RGXFramework:GetUI():CreatePager(pagerHost, pagerOpts)
+        end)
+    else
+        pager = _G.RGXFramework:GetUI():CreatePager(pagerHost, pagerOpts)
+    end
+    if pager.pillTabs and pager.pillTabs.buttons then
+        pager.pillTabs:Refresh()
+    end
+    local tabs = BLU.Modules and BLU.Modules.tabs
+    if pager.pillTabs and tabs and tabs.foreverNavigation then
+        segments = tabs:CreateCombatSegments(tabHost, pager, labels, columns)
+    elseif pager.pillTabs and maxColumns then
+        local bar = pager.pillTabs
+        local function LayoutTabs()
+            local width = math.max(1, (tabHost:GetWidth() - (columns - 1) * 4) / columns)
+            for i, button in ipairs(bar.buttons) do
+                button:ClearAllPoints()
+                button:SetPoint("TOPLEFT", tabHost, "TOPLEFT",
+                    ((i - 1) % columns) * (width + 4), -math.floor((i - 1) / columns) * 22)
+                button:SetWidth(width)
+            end
+        end
+        bar:HookScript("OnSizeChanged", LayoutTabs)
+        bar:HookScript("OnShow", LayoutTabs)
+        LayoutTabs()
+    end
+    return pager, segments
+end
+
 function BLU.CreateCombatPanel(panel)
     for _, child in ipairs({panel:GetChildren()}) do
         child:Hide()
         child:SetParent(nil)
     end
-
     local content = CreateFrame("Frame", nil, panel)
     content:SetPoint("TOPLEFT", 10, -10)
     content:SetPoint("BOTTOMRIGHT", -10, 10)
-
-    local combat = EnsureCombatDB()
-    if not combat then
-        return
-    end
-
-    local titleBar = CreateFrame("Frame", nil, content, "BackdropTemplate")
-    titleBar:SetPoint("TOPLEFT", 0, 0)
-    titleBar:SetPoint("TOPRIGHT", 0, 0)
-    titleBar:SetHeight(44)
-    titleBar:SetBackdrop(BLU.Modules.design.Backdrops.Solid)
-    titleBar:SetBackdropColor(BLU.Color("fill", 0.06, 0.10, 0.16, 0.95))
-    titleBar:SetBackdropBorderColor(BLU.Color("border", 0.10, 0.20, 0.28, 1))
-
-    local icon = titleBar:CreateTexture(nil, "ARTWORK")
-    icon:SetSize(24, 24)
-    icon:SetPoint("LEFT", 10, 0)
-    icon:SetTexture("Interface\\Icons\\Ability_Warrior_Charge")
-
-    local title = titleBar:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    title:SetPoint("LEFT", icon, "RIGHT", 8, 0)
-    title:SetText(BLU.Hex() .. "Combat|r")
-
-    local switchFrame = CreateFrame("Frame", nil, titleBar)
-    switchFrame:SetSize(44, 20)
-    switchFrame:SetPoint("RIGHT", -10, 0)
-
-    local switchBg = switchFrame:CreateTexture(nil, "BACKGROUND")
-    switchBg:SetAllPoints()
-    switchBg:SetTexture("Interface\\Buttons\\WHITE8x8")
-
-    local toggle = CreateFrame("Button", nil, switchFrame)
-    toggle:SetSize(18, 18)
-    toggle:EnableMouse(true)
-
-    local toggleBg = toggle:CreateTexture(nil, "ARTWORK")
-    toggleBg:SetAllPoints()
-    toggleBg:SetTexture("Interface\\Buttons\\WHITE8x8")
-
-    local status = titleBar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    status:SetPoint("RIGHT", switchFrame, "LEFT", -6, 0)
-
-    local function RefreshToggle()
-        local enabled = IsCombatModuleEnabled()
-        toggle:ClearAllPoints()
-        if enabled then
-            toggle:SetPoint("RIGHT", switchFrame, "RIGHT", -1, 0)
-            switchBg:SetVertexColor(unpack(BLU.Modules.design.Colors.Primary))
-            status:SetText("|cff00ff00ON|r")
-        else
-            toggle:SetPoint("LEFT", switchFrame, "LEFT", 1, 0)
-            switchBg:SetVertexColor(0.3, 0.3, 0.3, 1)
-            status:SetText("|cffff0000OFF|r")
+    local contentBg = content:CreateTexture(nil, "BACKGROUND")
+    contentBg:SetAllPoints()
+    contentBg:SetColorTexture(BLU.Color("fill", 0.04, 0.06, 0.08, 0.35))
+    if not EnsureCombatDB() then return end
+    BLU.CreatePageHeader(content, {
+        title = "Player Combat", icon = "Interface\\Icons\\Ability_Warrior_Charge",
+        module = "combat", description = "Your character entering, leaving and acting in combat",
+    })
+    local pager, segments = BLU.CreateSoundSubpages(content, COMBAT_PAGE_TABS)
+    panel.combatPager, panel.combatSegments = pager, segments
+    local offensivePage = BLU.Catalog and BLU.Catalog.combatOffensivePage or COMBAT_OFFENSIVE_PAGE
+    for pageIndex, triggers in ipairs(COMBAT_TRIGGER_PAGES) do
+        local pageFrame = pager.frames[pageIndex]
+        local columns = pageIndex == offensivePage and 2 or 1
+        local rowCap = columns == 2 and COMBAT_ROW_POOL or COMBAT_SINGLE_COLUMN_MAX
+        local visibleCount = math.min(#triggers, rowCap)
+        local rows = {}
+        for index = 1, COMBAT_ROW_POOL do
+            local row = CreateCombatRow(pageFrame)
+            row:SetTriggerInfo(triggers[index])
+            if not triggers[index] then row:Hide() end
+            rows[index] = row
         end
-    end
 
-    toggle:SetScript("OnClick", function()
-        local enabled = not IsCombatModuleEnabled()
-        SetCombatModuleEnabled(enabled)
-        RefreshToggle()
-        if enabled then
-            if BLU.LoadModule then BLU:LoadModule("features", "combat") end
-        else
-            if BLU.UnloadModule then BLU:UnloadModule("combat") end
-        end
-    end)
-
-    RefreshToggle()
-
-    local body = CreateFrame("Frame", nil, content, "BackdropTemplate")
-    body:SetPoint("TOPLEFT", titleBar, "BOTTOMLEFT", 0, -10)
-    body:SetPoint("TOPRIGHT", titleBar, "BOTTOMRIGHT", 0, -10)
-    body:SetPoint("BOTTOMLEFT", content, "BOTTOMLEFT", 0, 0)
-    body:SetPoint("BOTTOMRIGHT", content, "BOTTOMRIGHT", 0, 0)
-    body:SetBackdrop(BLU.Modules.design.Backdrops.Panel)
-    body:SetBackdropColor(BLU.Color("fill", 0.03, 0.03, 0.03, 0.6))
-    body:SetBackdropBorderColor(BLU.Color("border", 0.1, 0.1, 0.1, 1))
-
-    local triggerArea = CreateFrame("Frame", nil, body)
-    triggerArea:SetPoint("TOPLEFT", body, "TOPLEFT", 6, -6)
-    triggerArea:SetPoint("TOPRIGHT", body, "TOPRIGHT", -6, -6)
-    triggerArea:SetPoint("BOTTOMLEFT", body, "BOTTOMLEFT", 6, 6)
-    triggerArea:SetPoint("BOTTOMRIGHT", body, "BOTTOMRIGHT", -6, 6)
-
-	local triggerHeader = CreateFrame("Frame", nil, triggerArea)
-	triggerHeader:SetPoint("TOPLEFT", triggerArea, "TOPLEFT", 0, 0)
-	triggerHeader:SetPoint("TOPRIGHT", triggerArea, "TOPRIGHT", 0, 0)
-	triggerHeader:SetHeight(18)
-
-	local triggerRows = {}
-	local rowStartY = -22
-	local rowHeight = 62
-	local rowGap = 4
-
-	for index = 1, 8 do
-		local row = CreateCombatRow(triggerArea)
-		local column = ((index - 1) % 2)
-		local visualRow = math.floor((index - 1) / 2)
-		local y = rowStartY - (visualRow * (rowHeight + rowGap))
-
-		if column == 0 then
-			row:SetPoint("TOPLEFT", triggerArea, "TOPLEFT", 0, y)
-			row:SetPoint("TOPRIGHT", triggerArea, "TOP", -4, y)
-		else
-			row:SetPoint("TOPLEFT", triggerArea, "TOP", 4, y)
-			row:SetPoint("TOPRIGHT", triggerArea, "TOPRIGHT", 0, y)
-		end
-
-		triggerRows[index] = row
-    end
-
-    local function RenderPage()
-        local page = COMBAT_TRIGGER_PAGES[1] or {}
-        for index, row in ipairs(triggerRows) do
-            local triggerInfo = page[index]
-            if triggerInfo then
-                row:Show()
-                row:SetTriggerInfo(triggerInfo)
-            else
-                row:SetTriggerInfo(nil)
-                row:Hide()
+        local function LayoutRows()
+            local availableWidth = pageFrame:GetWidth() or 600
+            local gap = 8
+            local rowWidth = columns == 2 and math.max(120, (availableWidth - gap) / 2) or availableWidth
+            local visualRows = math.max(1, math.ceil(visibleCount / columns))
+            local availableHeight = pageFrame:GetHeight() or 300
+            if availableHeight <= 0 then availableHeight = 300 end
+            local rowHeight = math.min(68, (availableHeight - gap * (visualRows - 1)) / visualRows)
+            for index, row in ipairs(rows) do
+                if index <= visibleCount then
+                    row:Show()
+                    local column = (index - 1) % columns
+                    local visualRow = math.floor((index - 1) / columns)
+                    row:ClearAllPoints()
+                    row:SetPoint("TOPLEFT", column * (rowWidth + gap), -(visualRow * (rowHeight + gap)))
+                    row:SetSize(rowWidth, rowHeight)
+                else
+                    row:Hide()
+                end
+                row:Refresh()
             end
         end
+        pageFrame:HookScript("OnSizeChanged", LayoutRows)
+        pageFrame:HookScript("OnShow", LayoutRows)
+        LayoutRows()
     end
-
-    RenderPage()
 end

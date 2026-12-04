@@ -259,29 +259,73 @@ local PROFILE_PRESETS = {
     {
         name = "Future Preset 1",
         description = "Placeholder for a future custom profile configuration.",
+        disabled = true,
         settings = {},
     },
     {
         name = "Future Preset 2",
         description = "Placeholder for a future custom profile configuration.",
+        disabled = true,
         settings = {},
     },
     {
         name = "Future Preset 3",
         description = "Placeholder for a future custom profile configuration.",
+        disabled = true,
         settings = {},
     },
     {
         name = "Future Preset 4",
         description = "Placeholder for a future custom profile configuration.",
+        disabled = true,
         settings = {},
     },
     {
         name = "Future Preset 5",
         description = "Placeholder for a future custom profile configuration.",
+        disabled = true,
+        settings = {},
+    },
+    {
+        name = "Future Preset 6",
+        description = "Placeholder for a future custom profile configuration.",
+        disabled = true,
+        settings = {},
+    },
+    {
+        name = "Future Preset 7",
+        description = "Placeholder for a future custom profile configuration.",
+        disabled = true,
+        settings = {},
+    },
+    {
+        name = "Future Preset 8",
+        description = "Placeholder for a future custom profile configuration.",
+        disabled = true,
+        settings = {},
+    },
+    {
+        name = "Future Preset 9",
+        description = "Placeholder for a future custom profile configuration.",
+        disabled = true,
+        settings = {},
+    },
+    {
+        name = "Future Preset 10",
+        description = "Placeholder for a future custom profile configuration.",
+        disabled = true,
+        settings = {},
+    },
+    {
+        name = "Future Preset 11",
+        description = "Placeholder for a future custom profile configuration.",
+        disabled = true,
         settings = {},
     },
 }
+
+-- Two rows of three per page, matching SQP's framework profile card.
+local PRESETS_PER_PAGE = 6
 
 local function GetOrderedProfiles()
     local profiles = {}
@@ -523,46 +567,88 @@ function BLU.CreateProfilesPanel(panel)
     EnsurePopupConfig(panel)
 
     local content = CreateFrame("Frame", nil, panel)
-    content:SetPoint("TOPLEFT", 1, -8)
-    content:SetPoint("BOTTOMRIGHT", -7, 8)
+    content:SetPoint("TOPLEFT", 10, -10)
+    content:SetPoint("BOTTOMRIGHT", -10, 10)
 
-    -- Main profile section: saved profiles, current profile, and actions are combined
-    local col1X = 16
-    local col2X = 215
-    local col3X = 492
-    local colGap  = 8
+    local pageBg = content:CreateTexture(nil, "BACKGROUND")
+    pageBg:SetAllPoints()
+    pageBg:SetColorTexture(BLU.Color("fill", 0.04, 0.06, 0.08, 0.35))
 
-    local mainSection = BLU.Modules.design:CreateSection(content, "Profiles", "Interface\\Icons\\Ability_Marksmanship")
-    mainSection:SetPoint("TOPLEFT", content, "TOPLEFT", 0, 0)
-    mainSection:SetPoint("TOPRIGHT", content, "TOPRIGHT", 0, 0)
-    mainSection:SetHeight(175)
+    local header = BLU.CreatePageHeader(content, {
+        title = "Profiles",
+        icon = "Interface\\Icons\\Ability_Marksmanship",
+        description = "Create, switch, and manage saved sound profiles",
+    })
+
+    local cardsHost = CreateFrame("Frame", nil, content)
+    cardsHost:SetPoint("TOPLEFT", header.bar, "BOTTOMLEFT", 0, -12)
+    cardsHost:SetPoint("BOTTOMRIGHT", content, "BOTTOMRIGHT", 0, 0)
+    local cardsCanvas = BLU.Modules.design:CreateOptionsScrollPage(cardsHost, 306)
+
+    local mainSection = BLU.Modules.design:CreateSection(cardsCanvas, "Profiles", "Interface\\Icons\\Ability_Marksmanship")
+    mainSection:SetPoint("TOPLEFT", 0, 0)
+    mainSection:SetPoint("TOPRIGHT", 0, 0)
+    mainSection:SetHeight(176)
 
     -- Highlight frame for Active Profile info
     local activeHighlight = CreateFrame("Frame", nil, mainSection.content, "BackdropTemplate")
     activeHighlight:SetPoint("TOPLEFT", 8, -8)
     activeHighlight:SetPoint("BOTTOMLEFT", 8, 8)
-    activeHighlight:SetWidth(col2X - 24)
+    activeHighlight:SetWidth(180)
     activeHighlight:SetBackdrop(BLU.Modules.design.Backdrops.Dark)
     activeHighlight:SetBackdropColor(BLU.Color("fill", 0.1, 0.12, 0.16, 0.6))
     activeHighlight:SetBackdropBorderColor(BLU.Color("border", 0.2, 0.3, 0.4, 0.5))
 
     local profileDropdownLabel = mainSection.content:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    profileDropdownLabel:SetPoint("TOPLEFT", col2X, -16)
+    profileDropdownLabel:SetPoint("TOPLEFT", activeHighlight, "TOPRIGHT", 12, -12)
     profileDropdownLabel:SetText(BLU.Hex() .. "Profile|r")
 
     local profileDropdown = CreateFrame("Frame", "BLUProfilesDropdown", mainSection.content, "UIDropDownMenuTemplate")
     profileDropdown:SetPoint("TOPLEFT", profileDropdownLabel, "BOTTOMLEFT", -15, -4)
     UIDropDownMenu_SetWidth(profileDropdown, 220)
     profileDropdown.xOffset = 18
+    profileDropdown:SetAlpha(0)
+    profileDropdown:SetScale(0.01)
+
+    local profileButton = CreateFrame("Button", nil, mainSection.content, "BackdropTemplate")
+    profileButton:SetPoint("TOPLEFT", profileDropdownLabel, "BOTTOMLEFT", 0, -6)
+    profileButton:SetPoint("RIGHT", mainSection.content, "RIGHT", -104, 0)
+    profileButton:SetSize(220, 22)
+    profileButton:SetBackdrop(BLU.Modules.design.Backdrops.Button)
+    profileButton:SetBackdropColor(BLU.Color("fill", 0.10, 0.14, 0.19, 0.96))
+    profileButton:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
+    profileButton:RegisterForClicks("LeftButtonUp")
+
+    local profileButtonText = profileButton:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    profileButtonText:SetPoint("LEFT", 8, 0)
+    profileButtonText:SetPoint("RIGHT", -18, 0)
+    profileButtonText:SetJustifyH("LEFT")
+    profileButtonText:SetTextColor(BLU.Color("text", 0.84, 0.84, 0.84, 1))
+
+    local profileArrow = profileButton:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    profileArrow:SetPoint("RIGHT", -6, 0)
+    profileArrow:SetText("v")
+    profileArrow:SetTextColor(BLU.Color("text", 0.70, 0.78, 0.86, 1))
+
+    profileButton:SetScript("OnClick", function(self)
+        ToggleDropDownMenu(1, nil, profileDropdown, self, 0, 0)
+    end)
+    profileButton:SetScript("OnEnter", function(self)
+        self:SetBackdropBorderColor(unpack(BLU.Modules.design.Colors.Primary))
+    end)
+    profileButton:SetScript("OnLeave", function(self)
+        self:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
+    end)
 
     local profileCount = mainSection.content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    profileCount:SetPoint("TOPLEFT", profileDropdown, "BOTTOMLEFT", 20, -4)
-    profileCount:SetPoint("RIGHT", mainSection.content, "RIGHT", -10, 0)
+    profileCount:SetPoint("TOPLEFT", profileButton, "BOTTOMLEFT", 0, -4)
+    profileCount:SetPoint("RIGHT", profileButton, "RIGHT", 0, 0)
     profileCount:SetJustifyH("LEFT")
     profileCount:SetTextColor(BLU.Color("text", 0.72, 0.72, 0.72))
 
     local currentProfileLabel = activeHighlight:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     currentProfileLabel:SetPoint("TOPLEFT", activeHighlight, "TOPLEFT", 12, -12)
+    currentProfileLabel:SetTextColor(BLU.TextColor("subtext"))
     currentProfileLabel:SetText("Active")
 
     local currentProfileValue = activeHighlight:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
@@ -583,7 +669,7 @@ function BLU.CreateProfilesPanel(panel)
 
     local createButton = d:CreateActionButton(mainSection.content, "Create", actionButtonWidth, 22,
         "Create Profile", "Create a new empty profile with a unique name.")
-    createButton:SetPoint("TOPLEFT", mainSection.content, "TOPLEFT", col3X, -8)
+    createButton:SetPoint("TOPRIGHT", mainSection.content, "TOPRIGHT", -8, -8)
     createButton:SetScript("OnClick", function()
         StaticPopup_Show("BLU_PROFILE_CREATE")
     end)
@@ -620,25 +706,75 @@ function BLU.CreateProfilesPanel(panel)
     end)
 
     -- ── Presets section: full width bottom section ───────────────────────────
-    local presetsSection = BLU.Modules.design:CreateSection(content, "Presets", "Interface\\Icons\\INV_Inscription_Scroll")
-    presetsSection:SetPoint("TOPLEFT", mainSection, "BOTTOMLEFT", 0, -4)
-    presetsSection:SetPoint("TOPRIGHT", mainSection, "BOTTOMRIGHT", 0, -4)
-    presetsSection:SetPoint("BOTTOMLEFT", content, "BOTTOMLEFT", 0, 4)
-    presetsSection:SetPoint("BOTTOMRIGHT", content, "BOTTOMRIGHT", 0, 4)
+    local presetsSection = BLU.Modules.design:CreateSection(cardsCanvas, "Presets", "Interface\\Icons\\INV_Inscription_Scroll")
+    presetsSection:SetPoint("TOPLEFT", mainSection, "BOTTOMLEFT", 0, -8)
+    presetsSection:SetPoint("TOPRIGHT", mainSection, "BOTTOMRIGHT", 0, -8)
+    presetsSection:SetHeight(122)
 
-    local presetColWidth = 180
+    local presetPageCount = math.ceil(#PROFILE_PRESETS / PRESETS_PER_PAGE)
+    local presetPager
+    if presetPageCount > 1 then
+        presetPager = _G.RGXFramework:GetUI():CreatePager(presetsSection.content, { pages = presetPageCount })
+        presetPager.nav:SetParent(presetsSection.header)
+        presetPager.nav:ClearAllPoints()
+        presetPager.nav:SetPoint("RIGHT", presetsSection.header, "RIGHT", -8, 0)
+        for _, page in ipairs(presetPager.frames) do
+            page:ClearAllPoints()
+            page:SetPoint("TOPLEFT", presetsSection.content, "TOPLEFT", 0, 0)
+            page:SetPoint("BOTTOMRIGHT", presetsSection.content, "BOTTOMRIGHT", 0, 0)
+        end
+        presetsSection.pager = presetPager
+        -- Same compact arrow geometry as the framework's profile controls;
+        -- only presentation changes, the framework retains paging ownership.
+        presetPager.prevBtn:SetWidth(20)
+        presetPager.nextBtn:SetWidth(20)
+        presetPager.prevBtn.label:SetText("<")
+        presetPager.nextBtn.label:SetText(">")
+        presetPager.nav:SetWidth(158)
+    end
+
+    local presetButtons = {}
     for presetIndex, preset in ipairs(PROFILE_PRESETS) do
-        local col = (presetIndex - 1) % 3
-        local row = math.floor((presetIndex - 1) / 3)
+        local pageIndex = math.floor((presetIndex - 1) / PRESETS_PER_PAGE) + 1
+        local localIndex = (presetIndex - 1) % PRESETS_PER_PAGE
+        local col = localIndex % 3
+        local row = math.floor(localIndex / 3)
+        local host = presetPager and presetPager.frames[pageIndex] or presetsSection.content
         local presetButton = BLU.Modules.design:CreateActionButton(
-            presetsSection.content, preset.name, presetColWidth, 22,
-            preset.name, preset.description)
-        presetButton:SetPoint("TOPLEFT", 12 + (col * (presetColWidth + 12)), -12 - (row * 30))
+            host, preset.name, 180, 22, preset.name, preset.description)
+        presetButton:SetPoint("TOPLEFT", 8 + (col * 188), -8 - (row * 30))
+        presetButtons[presetIndex] = presetButton
+        if preset.disabled then presetButton:Disable() end
         presetButton:SetScript("OnClick", function()
+            if preset.disabled then return end
             local activeProfileName = GetActiveProfileName() or "Default"
             StaticPopup_Show("BLU_PROFILE_APPLY_PRESET", activeProfileName, nil, { profileName = activeProfileName, preset = preset })
         end)
     end
+
+    local function LayoutProfileCards()
+        local width = mainSection.content:GetWidth()
+        if width and width > 0 then
+            activeHighlight:SetWidth(math.floor(width * 0.32))
+            UIDropDownMenu_SetWidth(profileDropdown, math.max(80, profileButton:GetWidth()))
+        end
+        local presetWidth = presetsSection.content:GetWidth()
+        if presetWidth and presetWidth > 0 then
+            local buttonWidth = (presetWidth - 32) / 3
+            for index, button in ipairs(presetButtons) do
+                local localIndex = (index - 1) % PRESETS_PER_PAGE
+                local col = localIndex % 3
+                local row = math.floor(localIndex / 3)
+                button:ClearAllPoints()
+                button:SetPoint("TOPLEFT", 8 + col * (buttonWidth + 8), -8 - row * 30)
+                button:SetWidth(buttonWidth)
+            end
+        end
+    end
+    mainSection.content:HookScript("OnSizeChanged", LayoutProfileCards)
+    presetsSection.content:HookScript("OnSizeChanged", LayoutProfileCards)
+    content:HookScript("OnShow", LayoutProfileCards)
+    LayoutProfileCards()
 
     -- ── DROPDOWN INIT ────────────────────────────────────────────────────────
     local function profileDropdown_OnInitialize(self, level, menuList)
@@ -783,6 +919,7 @@ function BLU.CreateProfilesPanel(panel)
         UIDropDownMenu_Initialize(profileDropdown, profileDropdown_OnInitialize)
 
         UIDropDownMenu_SetText(profileDropdown, tostring(selectedProfile))
+        profileButtonText:SetText(tostring(selectedProfile))
         currentProfileValue:SetText(BLU.Hex() .. tostring(activeProfileName) .. "|r")
         characterProfileLabel:SetText("Character: |cff95a5a6" .. tostring(characterProfileName) .. "|r")
         profileCount:SetText("Saved: |cffffd700" .. tostring(#profileNames) .. "|r")

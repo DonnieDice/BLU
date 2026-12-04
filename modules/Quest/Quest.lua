@@ -136,6 +136,7 @@ end
 
 -- Module initialization
 function Quest:Init()
+    if BLU.Catalog and BLU.Catalog.sections then self.lifecycleToken = (self.lifecycleToken or 0) + 1 end
     -- Quest events
     BLU:RegisterEvent("QUEST_ACCEPTED", function(...) self:OnQuestAccepted(...) end, QUEST_EVENT_ID_ACCEPTED)
     BLU:RegisterEvent("QUEST_TURNED_IN", function(...) self:OnQuestTurnedIn(...) end, QUEST_EVENT_ID_TURNED_IN)
@@ -157,6 +158,13 @@ function Quest:Cleanup()
     BLU:UnregisterEvent("QUEST_COMPLETE", QUEST_EVENT_ID_COMPLETE)
     BLU:UnregisterEvent("QUEST_WATCH_UPDATE", QUEST_EVENT_ID_PROGRESS)
     BLU:UnregisterEvent("QUEST_LOG_UPDATE", QUEST_EVENT_ID_LOG_UPDATE)
+    if BLU.Catalog and BLU.Catalog.sections then
+        self.lifecycleToken = (self.lifecycleToken or 0) + 1
+        if self.resetTimer then BLU:CancelTimer(self.resetTimer) end
+        self.resetTimer = nil
+        self.atQuestGiver = false
+        self.progressCooldowns, self.objectiveProgressCache = {}, {}
+    end
     BLU:PrintDebug(BLU:Loc("MODULE_CLEANED_UP", "Quest"))
 end
 
@@ -173,7 +181,8 @@ function Quest:OnQuestAccepted(event, questId)
     end
     
     if BLU.db.debugMode and type(questId) == "number" and questId > 0 then
-        local questTitle = C_QuestLog.GetTitleForQuestID(questId) or BLU:Loc("UNKNOWN")
+        local questTitle = C_QuestLog and C_QuestLog.GetTitleForQuestID
+            and C_QuestLog.GetTitleForQuestID(questId) or BLU:Loc("UNKNOWN")
         BLU:Print(BLU:Loc("DEBUG_QUEST_ACCEPTED", questTitle))
     end
 end
@@ -192,7 +201,8 @@ function Quest:OnQuestTurnedIn(event, questId, xpReward, moneyReward)
     end
     
     if BLU.db.debugMode and type(questId) == "number" and questId > 0 then
-        local questTitle = C_QuestLog.GetTitleForQuestID(questId) or BLU:Loc("UNKNOWN")
+        local questTitle = C_QuestLog and C_QuestLog.GetTitleForQuestID
+            and C_QuestLog.GetTitleForQuestID(questId) or BLU:Loc("UNKNOWN")
         BLU:Print(BLU:Loc("DEBUG_QUEST_COMPLETED", questTitle))
     end
 end
@@ -208,7 +218,11 @@ function Quest:OnQuestComplete(event)
     BLU:PlayCategorySound("questcomplete")
     
     -- Reset flag after a short delay
-    _G.RGXFramework:After(1, function()
+    local token = self.lifecycleToken
+    if BLU.Catalog and BLU.Catalog.sections and self.resetTimer then BLU:CancelTimer(self.resetTimer) end
+    self.resetTimer = _G.RGXFramework:After(1, function()
+        if token ~= self.lifecycleToken then return end
+        self.resetTimer = nil
         self.atQuestGiver = false
     end)
 end

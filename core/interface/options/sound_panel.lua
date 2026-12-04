@@ -12,8 +12,13 @@ BLU.Modules = BLU.Modules or {}
 BLU.Modules["sound_panel"] = SoundPanel
 
 local EVENT_MODULE_MAP = {
-	loot = "collectibles",
+	loot = "loot",
 	honorrank = "honor",
+	honorgain = "honor",
+	pvpvictory = "honor",
+	lootitem = "loot",
+	recipeloot = "loot",
+	appearance = "collectibles",
 	renownrank = "renown",
 	delvecompanion = "delve",
 	questaccept = "quest",
@@ -28,36 +33,27 @@ local EVENT_MODULE_MAP = {
 	housingrewardsreceived = "housing",
 	housingdecorcollected = "housing",
 	transmog = "collectibles",
+	profession_skillup = "profession",
+	recipe_learned = "profession",
 }
+if BLU.Catalog and BLU.Catalog.sections then EVENT_MODULE_MAP = BLU.Catalog.panelModules end
 
-local function CreateSoundDropdown(parent, eventType, label, yOffset, soundType)
+local function CreateSoundDropdown(parent, eventType, label, yOffset, soundType, listEventType)
 	local actualEventType = soundType or eventType
 	BLU:PrintDebug("[Options/SoundPanel] Creating sound dropdown for '" .. tostring(actualEventType) .. "'")
 
 	local container = CreateFrame("Frame", nil, parent, "BackdropTemplate")
 	container:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, yOffset)
-	container:SetPoint("RIGHT", parent, "RIGHT", -10, 0)
+	container:SetPoint("TOPRIGHT", parent, "TOPRIGHT", 0, yOffset)
 	container:SetHeight(68)
-	container:SetBackdrop(BLU.Modules.design.Backdrops.Solid)
-	container:SetBackdropColor(BLU.Color("fill", 0.08, 0.11, 0.15, 0.92))
-	container:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
+	BLU.Modules.design:ApplyBackdrop(container, "Solid", {0.08, 0.11, 0.15, 0.92}, {0.14, 0.20, 0.28, 1})
 
 	local dropdownLabel = container:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 	dropdownLabel:SetPoint("TOPLEFT", 10, -6)
-	dropdownLabel:SetPoint("RIGHT", -10, 0)
+	dropdownLabel:SetPoint("TOPRIGHT", container, "TOPRIGHT", -10, -6)
 	dropdownLabel:SetJustifyH("LEFT")
-	dropdownLabel:SetTextColor(BLU.Color("text", 1.0, 0.82, 0.18))
+	dropdownLabel:SetTextColor(BLU.TextColor("primary"))
 	dropdownLabel:SetText(label)
-
-	local currentSound = container:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-	currentSound:SetPoint("TOPLEFT", dropdownLabel, "BOTTOMLEFT", 0, -2)
-	currentSound:SetPoint("RIGHT", -10, 0)
-	currentSound:SetJustifyH("LEFT")
-	currentSound:SetTextColor(BLU.Color("text", 0.02, 0.87, 0.98))
-	currentSound:SetWordWrap(false)
-	if currentSound.SetMaxLines then
-		currentSound:SetMaxLines(1)
-	end
 
 	local function getVolume()
 		return (BLU.db and BLU.db.soundVolumes and BLU.db.soundVolumes[actualEventType]) or "medium"
@@ -256,13 +252,13 @@ local function CreateSoundDropdown(parent, eventType, label, yOffset, soundType)
 	end
 
 	local dropdown = CreateFrame("Frame", "BLUDropdown_" .. actualEventType, container, "UIDropDownMenuTemplate")
-	dropdown:SetPoint("TOPLEFT", currentSound, "BOTTOMLEFT", -16, -5)
+	dropdown:SetPoint("TOPLEFT", dropdownLabel, "BOTTOMLEFT", -16, -8)
 	UIDropDownMenu_SetWidth(dropdown, 220)
 	dropdown:SetAlpha(0)
 	dropdown:SetScale(0.01)
 
 	local dropdownButton = CreateFrame("Button", nil, container, "BackdropTemplate")
-	dropdownButton:SetPoint("TOPLEFT", currentSound, "BOTTOMLEFT", 0, -5)
+	dropdownButton:SetPoint("TOPLEFT", dropdownLabel, "BOTTOMLEFT", 0, -8)
 	dropdownButton:SetHeight(22)
 	dropdownButton:SetWidth(220)
 	dropdownButton:SetBackdrop(BLU.Modules.design.Backdrops.Button)
@@ -274,6 +270,8 @@ local function CreateSoundDropdown(parent, eventType, label, yOffset, soundType)
 	dropdownButtonLabel:SetPoint("LEFT", 8, 0)
 	dropdownButtonLabel:SetPoint("RIGHT", -18, 0)
 	dropdownButtonLabel:SetJustifyH("LEFT")
+	dropdownButtonLabel:SetWordWrap(false)
+	dropdownButtonLabel:SetMaxLines(1)
 	dropdownButtonLabel:SetTextColor(BLU.Color("text", 0.84, 0.84, 0.84, 1))
 
 	local dropdownArrow = dropdownButton:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -297,14 +295,16 @@ local function CreateSoundDropdown(parent, eventType, label, yOffset, soundType)
 		testBtn:ClearAllPoints()
 
 		dropdownButton:SetPoint("LEFT", container, "LEFT", 10, 0)
-		dropdownButton:SetPoint("TOP", currentSound, "BOTTOM", 0, -5)
-		dropdownButton:SetWidth(220)
+		dropdownButton:SetPoint("TOP", dropdownLabel, "BOTTOM", 0, -8)
+		local availableWidth = container:GetWidth() or 300
+		local dropdownWidth = BLU.Modules.design:GetSoundSelectorWidth(availableWidth)
+		dropdownButton:SetWidth(dropdownWidth)
 
 		testBtn:SetPoint("RIGHT", container, "RIGHT", -10, 0)
-		testBtn:SetPoint("TOP", currentSound, "BOTTOM", 0, -5)
+		testBtn:SetPoint("TOP", dropdownLabel, "BOTTOM", 0, -8)
 
 		if showVolume then
-			volumeControl:SetPoint("CENTER", dropdownButton, "CENTER", 0, 0)
+			volumeControl:SetPoint("TOP", dropdownButton, "TOP", 0, -2)
 			volumeControl:SetPoint("LEFT", dropdownButton, "RIGHT", 12, 0)
 			volumeControl:SetPoint("RIGHT", testBtn, "LEFT", -12, 0)
 			volumeControl:Show()
@@ -313,12 +313,22 @@ local function CreateSoundDropdown(parent, eventType, label, yOffset, soundType)
 			volumeControl:Hide()
 		end
 
-		UIDropDownMenu_SetWidth(dropdown, 220)
+		UIDropDownMenu_SetWidth(dropdown, dropdownWidth)
 	end
 
-	dropdown.currentSound = currentSound
+	-- Per-faction hosts acquire their width after the selector is constructed.
+	-- Reflow against the live width instead of retaining the 80px minimum.
+	local function RefreshControlLayout()
+		local selected = BLU.db and BLU.db.selectedSounds
+			and BLU.db.selectedSounds[actualEventType] or "default"
+		LayoutControls(updateSoundControlMode(selected))
+	end
+	container:HookScript("OnSizeChanged", RefreshControlLayout)
+	container:HookScript("OnShow", RefreshControlLayout)
+
 	dropdown.currentButtonLabel = dropdownButtonLabel
 	dropdown.eventId = actualEventType
+	dropdown.eventListId = listEventType
 
 	UIDropDownMenu_Initialize(dropdown, function(self, level, menuList)
 		local MAX_SOUNDS_PER_MENU_PAGE = 24
@@ -604,7 +614,6 @@ local function CreateSoundDropdown(parent, eventType, label, yOffset, soundType)
 		local function onSoundSelected(value, text)
 			BLU.db.selectedSounds[self.eventId] = value
 			UIDropDownMenu_SetText(self, text)
-			self.currentSound:SetText(text)
 			if self.currentButtonLabel then
 				self.currentButtonLabel:SetText(text)
 			end
@@ -665,7 +674,7 @@ local function CreateSoundDropdown(parent, eventType, label, yOffset, soundType)
 			["Shared Media"] = {},
 		}
 		if BLU.SoundRegistry and BLU.SoundRegistry.GetSoundsGroupedForUI then
-			customHierarchy = BLU.SoundRegistry:GetSoundsGroupedForUI(self.eventId) or customHierarchy
+			customHierarchy = BLU.SoundRegistry:GetSoundsGroupedForUI(self.eventListId or self.eventId) or customHierarchy
 		end
 
 		if level == 1 then
@@ -843,14 +852,28 @@ local function CreateSoundDropdown(parent, eventType, label, yOffset, soundType)
 		end
 	end
 	UIDropDownMenu_SetText(dropdown, selectedText)
-	dropdown.currentSound:SetText(selectedText)
 	if dropdown.currentButtonLabel then
 		dropdown.currentButtonLabel:SetText(selectedText)
 	end
 	LayoutControls(updateSoundControlMode(selectedValue))
 	RefreshTestButtonState()
 
-	return container
+	return container, dropdownLabel
+end
+
+-- Shared with event and per-faction sound rows.
+BLU.CreateSoundDropdown = CreateSoundDropdown
+
+local function CreateScrollableSoundRows(content, header, eventType, rows)
+	local spacing = BLU.Modules.design.OptionsLayout
+	local stride = spacing.soundRowHeight + spacing.gap
+	local scrollHost = CreateFrame("Frame", nil, content)
+	scrollHost:SetPoint("TOPLEFT", header.bar, "BOTTOMLEFT", 0, -12)
+	scrollHost:SetPoint("BOTTOMRIGHT", content, "BOTTOMRIGHT", 0, -32)
+	local canvas = BLU.Modules.design:CreateOptionsScrollPage(scrollHost, math.max(1, #rows * stride))
+	for index, row in ipairs(rows) do
+		CreateSoundDropdown(canvas, eventType, row.label, -((index - 1) * stride), row.triggerId)
+	end
 end
 
 function BLU.CreateEventSoundPanel(panel, eventType, eventName)
@@ -859,129 +882,82 @@ function BLU.CreateEventSoundPanel(panel, eventType, eventName)
 	content:SetPoint("TOPLEFT", 10, -10)
 	content:SetPoint("BOTTOMRIGHT", -10, 10)
 
-	local icons = {
-		levelup = "Interface\\Icons\\Achievement_Level_100",
-		achievement = "Interface\\Icons\\Achievement_Quests_Completed_08",
-		quest = "Interface\\Icons\\INV_Misc_Note_01",
-		reputation = "Interface\\Icons\\Achievement_Reputation_01",
-		battlepet = "Interface\\Icons\\INV_Pet_BattlePetTraining",
-		honorrank = "Interface\\Icons\\PVPCurrency-Honor-Horde",
-		renownrank = "Interface\\Icons\\UI_MajorFaction_Centaur",
-		tradingpost = "Interface\\Icons\\INV_Misc_Coin_02",
-		loot = "Interface\\Icons\\INV_Misc_Coin_02",
-		delvecompanion = "Interface\\Icons\\INV_Misc_Map_01",
+	local contentBg = content:CreateTexture(nil, "BACKGROUND")
+	contentBg:SetAllPoints()
+	contentBg:SetColorTexture(BLU.Color("fill", 0.04, 0.06, 0.08, 0.35))
+
+	local descriptions = {
+		levelup = "A sound for each level-up",
+		quest = "Progress and completion sounds",
+		reputation = "Reputation gain sounds",
+		achievement = "Completion and progress sounds",
+		loot = "Item and recipe-drop sounds",
+		collectibles = "Permanent collection unlocks and rewards",
+		honorrank = "Honor milestones, gains and PvP victories",
 	}
+	local header = BLU.CreatePageHeader(content, {
+		title = eventName .. " Sounds",
+		icon = BLU.GetOptionIcon(eventType),
+		module = eventType,
+		loadName = EVENT_MODULE_MAP[eventType] or eventType,
+		description = descriptions[eventType] or ("A sound for " .. eventName),
+	})
 
-	-- Single titlebar: icon + title + module toggle
-	local titleBar = CreateFrame("Frame", nil, content, "BackdropTemplate")
-	titleBar:SetPoint("TOPLEFT", 0, 0)
-	titleBar:SetPoint("RIGHT", 0, 0)
-	titleBar:SetHeight(44)
-	titleBar:SetBackdrop(BLU.Modules.design.Backdrops.Solid)
-	titleBar:SetBackdropColor(BLU.Color("fill", 0.06, 0.10, 0.16, 0.95))
-	titleBar:SetBackdropBorderColor(BLU.Color("border", 0.10, 0.20, 0.28, 1))
-
-	local icon = titleBar:CreateTexture(nil, "ARTWORK")
-	icon:SetSize(24, 24)
-	icon:SetPoint("LEFT", 10, 0)
-	icon:SetTexture(icons[eventType] or "Interface\\Icons\\INV_Misc_QuestionMark")
-
-	local title = titleBar:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-	title:SetPoint("LEFT", icon, "RIGHT", 8, 0)
-	title:SetText(BLU.Hex() .. eventName .. " Sounds|r")
-
-	local switchFrame = CreateFrame("Frame", nil, titleBar)
-	switchFrame:SetSize(44, 20)
-	switchFrame:SetPoint("RIGHT", -10, 0)
-
-	local switchBg = switchFrame:CreateTexture(nil, "BACKGROUND")
-	switchBg:SetAllPoints()
-	switchBg:SetTexture("Interface\\Buttons\\WHITE8x8")
-
-	local toggle = CreateFrame("Button", nil, switchFrame)
-	toggle:SetSize(18, 18)
-	toggle:EnableMouse(true)
-
-	local toggleBg = toggle:CreateTexture(nil, "ARTWORK")
-	toggleBg:SetAllPoints()
-	toggleBg:SetTexture("Interface\\Buttons\\WHITE8x8")
-	toggleBg:SetVertexColor(1, 1, 1, 1)
-
-	local status = titleBar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-	status:SetPoint("RIGHT", switchFrame, "LEFT", -6, 0)
-
-	local moduleToggleKey = eventType
-	local moduleLoadName = EVENT_MODULE_MAP[eventType] or eventType
-
-	local function UpdateToggleState(enabled)
-		toggle:ClearAllPoints()
-		if enabled then
-			toggle:SetPoint("RIGHT", switchFrame, "RIGHT", -1, 0)
-			switchBg:SetVertexColor(unpack(BLU.Modules.design.Colors.Primary))
-			status:SetText("|cff00ff00ON|r")
-		else
-			toggle:SetPoint("LEFT", switchFrame, "LEFT", 1, 0)
-			switchBg:SetVertexColor(0.3, 0.3, 0.3, 1)
-			status:SetText("|cffff0000OFF|r")
-		end
-	end
-
-	local function IsModuleEnabled()
-		if not BLU.db then return true end
-		local modules = BLU.db.modules
-		if not modules then return true end
-		if modules[moduleToggleKey] ~= nil then return modules[moduleToggleKey] ~= false end
-		if moduleLoadName ~= moduleToggleKey and modules[moduleLoadName] ~= nil then
-			return modules[moduleLoadName] ~= false
-		end
-		return true
-	end
-
-	local function SetModuleEnabledState(enabled)
-		BLU.db.modules[moduleToggleKey] = enabled
-		if moduleLoadName ~= moduleToggleKey then
-			BLU.db.modules[moduleLoadName] = enabled
-		end
-	end
-
-	UpdateToggleState(IsModuleEnabled())
-
-	toggle:SetScript("OnClick", function()
-		if not BLU.db then return end
-		BLU.db.modules = BLU.db.modules or {}
-		local newState = not IsModuleEnabled()
-		SetModuleEnabledState(newState)
-		BLU:PrintDebug("[Options/SoundPanel] Toggled event module '" .. tostring(moduleLoadName) .. "' to " .. tostring(newState))
-		UpdateToggleState(newState)
-		if newState then
-			if BLU.LoadModule then BLU:LoadModule("features", moduleLoadName) end
-		else
-			if BLU.UnloadModule then BLU:UnloadModule(moduleLoadName) end
-		end
-		_G.RGXFramework:After(0, function()
-			if toggle and toggle:IsVisible() then UpdateToggleState(IsModuleEnabled()) end
-		end)
-	end)
-
-	-- Sound dropdowns directly below titleBar
-	local dropY = -54
+	local dropY = -56
+	local spacing = BLU.Modules.design.OptionsLayout
+	local stride = spacing.soundRowHeight + spacing.gap
 	if eventType == "quest" then
 		CreateSoundDropdown(content, "quest", "Quest Turn-In Sound", dropY, "questturnin")
-		CreateSoundDropdown(content, "quest", "Quest Accept Sound", dropY - 70, "questaccept")
-		CreateSoundDropdown(content, "quest", "Quest Complete Sound", dropY - 140, "questcomplete")
-		CreateSoundDropdown(content, "quest", "Quest Progress Sound", dropY - 210, "questprogress")
+		CreateSoundDropdown(content, "quest", "Quest Accept Sound", dropY - stride, "questaccept")
+		CreateSoundDropdown(content, "quest", "Quest Complete Sound", dropY - 2 * stride, "questcomplete")
+		CreateSoundDropdown(content, "quest", "Quest Progress Sound", dropY - 3 * stride, "questprogress")
 	elseif eventType == "loot" then
-		CreateSoundDropdown(content, "loot", "Appearance Collected Sound", dropY, "transmog")
+		if BLU.Catalog and BLU.Catalog.target == "forever" then
+			CreateSoundDropdown(content, "loot", "Item Looted Sound", dropY, "lootitem")
+			CreateSoundDropdown(content, "loot", "Recipe Dropped Sound", dropY - stride, "recipeloot")
+		end
+	elseif eventType == "collectibles" then
+		local rows
+		if BLU.Catalog and BLU.Catalog.target == "forever" then
+			rows = {
+				{ label = "Appearance Collected Sound", triggerId = "appearance" },
+				{ label = "Mount Learned Sound", triggerId = "mount" },
+				{ label = "Pet Learned Sound", triggerId = "pet" },
+				{ label = "Toy Learned Sound", triggerId = "toy" },
+			}
+			local module = BLU.Modules.collectibles
+			local supported = module and module:GetSupportedCategories() or {}
+			local availableRows = {}
+			for _, row in ipairs(rows) do
+				if supported[row.triggerId] then availableRows[#availableRows + 1] = row end
+			end
+			rows = availableRows
+		else
+			rows = {
+				{ label = "Appearance Collected Sound", triggerId = "transmog" },
+				{ label = "Mount Learned Sound", triggerId = "mount" },
+				{ label = "Pet Learned Sound", triggerId = "pet" },
+				{ label = "Toy Learned Sound", triggerId = "toy" },
+				{ label = "Trading Post Reward Sound", triggerId = "tradingpost" },
+			}
+		end
+		CreateScrollableSoundRows(content, header, eventType, rows)
+	elseif eventType == "honorrank" and BLU.Catalog and BLU.Catalog.target == "forever" then
+		CreateSoundDropdown(content, eventType, eventName .. " Sound", dropY)
+		CreateSoundDropdown(content, eventType, "Honor Gained Sound", dropY - stride, "honorgain")
+		CreateSoundDropdown(content, eventType, "PvP Victory Sound", dropY - 2 * stride, "pvpvictory")
 	elseif eventType == "delvecompanion" then
 		CreateSoundDropdown(content, eventType, "Companion Level-Up Sound", dropY)
-		CreateSoundDropdown(content, eventType, "Delve Life Lost Sound", dropY - 70, "delvelifelost")
-		CreateSoundDropdown(content, eventType, "Delve Life Gained Sound", dropY - 140, "delvelifegained")
+		CreateSoundDropdown(content, eventType, "Delve Life Lost Sound", dropY - stride, "delvelifelost")
+		CreateSoundDropdown(content, eventType, "Delve Life Gained Sound", dropY - 2 * stride, "delvelifegained")
 	elseif eventType == "achievement" then
-		CreateSoundDropdown(content, eventType, eventName .. " Sound", dropY)
-		CreateSoundDropdown(content, eventType, "Achievement Progress Sound", dropY - 70, "achievementprogress")
+		CreateSoundDropdown(content, eventType, "Task Complete Sound", dropY)
+		CreateSoundDropdown(content, eventType, "Task Progress Sound", dropY - stride, "achievementprogress")
 	elseif eventType == "battlepet" then
 		CreateSoundDropdown(content, eventType, eventName .. " Level-Up Sound", dropY)
-		CreateSoundDropdown(content, eventType, "Pet Capture Sound", dropY - 70, "petcapture")
+		CreateSoundDropdown(content, eventType, "Pet Capture Sound", dropY - stride, "petcapture")
+	elseif eventType == "reputation" and BLU.CreateReputationSoundContent then
+		BLU.CreateReputationSoundContent(content, header)
 	else
 		CreateSoundDropdown(content, eventType, eventName .. " Sound", dropY)
 	end
@@ -996,7 +972,7 @@ function BLU.CreateHousingPanel(panel)
 	-- Titlebar: icon + title + module toggle
 	local titleBar = CreateFrame("Frame", nil, content, "BackdropTemplate")
 	titleBar:SetPoint("TOPLEFT", 0, 0)
-	titleBar:SetPoint("RIGHT", 0, 0)
+	titleBar:SetPoint("TOPRIGHT", 0, 0)
 	titleBar:SetHeight(44)
 	titleBar:SetBackdrop(BLU.Modules.design.Backdrops.Solid)
 	titleBar:SetBackdropColor(BLU.Color("fill", 0.06, 0.10, 0.16, 0.95))

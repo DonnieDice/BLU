@@ -4,7 +4,7 @@
 
 # RGX | Better Level-Up!
 
-Configurable sound cues for combat and progression in World of Warcraft Retail.
+Configurable sound cues for combat and progression in World of Warcraft Retail, WoW Forever, and Classic progression.
 
 ## Support development
 
@@ -34,7 +34,7 @@ Scan a code to leave a one-time tip, or use [Buy Me a Coffee](https://www.buymea
 
 **BLU** gives moments you care about a sound of their own. Hear when combat starts or ends, give a PvP win its own cue, or make a level-up sound different from an achievement. Choose from bundled audio, compatible SharedMedia packs, or your own recordings.
 
-This build is for **Retail**. Use [BLU Forever](https://www.curseforge.com/wow/addons/better-level-up-forever) or [BLU Classic](https://www.curseforge.com/wow/addons/blu-classic) on those clients.
+**BLU** is the canonical addon for **Retail**, **WoW Forever**, and **Classic progression**. Install the package built for your client; every package uses the same `BLU` folder, `BLUDB` settings, and `/blu` command while retaining that client's supported features and UI.
 
 ## Features
 
@@ -59,17 +59,22 @@ supported event modules.
 |---|---|
 | **Achievements** | Achievement earned and achievement criteria progress |
 | **Battle Pets** | Pet level-up and pet capture |
-| **Combat** | Combat start and end, optional combat music, supported Bloodlust-family buffs, and PvP victory |
+| **Boss Encounters** | Boss start (it wins over the generic combat start), encounter end, and victory |
+| **Collections** | Appearance, mount, pet and toy unlocks |
+| **Combat** | Combat start and end, supported Bloodlust-family buffs, PvP victory, and the Offensive, Defensive and Crowd Control subpages |
 | **Delves** | Companion level-up, life lost, and life gained |
+| **Hardcore** | Your own death, party deaths, raid deaths, and other nearby deaths |
 | **Honor** | Honor rank increases |
 | **Housing** | Favor/XP, level-up, rewards, and decor collection |
 | **Leveling** | Character level-up |
+| **Music** | Combat and boss music, with a switch that is independent of Combat |
+| **Professions** | Skill-ups and recipe learning |
 | **Quests** | Accepted, turned in, complete-at-quest-giver, and objective progress |
-| **Reputation** | Reputation standing and major-faction renown rank increases |
+| **Reputation** | Reputation standing, major-faction renown rank increases, per-faction cues, and new faction discovery where the client has it |
 | **Trading Post** | Activity completion and purchases |
 
-Event availability follows the current Retail client. BLU's modular controls
-allow unused event groups to remain disabled.
+Event availability follows the selected client and its BLU target package.
+BLU's modular controls allow unused event groups to remain disabled.
 
 ## Sound library
 
@@ -84,23 +89,26 @@ buttons let you test a selection before closing the options panel.
 
 ## Compatibility and requirements
 
-BLU targets World of Warcraft Retail. The current interface value is maintained
-in [`BLU.toc`](BLU.toc). Forever and Classic use separate builds.
+BLU targets World of Warcraft Retail, WoW Forever, and Classic progression.
+The canonical version is maintained in [`BLU.toc`](BLU.toc); target interface
+values and package manifests are maintained in the flavor contract.
 
 - [RGX-Framework](https://github.com/RGXMods/RGX-Framework) is required.
-- BLU Classic is a separate addon for supported Classic clients.
+- Install only the BLU package built for your client, alongside RGX-Framework.
 
 ## Installation
 
 1. Install BLU from [CurseForge](https://www.curseforge.com/wow/addons/betterlevelup), [Wago](https://addons.wago.io/addons/blu), or [GitHub Releases](https://github.com/RGXMods/BLU/releases).
 2. Install the required [RGX-Framework](https://github.com/RGXMods/RGX-Framework) dependency if your addon manager does not resolve it automatically.
-3. Launch Retail WoW and type `/blu`.
+3. Launch your WoW client and type `/blu`.
 4. Choose a sound for each event and preview it directly from the options panel.
 
 Manual installs belong in:
 
 ```text
 World of Warcraft/_retail_/Interface/AddOns/BLU
+World of Warcraft/_forever_/Interface/AddOns/BLU
+World of Warcraft/_classic_/Interface/AddOns/BLU
 ```
 
 For a manual installation, confirm the dependency is installed beside BLU:
@@ -219,6 +227,6 @@ BLU is available under the [MIT License](https://github.com/RGXMods/BLU/blob/mai
 
 **Made by [DonnieDice](https://github.com/donniedice) for the [RealmGX](https://realmgx.com) community.**
 
-[BLU Classic](https://github.com/RGXMods/BLU_Classic) | [Simple Quest Plates](https://github.com/RGXMods/SimpleQuestPlates) | [Remove Nameplate Debuffs](https://github.com/RGXMods/RemoveNameplateDebuffs)
+[Simple Quest Plates](https://github.com/RGXMods/SimpleQuestPlates) | [Remove Nameplate Debuffs](https://github.com/RGXMods/RemoveNameplateDebuffs)
 
 </div>

@@ -154,4 +154,15 @@ for _, event in ipairs(EXPECTED_EVENTS) do
     check(found, "expected event missing after re-Init: " .. event)
 end
 
-print("BLU COLLECTIBLES TRIGGERS OK (4 categories, cooldown-deduped, module-gated)")
+-- Forever's selector key is appearance, not Retail's transmog. Acquisition must
+-- play that same category after the option moves to Collections.
+BLU.Catalog = { appearanceCategory = "appearance" }
+played = {}
+module:Cleanup()
+module:Init()
+now = now + 2
+fire("TRANSMOG_COLLECTION_SOURCE_ADDED", 3458)
+check(countPlays("appearance") == 1 and countPlays("transmog") == 0,
+    "Forever transmog acquisition plays the appearance selector's category")
+
+print("BLU COLLECTIBLES TRIGGERS OK (4 categories, cooldown-deduped, module-gated, Forever appearance identity)")

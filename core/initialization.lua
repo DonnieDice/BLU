@@ -16,6 +16,9 @@ local moduleSettingKeyMap = BLU.ModuleSettingKeys or {}
 local moduleLegacyToggleMap = BLU.ModuleLegacyToggles or {}
 
 function BLU:IsFeatureModuleEnabled(moduleName)
+	if self.Catalog.sections then
+		return self.db and self.db.enabled ~= false and self:IsSectionEnabled(moduleName)
+	end
 	if not self.db then
 		return true
 	end
@@ -50,6 +53,7 @@ function BLU:Initialize()
 	self:InitializePhase("core", {
 		"config", -- Configuration system (MUST be first for defaults)
 		"database", -- Database (needs config.defaults)
+		"migration", -- One-time adoption of a legacy flavor database
 		"utils", -- Utility functions
 		"sound_muter" -- Sound muting/unmuting
 	})
@@ -87,20 +91,12 @@ function BLU:Initialize()
 	BLU:PrintDebug("[Init] OpenOptions available: " .. tostring(BLU.OpenOptions ~= nil))
 
 	-- Phase 4: Feature Modules
-	self:InitializePhase("modules", {
-		"quest",
-		"combat",
-		"levelup",
-		"achievement",
-		"reputation",
-		"battlepet",
-		"honor",
-		"renown",
-		"tradingpost",
-		"delve",
-		"housing",
-		"collectibles"
-	})
+	if self.Catalog.sections then
+		self.sectionsReady = true
+		self:ReconcileSections()
+	else
+		self:InitializePhase("modules", BLU.Catalog.modules)
+	end
 
 	BLU:PrintDebug("[Init] BLU.db after Phase 4: " .. tostring(BLU.db))
 

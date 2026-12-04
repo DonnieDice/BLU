@@ -31,7 +31,7 @@ end
 
 if RGX and type(RGX.Addon) == "function" then
     local ok, addonOrErr = pcall(RGX.Addon, addonName, {
-        db      = true,
+        db      = {},
         dbName  = "BLUDB",
         slash   = "blu",
         -- core/interface/minimap.lua owns the single profile-bound button.
@@ -52,7 +52,7 @@ end
 if not BLU then
     BLU = {
         name = addonName,
-        version = "v8.2.12",
+        version = "v9.0.0",
         Modules = {},
         LoadedModules = {},
         events = {},
@@ -66,7 +66,6 @@ _G.BLU = BLU
 -- Shared tables (compat for modules that access these directly)
 BLU.Modules = BLU.Modules or {}
 BLU.LoadedModules = BLU.LoadedModules or {}
-BLU.events = BLU.events or {}
 BLU.hooks = BLU.hooks or {}
 
 -- Shared feature-module toggle maps. The loader and the initialization manager
@@ -104,9 +103,41 @@ local function StripEmbeddedPrefix(message)
 end
 BLU.StripEmbeddedPrefix = StripEmbeddedPrefix
 
+-- Chat output must follow a window the player can actually see. A client with more than
+-- one chat window can leave the default frame hidden (DEFAULT_CHAT_FRAME still points at
+-- ChatFrame1), and then every BLU message, Debug Mode output included, is swallowed in
+-- silence. Prefer the default when it is shown, otherwise the first shown frame, and fall
+-- back to print() only when the client has no chat frame at all.
+local function ResolveChatFrame()
+    local windowCount = type(NUM_CHAT_WINDOWS) == "number" and NUM_CHAT_WINDOWS or 10
+    local first
+    for index = 1, windowCount do
+        local frame = _G["ChatFrame" .. index]
+        if type(frame) == "table" and type(frame.AddMessage) == "function" then
+            first = first or frame
+            if type(frame.IsShown) ~= "function" or frame:IsShown() then
+                return frame
+            end
+        end
+    end
+    if type(DEFAULT_CHAT_FRAME) == "table" and type(DEFAULT_CHAT_FRAME.AddMessage) == "function" then
+        return DEFAULT_CHAT_FRAME
+    end
+    return first
+end
+
+local function EmitChat(text)
+    local frame = ResolveChatFrame()
+    if frame then
+        frame:AddMessage(text)
+        return
+    end
+    print(text)
+end
+
 -- Print message
 function BLU:Print(message)
-    print(CHAT_PREFIX .. " " .. StripEmbeddedPrefix(message))
+    EmitChat(CHAT_PREFIX .. " " .. StripEmbeddedPrefix(message))
 end
 
 -- Print debug message
@@ -119,7 +150,7 @@ function BLU:PrintDebug(message)
         return
     end
 
-    print(CHAT_DEBUG_PREFIX .. " " .. message)
+    EmitChat(CHAT_DEBUG_PREFIX .. " " .. message)
 end
 
 function BLU:Trace(scope, message)
@@ -136,7 +167,7 @@ end
 
 -- Print error message
 function BLU:PrintError(message)
-    print(CHAT_ERROR_PREFIX .. " " .. StripEmbeddedPrefix(message))
+    EmitChat(CHAT_ERROR_PREFIX .. " " .. StripEmbeddedPrefix(message))
 end
 
 function BLU:NormalizeDebugScope(scope)
@@ -213,36 +244,17 @@ function BLU:IsDebugScopeEnabledForMessage(message)
     return self:IsDebugScopeEnabled("core")
 end
 
--- Create event frame (early definition)
-BLU.eventFrame = CreateFrame("Frame")
-BLU.eventFrame:SetScript("OnEvent", function(self, event, ...) 
-    BLU:FireEvent(event, ...)
-end)
-
-local FrameworkRegisterEvent = BLU.RegisterEvent
-local FrameworkUnregisterEvent = BLU.UnregisterEvent
-
--- Register event (early definition)
-local function RegisterEvent(self, event, callback, id)
-    id = id or "core"
-    if FrameworkRegisterEvent and FrameworkRegisterEvent ~= RegisterEvent then
-        return FrameworkRegisterEvent(self, event, callback, id)
-    end
-
-    local RGX = _G.RGXFramework
-    if RGX then
-        RGX:RegisterEvent(event, callback, id, self)
-        return
-    end
-    
-    if not self.events[event] then
-        self.events[event] = {}
-        self.eventFrame:RegisterEvent(event)
-    end
-    
-    self.events[event][id] = callback
+-- RGX-Framework is a required dependency and owns event dispatch. BLU must not
+-- build a parallel event frame: that bypasses the framework's protected-dispatch
+-- queueing, failure isolation and diagnostics.
+local RGX = _G.RGXFramework
+if type(RGX) ~= "table" or type(RGX.RegisterEvent) ~= "function" then
+    error("BLU requires RGX-Framework to load before core.lua (see RequiredDeps)")
 end
-BLU.RegisterEvent = RegisterEvent
+
+function BLU:RegisterEvent(event, callback, id)
+    return RGX:RegisterEvent(event, callback, id or "core", self)
+end
 
 -- Print debug message (early definition)
 
@@ -254,51 +266,9 @@ BLU.RegisterEvent = RegisterEvent
 
 
 -- Unregister event
-local function UnregisterEvent(self, event, id)
-    id = id or "core"
-    if FrameworkUnregisterEvent and FrameworkUnregisterEvent ~= UnregisterEvent then
-        return FrameworkUnregisterEvent(self, event, id)
-    end
-
-    local RGX = _G.RGXFramework
-    if RGX then
-        RGX:UnregisterEvent(event, id)
-        return
-    end
-    
-    if self.events[event] then
-        self.events[event][id] = nil
-        
-        -- If no more callbacks, unregister the event
-        if not next(self.events[event]) then
-            self.eventFrame:UnregisterEvent(event)
-            self.events[event] = nil
-        end
-        self:PrintDebug("[Events] Unregistered event '" .. tostring(event) .. "' with id '" .. tostring(id) .. "'")
-    end
+function BLU:UnregisterEvent(event, id)
+    return RGX:UnregisterEvent(event, id or "core")
 end
-BLU.UnregisterEvent = UnregisterEvent
-
--- Fire event with performance optimization
-local function FireEvent(self, event, ...)
-    local eventTable = self.events[event]
-    if not eventTable then return end
-    
-    -- Cache event callbacks to avoid issues if they're modified during iteration
-    local callbacks = {}
-    for id, callback in pairs(eventTable) do
-        callbacks[#callbacks + 1] = {id = id, callback = callback}
-    end
-    
-    for i = 1, #callbacks do
-        local entry = callbacks[i]
-        local success, err = pcall(entry.callback, event, ...)
-        if not success then
-            self:PrintError("Error in event " .. tostring(event) .. " for " .. tostring(entry.id) .. ": " .. tostring(err))
-        end
-    end
-end
-BLU.FireEvent = FireEvent
 
 --=====================================================================================
 -- Timer System — delegates to RGX
@@ -373,7 +343,9 @@ function BLU:RegisterModule(module, name, description)
     end
     
     self.Modules[name] = module
-    self.LoadedModules[name] = module
+    if not (self.Catalog and self.Catalog.sections) then
+        self.LoadedModules[name] = module
+    end
     
     -- Don't auto-init modules here, they're initialized in init.lua
     
@@ -402,6 +374,7 @@ end
 -- Reload modules function
 function BLU:ReloadModules()
     self:Trace("Modules", "ReloadModules called")
+    if self.Catalog and self.Catalog.sections then return self:ReconcileSections(true) end
     if self.Modules.loader and self.Modules.loader.LoadModulesFromSettings then
         self.Modules.loader:LoadModulesFromSettings()
     end
@@ -409,16 +382,22 @@ end
 
 function BLU:Enable()
     self:Trace("State", "Enable called")
+    if self.Catalog and self.Catalog.sections then
+        if self.db then self.db.enabled = true end
+        return self:ReconcileSections()
+    end
     -- Already enabled
 end
 
 function BLU:Disable()
     self:Trace("State", "Disable called")
+    if self.Catalog and self.Catalog.sections and self.db then self.db.enabled = false end
     self:OnDisable()
 end
 
 function BLU:OnDisable()
     self:Trace("State", "OnDisable called")
+    if self.Catalog and self.Catalog.sections then return self:ReconcileSections(false, true) end
     for name, module in pairs(self.LoadedModules) do
         if module and module.OnDisable then
             module:OnDisable()

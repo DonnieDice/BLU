@@ -112,11 +112,44 @@ check(cvars.Sound_EnableAmbience == "1", "ambience is restored when playback fai
 callbacks.leave()
 check(#stopped == 0, "no stop is issued for a track that never started")
 
--- 6. Module disabled: nothing plays.
+-- 6. Forever publishes Combat, Encounters and Music as independent sections. The Music
+-- controller owns its own enable flag: it plays while Combat is switched off, and turning
+-- Music off stops playback and releases its subscriptions immediately.
 allowPlay = true
-BLU.db.modules.combat = false
-played = {}
+callbacks = {}
+played, stopped = {}, {}
+local foreverBLU = {
+    db = {
+        enabled = true, modules = { combat = false, music = true },
+        combat = { selectedSounds = { combat_music_track = "file_track" }, soundVolumes = {} },
+    },
+    Modules = { registry = registry },
+    Catalog = { target = "forever", sections = { { key = "music" } } },
+    PrintDebug = function() end, Emit = function() end,
+}
+-- Mirrors core/systems/loader.lua: disabling a section stops its controller.
+function foreverBLU:SetSectionEnabled(key, enabled)
+    self.db.modules[key] = enabled
+    local controller = self.Modules[key]
+    if not enabled and controller and type(controller.Cleanup) == "function" then
+        controller:Cleanup()
+    end
+end
+_G.BLU = foreverBLU
+assert(loadfile("modules/Combat/Combat.lua"))("BLU")
+assert(foreverBLU.Modules.music, "Forever registers a separate Music controller")
+foreverBLU.Modules.music:Init()
+check(type(callbacks.enter) == "function" and type(callbacks.leave) == "function",
+    "Forever Music registers its own combat callbacks")
 callbacks.enter()
-check(musicCalls() == 0, "a disabled combat module plays no music")
+check(musicCalls() == 1, "Combat-off does not silence the independently enabled Music tab")
+local stoppedBefore = #stopped
+foreverBLU:SetSectionEnabled("music", false)
+check(#stopped > stoppedBefore and cvars.Sound_EnableAmbience == "1",
+    "turning Music off while playing stops immediately and restores ambience")
+check(callbacks.enter == nil and callbacks.leave == nil,
+    "turning Music off releases its combat subscriptions")
+played = {}
+check(musicCalls() == 0, "Music-off plays no track while Combat and Encounters stay independent")
 
-print("COMBAT MUSIC OK  (start, stop, soundKit, re-enter, none, failure, disabled)")
+print("COMBAT MUSIC OK  (start, stop, soundKit, re-enter, none, failure, independent toggles)")

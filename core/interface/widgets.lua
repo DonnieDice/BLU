@@ -23,6 +23,7 @@ function Widgets:CreateCheckbox(parent, label, tooltip)
     local check = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
     check.text = check:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     check.text:SetPoint("LEFT", check, "RIGHT", 5, 0)
+    check.text:SetTextColor(BLU.TextColor("text"))
     check.text:SetText(label)
     
     if tooltip then
@@ -72,6 +73,7 @@ function Widgets:CreateDropdown(parent, label, width, items, tooltip)
     
     local dropLabel = dropdown:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     dropLabel:SetPoint("BOTTOMLEFT", dropdown, "TOPLEFT", 16, 3)
+    dropLabel:SetTextColor(BLU.TextColor("primary"))
     dropLabel:SetText(label)
     
     dropdown.items = items
@@ -115,6 +117,7 @@ function Widgets:CreateColorPicker(parent, label, r, g, b, callback)
     
     local text = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     text:SetPoint("LEFT")
+    text:SetTextColor(BLU.TextColor("primary"))
     text:SetText(label)
     
     local swatch = CreateFrame("Button", nil, frame)

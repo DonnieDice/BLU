@@ -11,12 +11,220 @@ local Tabs = {}
 BLU.Modules = BLU.Modules or {}
 BLU.Modules["tabs"] = Tabs
 
+-- One owner for option artwork. Catalog overrides are for missing client assets,
+-- not for giving the same feature a different identity in another game.
+local OPTION_ICONS = {
+    general = "Interface\\Icons\\INV_Misc_Gear_08",
+    profiles = "Interface\\Icons\\Ability_Marksmanship",
+    sounds = "Interface\\Icons\\INV_Misc_Bell_01",
+    debug = "Interface\\Icons\\INV_Misc_Gear_03",
+    levelup = "Interface\\AddOns\\BLU\\media\\Textures\\levelup.tga",
+    quest = "Interface\\Icons\\INV_Misc_Note_01",
+    combat = "Interface\\Icons\\Ability_Warrior_Charge",
+    encounter = "Interface\\Icons\\INV_Misc_Head_Dragon_01",
+    music = "Interface\\Icons\\INV_Misc_Note_05",
+    achievement = "Interface\\Icons\\Achievement_Quests_Completed_08",
+    battlepet = "Interface\\Icons\\INV_Pet_BattlePetTraining",
+    collectibles = "Interface\\Icons\\Ability_Mount_RidingHorse",
+    hardcore = "Interface\\Icons\\Spell_Shadow_AnimateDead",
+    honorrank = "Interface\\Icons\\PVPCurrency-Honor-Horde",
+    reputation = "Interface\\Icons\\Achievement_Reputation_01",
+    loot = "Interface\\Icons\\INV_Misc_Coin_02",
+    profession = "Interface\\Icons\\Trade_Blacksmithing",
+    renownrank = "Interface\\Icons\\UI_MajorFaction_Centaur",
+    tradingpost = "Interface\\Icons\\INV_Misc_Coin_02",
+    delvecompanion = "Interface\\Icons\\INV_Misc_Map_01",
+    reserved = "Interface\\Icons\\INV_Misc_QuestionMark",
+}
+
+function BLU.GetOptionIcon(key)
+    local overrides = BLU.Catalog and BLU.Catalog.optionIcons
+    return (overrides and overrides[key]) or OPTION_ICONS[key] or OPTION_ICONS.reserved
+end
+
 local TAB_BUTTON_WIDTH_CORE = 94
 local TAB_BUTTON_WIDTH_WIDE = 100
 local TAB_BUTTON_HEIGHT = 22
 local TAB_SPACING = 6
 local TAB_ROW_PADDING = 8
 local TAB_ROW_SPACING = 3
+local TAB_MANAGEMENT_WIDTH = 80
+local TAB_MANAGEMENT_HEIGHT = 20
+local TAB_MANAGEMENT_FIRST_COLUMN = 1
+local TAB_DIVIDER_GAP = 12
+
+-- Shared page band used by the flavor-specific panels. It carries the title,
+-- icon, optional module switch and one-line description, so a page does not
+-- spend a separate row on its header.
+function BLU.CreatePageHeader(content, opts)
+    opts = opts or {}
+    local bar = CreateFrame("Frame", nil, content, "BackdropTemplate")
+    bar:SetPoint("TOPLEFT", 0, 0)
+    bar:SetPoint("TOPRIGHT", 0, 0)
+    bar:SetHeight(opts.height or 44)
+    bar:SetBackdrop(BLU.Modules.design.Backdrops.Solid)
+    bar:SetBackdropColor(BLU.Color("fill", 0.06, 0.10, 0.16, 0.95))
+    bar:SetBackdropBorderColor(BLU.Color("border", 0.10, 0.20, 0.28, 1))
+
+    local icon = bar:CreateTexture(nil, "ARTWORK")
+    icon:SetSize(24, 24)
+    icon:SetPoint("LEFT", 10, 0)
+    icon:SetTexture(opts.icon or "Interface\\Icons\\INV_Misc_Gear_08")
+
+    local title = bar:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    title:SetPoint("LEFT", icon, "RIGHT", 8, 0)
+    title:SetJustifyV("MIDDLE")
+    title:SetText(BLU.Hex() .. (opts.title or "") .. "|r")
+
+    local header = { bar = bar, title = title, icon = icon }
+
+    local toggle, switchBg, switchFrame, status
+    local moduleKey, loadName = opts.module, opts.loadName
+    local section = BLU.Catalog and BLU.Catalog.sectionByAlias and BLU.Catalog.sectionByAlias[moduleKey]
+    if moduleKey then
+        switchFrame = CreateFrame("Frame", nil, bar)
+        switchFrame:SetSize(44, 20)
+        switchFrame:SetPoint("RIGHT", -10, 0)
+
+        switchBg = switchFrame:CreateTexture(nil, "BACKGROUND")
+        switchBg:SetAllPoints()
+        switchBg:SetTexture("Interface\\Buttons\\WHITE8x8")
+
+        toggle = CreateFrame("Button", nil, switchFrame)
+        toggle:SetSize(18, 18)
+        toggle:EnableMouse(true)
+
+        local toggleBg = toggle:CreateTexture(nil, "ARTWORK")
+        toggleBg:SetAllPoints()
+        toggleBg:SetTexture("Interface\\Buttons\\WHITE8x8")
+        toggleBg:SetVertexColor(1, 1, 1, 1)
+
+        status = bar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        status:SetPoint("RIGHT", switchFrame, "LEFT", -6, 0)
+
+        local function IsEnabled()
+            if section then return BLU:IsSectionEnabled(section.key) end
+            local modules = BLU.db and BLU.db.modules
+            if not modules then return true end
+            if modules[moduleKey] ~= nil then return modules[moduleKey] ~= false end
+            if loadName and loadName ~= moduleKey and modules[loadName] ~= nil then
+                return modules[loadName] ~= false
+            end
+            return true
+        end
+        local function SetState(enabled)
+            if BLU.db and not section then
+                BLU.db.modules = BLU.db.modules or {}
+                BLU.db.modules[moduleKey] = enabled
+                if loadName and loadName ~= moduleKey then BLU.db.modules[loadName] = enabled end
+            end
+            toggle:ClearAllPoints()
+            if enabled then
+                toggle:SetPoint("RIGHT", switchFrame, "RIGHT", -1, 0)
+                switchBg:SetVertexColor(unpack(BLU.Modules.design.Colors.Primary))
+                status:SetText("|cff00ff00ON|r")
+            else
+                toggle:SetPoint("LEFT", switchFrame, "LEFT", 1, 0)
+                switchBg:SetVertexColor(0.3, 0.3, 0.3, 1)
+                status:SetText("|cffff0000OFF|r")
+            end
+        end
+        SetState(IsEnabled())
+
+        toggle:SetScript("OnClick", function()
+            if not BLU.db then return end
+            local enabled = not IsEnabled()
+            if section then BLU:SetSectionEnabled(section.key, enabled) end
+            SetState(enabled)
+            local name = loadName or moduleKey
+            if section then
+                -- ReconcileSections owns every Forever transition; never write
+                -- the physical loadName's flag for an independent child page.
+            elseif enabled then
+                if BLU.LoadModule then BLU:LoadModule("features", name) end
+            elseif BLU.UnloadModule then
+                BLU:UnloadModule(name)
+            end
+            if opts.onToggle then opts.onToggle(enabled) end
+            _G.RGXFramework:After(0, function()
+                if toggle and toggle:IsVisible() then SetState(IsEnabled()) end
+            end)
+        end)
+
+        header.switchFrame, header.toggle, header.status = switchFrame, toggle, status
+        header.SetEnabled = SetState
+        header.IsEnabled = IsEnabled
+        header.Refresh = function() SetState(IsEnabled()) end
+    end
+
+    local description = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    description:SetPoint("LEFT", title, "RIGHT", 16, 0)
+    description:SetPoint("RIGHT", status or bar, status and "LEFT" or "RIGHT", status and -10 or -12, 0)
+    description:SetJustifyH("RIGHT")
+    description:SetJustifyV("MIDDLE")
+    description:SetWordWrap(false)
+    description:SetTextColor(BLU.Color("text", 0.56, 0.62, 0.70))
+    description:SetText(opts.description or "")
+    if not opts.description then description:Hide() end
+    header.description = description
+
+    return header
+end
+
+-- Management tabs stay in one permanent row. Feature tabs use their declared
+-- four-column rows; the divider and total height come from the same layout.
+local function ComputeTabLayout()
+    local layout = { buttons = {}, rows = 0, hasManagement = false, hasEvents = false }
+    if not BLU.OptionsTabs then return layout end
+
+    local maxEventRow = 0
+    for _, tabInfo in ipairs(BLU.OptionsTabs) do
+        if not tabInfo.hidden then
+            if tabInfo.section == "management" then
+                layout.hasManagement = true
+            else
+                layout.hasEvents = true
+                maxEventRow = math.max(maxEventRow, tonumber(tabInfo.row) or 1)
+            end
+        end
+    end
+
+    local eventTop = -10
+    local managementTop = eventTop
+    if layout.hasManagement then
+        eventTop = eventTop - TAB_BUTTON_HEIGHT - TAB_ROW_SPACING - TAB_DIVIDER_GAP
+    end
+
+    for index, tabInfo in ipairs(BLU.OptionsTabs) do
+        if not tabInfo.hidden then
+            local management = tabInfo.section == "management"
+            local col = tonumber(tabInfo.col) or 1
+            local row = tonumber(tabInfo.row) or 1
+            local x, y, width, layoutRow
+            if management then
+                local featureColumn = TAB_MANAGEMENT_FIRST_COLUMN + (col - 1)
+                local columnLeft = TAB_ROW_PADDING + (featureColumn - 1) * (TAB_BUTTON_WIDTH_WIDE + TAB_SPACING)
+                x = columnLeft + (TAB_BUTTON_WIDTH_WIDE - TAB_MANAGEMENT_WIDTH) / 2
+                y = managementTop
+                width = TAB_MANAGEMENT_WIDTH
+                layoutRow = 1
+            else
+                x = TAB_ROW_PADDING + (col - 1) * (TAB_BUTTON_WIDTH_WIDE + TAB_SPACING)
+                y = eventTop - (row - 1) * (TAB_BUTTON_HEIGHT + TAB_ROW_SPACING)
+                width = TAB_BUTTON_WIDTH_WIDE
+                layoutRow = row + (layout.hasManagement and 1 or 0)
+            end
+            layout.buttons[#layout.buttons + 1] = {
+                index = index, x = x, y = y, width = width, row = layoutRow,
+            }
+        end
+    end
+
+    layout.rows = (layout.hasManagement and 1 or 0) + maxEventRow
+    layout.hasDivider = layout.hasManagement and layout.hasEvents
+    layout.dividerY = managementTop - TAB_MANAGEMENT_HEIGHT - 6
+    return layout
+end
 
 -- Generic "coming soon" placeholder panel — used by Combat, Collectibles, Loot, and Prey
 local PLACEHOLDER_CONFIG = {
@@ -79,19 +287,73 @@ local function CreateComingSoonPanel(panel, tabName)
 end
 
 function Tabs:GetRowCount()
-    local maxRow = 1
-    if BLU.OptionsTabs then
-        for _, tabInfo in ipairs(BLU.OptionsTabs) do
-            if tabInfo.row and tabInfo.row > maxRow then
-                maxRow = tabInfo.row
+    local maxEventRow = 0
+    local hasManagement = false
+    for _, tabInfo in ipairs(BLU.OptionsTabs or {}) do
+        if not tabInfo.hidden then
+            if tabInfo.section == "management" then
+                hasManagement = true
+            else
+                maxEventRow = math.max(maxEventRow, tonumber(tabInfo.row) or 1)
             end
         end
     end
-    return maxRow
+    return (hasManagement and 1 or 0) + maxEventRow
 end
 
 function Tabs:GetContainerHeight()
-    return 6 + (self:GetRowCount() * TAB_BUTTON_HEIGHT) + ((self:GetRowCount() - 1) * TAB_ROW_SPACING) + 6
+    local hasManagement, hasEvents = false, false
+    for _, tabInfo in ipairs(BLU.OptionsTabs or {}) do
+        if not tabInfo.hidden then
+            if tabInfo.section == "management" then hasManagement = true else hasEvents = true end
+        end
+    end
+    local dividerGap = (hasManagement and hasEvents) and TAB_DIVIDER_GAP or 0
+    local managementHeightAdjustment = hasManagement and (TAB_BUTTON_HEIGHT - TAB_MANAGEMENT_HEIGHT) or 0
+    return 10 + (self:GetRowCount() * TAB_BUTTON_HEIGHT)
+        + ((self:GetRowCount() - 1) * TAB_ROW_SPACING) + dividerGap + 6 - managementHeightAdjustment
+end
+
+function Tabs:SetContainer(container)
+    self.container = container
+end
+
+function Tabs:RefreshLayout()
+    if not self.container then return nil end
+    local width = self.container:GetWidth()
+    if not width or width <= 0 then return nil end
+
+    local layout = ComputeTabLayout()
+    local applied = {}
+    for _, entry in ipairs(layout.buttons) do
+        local button = self.buttons and self.buttons[entry.index]
+        if button then
+            button.tabX = entry.x
+            button.tabY = entry.y
+            button.tabLayoutRow = entry.row
+            button.tabWidth = entry.width
+            button:UpdatePosition()
+            button:Show()
+            applied[entry.index] = true
+        end
+    end
+    for index, button in ipairs(self.buttons or {}) do
+        if not applied[index] then button:Hide() end
+    end
+    if self.divider then
+        if layout.hasDivider then
+            self.divider:ClearAllPoints()
+            self.divider:SetPoint("TOPLEFT", self.container, "TOPLEFT", TAB_ROW_PADDING, layout.dividerY)
+            self.divider:SetPoint("TOPRIGHT", self.container, "TOPRIGHT", -TAB_ROW_PADDING, layout.dividerY)
+            self.divider:SetHeight(1)
+            self.divider:Show()
+        else
+            self.divider:Hide()
+        end
+    end
+    self.layoutRows = layout.rows
+    self.layoutHasDivider = layout.hasDivider
+    return layout.rows
 end
 
 -- Create a tab button (alpha.3 style)
@@ -101,35 +363,36 @@ function BLU.CreateTabButton(parent, text, index, row, col, panel, icon)
     button:SetSize(TAB_BUTTON_WIDTH_CORE, TAB_BUTTON_HEIGHT)
     button.tabRow = row
     button.tabCol = col
+    button.isManagement = BLU.OptionsTabs and BLU.OptionsTabs[index]
+        and BLU.OptionsTabs[index].section == "management" or false
     button.isPlaceholder = false
-    button:SetSize(TAB_BUTTON_WIDTH_CORE, TAB_BUTTON_HEIGHT)
+
+    local function legacyPosition(self)
+        local width = self.isManagement and TAB_MANAGEMENT_WIDTH or TAB_BUTTON_WIDTH_WIDE
+        local featureColumn = self.isManagement
+            and (TAB_MANAGEMENT_FIRST_COLUMN + self.tabCol - 1) or self.tabCol
+        local columnLeft = TAB_ROW_PADDING + (featureColumn - 1) * (TAB_BUTTON_WIDTH_WIDE + TAB_SPACING)
+        local x = columnLeft + (self.isManagement and (TAB_BUTTON_WIDTH_WIDE - width) / 2 or 0)
+        return x, width
+    end
 
     function button:UpdatePosition()
-        local startX = TAB_ROW_PADDING
-        local xOffset = startX
-        local width = TAB_BUTTON_WIDTH_CORE
-
-        if self.tabCol == 1 then
-            xOffset = startX
-            width = TAB_BUTTON_WIDTH_CORE
+        local xOffset, width
+        if self.tabX ~= nil then
+            xOffset, width = self.tabX, (self.tabWidth or TAB_BUTTON_WIDTH_CORE)
         else
-            xOffset = startX + TAB_BUTTON_WIDTH_CORE + 16 + (self.tabCol - 2) * (TAB_BUTTON_WIDTH_WIDE + TAB_SPACING)
-            width = TAB_BUTTON_WIDTH_WIDE
+            xOffset, width = legacyPosition(self)
         end
-
+        local layoutRow = self.tabLayoutRow or self.tabRow or 1
+        local yOffset = self.tabY or (-10 - (layoutRow - 1) * (TAB_BUTTON_HEIGHT + TAB_ROW_SPACING))
         self:SetWidth(width)
-        local yOffset = -6 - (self.tabRow - 1) * (TAB_BUTTON_HEIGHT + TAB_ROW_SPACING)
+        self:SetHeight(self.isManagement and TAB_MANAGEMENT_HEIGHT or TAB_BUTTON_HEIGHT)
         self:ClearAllPoints()
         self:SetPoint("TOPLEFT", parent, "TOPLEFT", xOffset, yOffset)
     end
 
     button:UpdatePosition()
-    button:HookScript("OnShow", function(self)
-        self:UpdatePosition()
-    end)
-    parent:HookScript("OnSizeChanged", function()
-        button:UpdatePosition()
-    end)
+    button:HookScript("OnShow", function(self) self:UpdatePosition() end)
 
     local bg = button:CreateTexture(nil, "BACKGROUND")
     bg:SetAllPoints()
@@ -138,22 +401,33 @@ function BLU.CreateTabButton(parent, text, index, row, col, panel, icon)
 
     local border = CreateFrame("Frame", nil, button, "BackdropTemplate")
     border:SetAllPoints()
-    border:SetBackdrop({
-        edgeFile = "Interface\\Buttons\\WHITE8x8",
-        edgeSize = 1,
-    })
+    border:SetBackdrop({ edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
     border:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
     button.border = border
 
-    -- While the RGX-Framework theme override is on, the tab takes the framework's tab look for the chosen style
-    -- (the game's tab art in WoW Classic / WoW Forever, rounded chips in Material Round).
+    -- Management may use the framework's themed tab skin. Feature tabs always
+    -- retain the approved cut-corner panel art and complete state outlines.
     do
-        local D, UIfw = _G.RGXDesign, _G.RGXUI
-        if D and D.IsThemeOverride and D:IsThemeOverride() and UIfw and UIfw.SkinTab and UIfw.PaintTab then
+        local framework = _G.RGXFramework
+        local D = framework and framework:GetDesign()
+        local UIfw = _G.RGXUI
+        if button.isManagement and D and D.IsThemeOverride and D:IsThemeOverride() and UIfw and UIfw.SkinTab and UIfw.PaintTab then
             bg:Hide()
             border:Hide()
             UIfw:SkinTab(button)
             button._fwTab = true
+        elseif not button.isManagement and D and D.WithStyle and D.ApplyPanel then
+            bg:Hide()
+            border:Hide()
+            D:WithStyle("forever", function()
+                D:ApplyPanel(button, { radius = 8, color = "surface", borderColor = "border", line = false })
+            end)
+            button.bg = {
+                SetColorTexture = function(_, r, g, b, a) button:SetPanelColor({r, g, b}, nil, a) end,
+            }
+            button.border = {
+                SetBackdropBorderColor = function(_, r, g, b) button:SetPanelColor(nil, {r, g, b}) end,
+            }
         end
     end
 
@@ -182,6 +456,7 @@ function BLU.CreateTabButton(parent, text, index, row, col, panel, icon)
 
     button:SetScript("OnEnter", function(self)
         BLU:PrintDebug("[Tabs] Hover enter on tab '" .. tostring(text) .. "'")
+        if self.greyed or self.isPlaceholder then return end
         if not self.isActive then
             self.border:SetBackdropBorderColor(unpack(BLU.Modules.design.Colors.Primary))
             self.text:SetTextColor(unpack(BLU.Modules.design.Colors.Primary))
@@ -190,6 +465,7 @@ function BLU.CreateTabButton(parent, text, index, row, col, panel, icon)
 
     button:SetScript("OnLeave", function(self)
         BLU:PrintDebug("[Tabs] Hover leave on tab '" .. tostring(text) .. "'")
+        if self.greyed or self.isPlaceholder then return end
         if not self.isActive then
             self.border:SetBackdropBorderColor(BLU.Color("border", 0.3, 0.3, 0.3, 1))
             self.text:SetTextColor(BLU.Color("text", 0.7, 0.7, 0.7, 1))
@@ -279,39 +555,32 @@ function Tabs:Init()
             CreateComingSoonPanel(p, "Combat")
         end
     end
-    local function collectiblesPanel(p) CreateComingSoonPanel(p, "Collectibles") end
-    local function preyPanel(p)         CreateComingSoonPanel(p, "Prey")         end
 
+    local function lootPanel(p) CreateComingSoonPanel(p, "Loot") end
+    local function preyPanel(p) CreateComingSoonPanel(p, "Prey") end
     BLU.OptionsTabs = {
-        -- Row 1: Core management column 1
-        -- Row 1
-        {text = "General",      create = BLU.CreateGeneralPanel,  row = 1, col = 1, icon = "Interface\\Icons\\INV_Misc_Gear_08"},
-        {text = "Achievement",  eventType = "achievement",    row = 1, col = 2, icon = "Interface\\Icons\\Achievement_Quests_Completed_08"},
-        {text = "Battle Pets",  eventType = "battlepet",      row = 1, col = 3, icon = "Interface\\Icons\\INV_Pet_BattlePetTraining"},
-        {text = "Collectibles", create = collectiblesPanel,   row = 1, col = 4, icon = "Interface\\Icons\\INV_Misc_Toy_07"},
-        {text = "Combat",       create = combatPanel,         row = 1, col = 5, icon = "Interface\\Icons\\Ability_Warrior_Charge"},
-        {text = "Delve",        eventType = "delvecompanion", row = 1, col = 6, icon = "Interface\\Icons\\INV_Misc_Map_01"},
-        -- Row 2
-        {text = "Debug",        create = BLU.CreateDebugPanel,    row = 2, col = 1, icon = "Interface\\Icons\\INV_Misc_Gear_03"},
-        {text = "Honor",        eventType = "honorrank",           row = 2, col = 2, icon = "Interface\\Icons\\PVPCurrency-Honor-Horde"},
-        {text = "Housing",      create = BLU.CreateHousingPanel,  row = 2, col = 3, icon = "Interface\\Icons\\Trade_Blacksmithing"},
-        {text = "Level Up",     eventType = "levelup",             row = 2, col = 4, icon = "Interface\\Icons\\Achievement_Level_100"},
-        {text = "Loot",         eventType = "loot",               row = 2, col = 5, icon = "Interface\\Icons\\INV_Misc_Coin_02"},
-        {text = "Prey",         create = preyPanel,               row = 2, col = 6, icon = "Interface\\Icons\\Ability_Hunter_MarkedForDeath"},
-        -- Row 3
-        {text = "Profiles",     create = BLU.CreateProfilesPanel, row = 3, col = 1, icon = "Interface\\Icons\\Ability_Marksmanship"},
-        {text = "Quest",        eventType = "quest",               row = 3, col = 2, icon = "Interface\\Icons\\INV_Misc_Note_01"},
-        {text = "Renown",       eventType = "renownrank",          row = 3, col = 3, icon = "Interface\\Icons\\UI_MajorFaction_Centaur"},
-        {text = "Reputation",   eventType = "reputation",          row = 3, col = 4, icon = "Interface\\Icons\\Achievement_Reputation_01"},
-        {text = "Trading Post", eventType = "tradingpost",         row = 3, col = 5, icon = "Interface\\Icons\\INV_Misc_Coin_02"},
-        {text = "Future 1",     placeholder = true,               row = 3, col = 6, icon = "Interface\\Icons\\INV_Misc_QuestionMark"},
-        -- Row 4
-        {text = "Sounds",       create = BLU.CreateSoundsPanel,   row = 4, col = 1, icon = "Interface\\Icons\\INV_Misc_Bell_01"},
-        {text = "Future 2",     placeholder = true,               row = 4, col = 2, icon = "Interface\\Icons\\INV_Misc_QuestionMark"},
-        {text = "Future 3",     placeholder = true,               row = 4, col = 3, icon = "Interface\\Icons\\INV_Misc_QuestionMark"},
-        {text = "Future 4",     placeholder = true,               row = 4, col = 4, icon = "Interface\\Icons\\INV_Misc_QuestionMark"},
-        {text = "Future 5",     placeholder = true,               row = 4, col = 5, icon = "Interface\\Icons\\INV_Misc_QuestionMark"},
-        {text = "Future 6",     placeholder = true,               row = 4, col = 6, icon = "Interface\\Icons\\INV_Misc_QuestionMark"},
+        -- Management
+        {text = "General",      create = BLU.CreateGeneralPanel,   row = 1, col = 1, section = "management", icon = BLU.GetOptionIcon("general")},
+        {text = "Profiles",     create = BLU.CreateProfilesPanel,  row = 1, col = 2, section = "management", icon = BLU.GetOptionIcon("profiles")},
+        {text = "Sounds",       create = BLU.CreateSoundsPanel,    row = 1, col = 3, section = "management", icon = BLU.GetOptionIcon("sounds")},
+        {text = "Debug",        create = BLU.CreateDebugPanel,     row = 1, col = 4, section = "management", icon = BLU.GetOptionIcon("debug")},
+        -- Feature row 1
+        {text = "Level Up",     eventType = "levelup",             row = 1, col = 1, feature = "levelup", icon = BLU.GetOptionIcon("levelup")},
+        {text = "Quest",        eventType = "quest",               row = 1, col = 2, feature = "quest", icon = BLU.GetOptionIcon("quest")},
+        {text = "Reputation",   eventType = "reputation",          row = 1, col = 3, feature = "reputation", icon = BLU.GetOptionIcon("reputation")},
+        {text = "Renown",       eventType = "renownrank",          row = 1, col = 4, feature = "renownrank", icon = BLU.GetOptionIcon("renownrank")},
+        {text = "Combat", create = combatPanel, row = 2, col = 1, feature = "combat", icon = BLU.GetOptionIcon("combat")},
+        {text = "Bosses", create = BLU.CreateCombatPagePanel, pageKind = "encounters", row = 2, col = 2, feature = "encounter", icon = BLU.GetOptionIcon("encounter")},
+        {text = "Honor", eventType = "honorrank", row = 2, col = 3, feature = "honorrank", icon = BLU.GetOptionIcon("honorrank")},
+        {text = "Delve", eventType = "delvecompanion", row = 2, col = 4, feature = "delvecompanion", icon = BLU.GetOptionIcon("delvecompanion")},
+        -- Feature row 3
+        {text = "Achievement",  eventType = "achievement",         row = 3, col = 1, feature = "achievement", icon = BLU.GetOptionIcon("achievement")},
+        {text = "Battle Pets",  eventType = "battlepet",           row = 3, col = 2, feature = "battlepet", icon = BLU.GetOptionIcon("battlepet")},
+        {text = "Collections", eventType = "collectibles", row = 3, col = 3, feature = "collectibles", icon = BLU.GetOptionIcon("collectibles")},
+        {text = "Housing",      create = BLU.CreateHousingPanel,   row = 3, col = 4, feature = "housing", icon = "Interface\\Icons\\Trade_Blacksmithing"},
+        {text = "Loot", create = lootPanel, row = 4, col = 1, feature = "loot", icon = BLU.GetOptionIcon("loot")},
+        {text = "Prey", create = preyPanel, row = 4, col = 2, feature = "prey", icon = "Interface\\Icons\\Ability_Hunter_MarkedForDeath"},
+        {text = "Music", create = BLU.CreateCombatPagePanel, pageKind = "music", row = 4, col = 4, feature = "music", icon = BLU.GetOptionIcon("music")},
     }
     
     BLU:PrintDebug("[Tabs] Registered " .. #BLU.OptionsTabs .. " tabs")
