@@ -22,36 +22,7 @@ end
 -- Unknown names pass through unchanged (core systems and sound packs rely on that).
 local moduleRegistry = {
     -- Feature modules (loaded on demand)
-    features = {
-        levelup = "levelup",
-        achievement = "achievement",
-        reputation = "reputation",
-        quest = "quest",
-        battlepet = "battlepet",
-        honor = "honor",
-        renown = "renown",
-        tradingpost = "tradingpost",
-        delve = "delve",
-        housing = "housing",
-        collectibles = "collectibles",
-
-        -- UI/event aliases mapped to concrete module ids.
-        honorrank = "honor",
-        renownrank = "renown",
-        delvecompanion = "delve",
-        questaccept = "quest",
-        questcomplete = "quest",
-        questturnin = "quest",
-        questprogress = "quest",
-        achievementprogress = "achievement",
-        petcapture = "battlepet",
-        delvelifelost = "delve",
-        delvelifegained = "delve",
-        housingxpgained = "housing",
-        housingleveledup = "housing",
-        housingrewardsreceived = "housing",
-        housingdecorcollected = "housing",
-    },
+    features = assert(BLU.Catalog, "BLU target catalog must load before the module loader").moduleAliases,
     
 
 }
@@ -88,12 +59,99 @@ local function IsFeatureEnabled(db, moduleName)
     return true
 end
 
+-- Forever's physical file inventory is not its lifecycle inventory: Combat,
+-- Encounters and Music are independent controllers from one source file.
+local sections = BLU.Catalog.sections
+BLU.StartedModules = BLU.StartedModules or {}
+
+function BLU:IsSectionEnabled(key)
+    local section = self.Catalog.sectionByAlias and self.Catalog.sectionByAlias[key]
+    if not section then return false end
+    local db = self.db
+    if not db then return false end
+    if db.modules and db.modules[section.key] == false then return false end
+    return not (section.legacy and db[section.legacy] == false)
+end
+
+local function StartSection(section)
+    local name = section.controller or section.module
+    if BLU.StartedModules[name] then return true end
+    local module = BLU.Modules[name]
+    if not module or type(module.Init) ~= "function" then return false end
+    local ok, result = pcall(module.Init, module)
+    if not ok or result == false then
+        -- Init may have partially registered resources before failing.
+        if module.Cleanup then pcall(module.Cleanup, module) end
+        BLU:PrintError("[Loader] Could not start " .. name .. ": " .. tostring(result))
+        return false
+    end
+    BLU.StartedModules[name], BLU.LoadedModules[name] = module, module
+    return true
+end
+
+local function StopSection(section)
+    local name = section.controller or section.module
+    local module = BLU.StartedModules[name]
+    if not module then return true end
+    local ok, err = pcall(module.Cleanup, module)
+    if not ok then
+        BLU:PrintError("[Loader] Could not stop " .. name .. ": " .. tostring(err))
+        return false
+    end
+    BLU.StartedModules[name], BLU.LoadedModules[name] = nil, nil
+    local registry = BLU.SoundRegistry
+    if registry then
+        for category, owner in pairs(BLU.Catalog.sectionByAlias) do
+            if owner == section then
+                if registry.uiSoundCache then registry.uiSoundCache[category] = nil end
+                if registry.lastCategoryPlayAt then registry.lastCategoryPlayAt[category] = nil end
+            end
+        end
+    end
+    return true
+end
+
+-- The sole settings -> running-resources transition. A profile replacement
+-- restarts enabled sections too, dropping old baselines/timers/music choices.
+function BLU:ReconcileSections(restart, stopping)
+    if not sections or not self.sectionsReady or not self.db then return end
+    local enabled = self.db.enabled ~= false and not stopping
+    local ok = true
+    for _, section in ipairs(sections) do
+        if restart or not enabled or not self:IsSectionEnabled(section.key) then
+            if not StopSection(section) then ok = false end
+        end
+    end
+    if enabled then
+        for _, section in ipairs(sections) do
+            if self:IsSectionEnabled(section.key) and not StartSection(section) then ok = false end
+        end
+    end
+    return ok
+end
+
+function BLU:SetSectionEnabled(key, enabled)
+    local section = self.Catalog.sectionByAlias and self.Catalog.sectionByAlias[key]
+    if not section or not self.db then return false end
+    self.db.modules = self.db.modules or {}
+    self.db.modules[section.key] = enabled == true
+    if section.legacy then self.db[section.legacy] = enabled == true end
+    return self:ReconcileSections()
+end
+
 -- Module loader function
 function BLU:LoadModule(moduleType, moduleName)
     self:PrintDebug("[Loader] LoadModule called for type='" .. tostring(moduleType) .. "', module='" .. tostring(moduleName) .. "'")
     -- All modules must be pre-loaded via XML files in WoW
     -- This function now just enables/initializes already loaded modules
     
+    if sections and moduleType == "features" then
+        local section = self.Catalog.sectionByAlias[moduleName]
+        if section then
+            if self.sectionsReady then return self:ReconcileSections() end
+            return StartSection(section)
+        end
+    end
     local moduleKey = ResolveModuleKey(moduleType, moduleName)
     
     -- Check if module exists in BLU.Modules (pre-loaded via XML)
@@ -135,12 +193,19 @@ end
 -- Module unloader function
 function BLU:UnloadModule(moduleName)
     self:PrintDebug("[Loader] UnloadModule called for '" .. tostring(moduleName) .. "'")
+    if sections then
+        local section = self.Catalog.sectionByAlias[moduleName]
+        if section then
+            if self.sectionsReady then return self:ReconcileSections() end
+            return StopSection(section)
+        end
+    end
     local moduleKey = ResolveModuleKey("features", moduleName)
     local module = self.LoadedModules[moduleName] or self.LoadedModules[moduleKey]
     if not module then
         return
     end
-    
+
     -- Call cleanup if available
     if module and type(module.Cleanup) == "function" then
         module:Cleanup()
@@ -158,6 +223,7 @@ end
 
 -- Load modules based on saved settings
 function BLU:LoadModulesFromSettings()
+    if sections then return self:ReconcileSections() end
     self:PrintDebug("[Loader] LoadModulesFromSettings called")
     if not self.db then
         self:PrintDebug("[Loader] LoadModulesFromSettings aborted; profile not ready")
@@ -168,19 +234,7 @@ function BLU:LoadModulesFromSettings()
     
     -- Load all feature modules if addon is enabled
     if db.enabled then
-        local featureModules = {
-            "levelup",
-            "achievement",
-            "reputation",
-            "quest",
-            "battlepet",
-            "delve",
-            "honor",
-            "renown",
-            "tradingpost",
-            "housing",
-            "collectibles",
-        }
+        local featureModules = BLU.Catalog.modules
 
         for _, moduleName in ipairs(featureModules) do
             if IsFeatureEnabled(db, moduleName) then
@@ -225,6 +279,7 @@ end
 
 -- Update module loading when settings change
 function BLU:UpdateModuleLoading(feature, enabled)
+    if sections then return self:ReconcileSections() end
     self:PrintDebug("[Loader] UpdateModuleLoading called for '" .. tostring(feature) .. "' => " .. tostring(enabled))
     if enabled then
         self:LoadModule("features", feature)

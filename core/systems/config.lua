@@ -104,7 +104,11 @@ Config.defaults = {
             transmog = "medium",
             combat_start_sound = "medium",
             combat_end_sound = "medium",
+            encounterstart = "medium",
+            encounterend = "medium",
+            encountervictory = "medium",
             combat_music_track = "medium",
+            combat_boss_music_track = "medium",
         },
 
         -- Per-event sound channel (Master / SFX / Music / Ambience).
@@ -134,7 +138,11 @@ Config.defaults = {
             transmog = "Master",
             combat_start_sound = "Master",
             combat_end_sound = "Master",
+            encounterstart = "Master",
+            encounterend = "Master",
+            encountervictory = "Master",
             combat_music_track = "Music",
+            combat_boss_music_track = "Music",
         },
 
         -- Advanced settings
@@ -145,6 +153,30 @@ Config.defaults = {
     }
 }
 
+-- A flavor catalog owns setting keys that only its client uses (Hardcore death
+-- categories, Profession triggers). Merge them here without changing the
+-- Retail defaults for a package that does not need them.
+do
+    local catalog = BLU.Catalog
+    local overrides = catalog and catalog.profileDefaults
+    if type(overrides) == "table" then
+        for key, value in pairs(overrides) do
+            if type(value) == "table" then
+                local target = Config.defaults.profile[key]
+                if type(target) ~= "table" then
+                    target = {}
+                    Config.defaults.profile[key] = target
+                end
+                for childKey, childValue in pairs(value) do
+                    target[childKey] = childValue
+                end
+            else
+                Config.defaults.profile[key] = value
+            end
+        end
+    end
+end
+
 -- Profile changed handler
 function Config:ApplySettings()
     BLU:PrintDebug("[Config] ApplySettings called")
@@ -152,6 +184,9 @@ function Config:ApplySettings()
 
     BLU.debugMode = BLU.db.debugMode
     BLU.showWelcomeMessage = BLU.db.showWelcomeMessage
+    if BLU.Catalog and BLU.Catalog.sections and BLU.ReconcileSections then
+        BLU:ReconcileSections(true)
+    end
 
     BLU:PrintDebug("Settings applied. Debug mode is: " .. tostring(BLU.debugMode))
 end
@@ -166,6 +201,9 @@ end
 function Config:Set(key, value)
     BLU:PrintDebug("[Config] Set called for key '" .. tostring(key) .. "' => " .. tostring(value))
     BLU.db[key] = value
+    if BLU.Catalog and BLU.Catalog.sections and (key == "enabled" or key:match("^enable") or key == "modules") then
+        BLU:ReconcileSections()
+    end
     
     -- Handle special cases
     if key == "debugMode" then

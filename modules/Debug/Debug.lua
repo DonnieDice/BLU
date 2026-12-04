@@ -8,17 +8,17 @@ local BLU = _G["BLU"]
 local DebugModule = {}
 
 local DEBUG_SCOPES = {
-    {key = "core",     label = "Core",              description = "Framework, state, slash commands, and generic output."},
-    {key = "options",  label = "Options",           description = "Options panel creation, selection, and layout messages."},
-    {key = "tabs",     label = "Tabs",              description = "Tab hover, click, and positioning output."},
-    {key = "registry", label = "Registry",          description = "Sound selection, playback, and category routing."},
-    {key = "loader",   label = "Loader / Init",     description = "Initialization and module loading flow."},
-    {key = "database", label = "Database / Config", description = "Saved variables, defaults, and config writes."},
-    {key = "profiles", label = "Profiles",          description = "Profile creation, switching, rename, and reset flow."},
-    {key = "modules",  label = "Modules",           description = "Module management and enable / disable state."},
-    {key = "events",   label = "Events / Combat",   description = "Event registration, combat queueing, and timers."},
-    {key = "sounds",   label = "Sounds / Media",    description = "Sound UI, user sounds, SharedMedia, and pack discovery."},
-    {key = "features", label = "Feature Modules",   description = "Quest, Delve, Achievement, Housing, and other gameplay modules."},
+    {key = "core",     label = "Core",              description = "Framework state and slash commands."},
+    {key = "options",  label = "Options",           description = "Options panel creation and layout."},
+    {key = "tabs",     label = "Tabs",              description = "Tab hover, clicks, and positioning."},
+    {key = "registry", label = "Registry",          description = "Sound selection and playback."},
+    {key = "loader",   label = "Loader / Init",     description = "Init and module loading flow."},
+    {key = "database", label = "Database / Config", description = "Saved variables and config writes."},
+    {key = "profiles", label = "Profiles",          description = "Profile switching and management."},
+    {key = "modules",  label = "Modules",           description = "Module enable and disable state."},
+    {key = "events",   label = "Events / Combat",   description = "Event registration and timers."},
+    {key = "sounds",   label = "Sounds / Media",    description = "Sound UI and pack discovery."},
+    {key = "features", label = "Feature Modules",   description = "Quest, event, and feature modules."},
 }
 
 BLU.DebugScopeDefinitions = DEBUG_SCOPES
@@ -50,21 +50,23 @@ local function CreateToggleState(parent, enabled)
     switchBg:SetTexture("Interface\\Buttons\\WHITE8x8")
 
     local toggle = CreateFrame("Button", nil, switchFrame)
-    toggle:SetSize(18, 18)
+    -- The whole track is the hit area. A button sized to the knob alone makes most of the
+    -- visible switch dead, which reads as "the toggle does nothing".
+    toggle:SetAllPoints(switchFrame)
     toggle:EnableMouse(true)
 
     local toggleBg = toggle:CreateTexture(nil, "ARTWORK")
-    toggleBg:SetAllPoints()
+    toggleBg:SetSize(18, 18)
     toggleBg:SetTexture("Interface\\Buttons\\WHITE8x8")
     toggleBg:SetVertexColor(1, 1, 1, 1)
 
     local function update(newState)
-        toggle:ClearAllPoints()
+        toggleBg:ClearAllPoints()
         if newState then
-            toggle:SetPoint("RIGHT", switchFrame, "RIGHT", -1, 0)
+            toggleBg:SetPoint("RIGHT", switchFrame, "RIGHT", -1, 0)
             switchBg:SetVertexColor(unpack(BLU.Modules.design.Colors.Primary))
         else
-            toggle:SetPoint("LEFT", switchFrame, "LEFT", 1, 0)
+            toggleBg:SetPoint("LEFT", switchFrame, "LEFT", 1, 0)
             switchBg:SetVertexColor(0.3, 0.3, 0.3, 1)
         end
     end
@@ -72,6 +74,21 @@ local function CreateToggleState(parent, enabled)
     update(enabled == true)
 
     return switchFrame, toggle, update
+end
+
+-- One write path for both Debug switches. PrintDebug is silent when the mode just went
+-- off and hidden when the Options scope is muted, so the switch confirms through Print
+-- as well; otherwise enabling Debug Mode looks like it did nothing.
+local function SetDebugMode(profile, refresh)
+    profile.debugMode = not (profile.debugMode == true)
+    BLU.debugMode = profile.debugMode
+    refresh()
+    BLU:PrintDebug("[Options/Debug] Debug mode set to " .. tostring(profile.debugMode))
+    if profile.debugMode then
+        BLU:Print("Debug mode enabled. Diagnostic messages print to chat.")
+    else
+        BLU:Print("Debug mode disabled.")
+    end
 end
 
 local function CreateDebugControls(parent, options)
@@ -129,28 +146,29 @@ local function CreateDebugControls(parent, options)
         end
 
         toggle:SetScript("OnClick", function()
-            profile.debugMode = not (profile.debugMode == true)
-            BLU.debugMode = profile.debugMode
-            RefreshMasterToggle()
-            BLU:PrintDebug("[Options/Debug] Debug mode set to " .. tostring(profile.debugMode))
+            SetDebugMode(profile, RefreshMasterToggle)
         end)
 
         RefreshMasterToggle()
     end
 
-    local startY
-    if options.includeMasterToggle == false then
-        startY = -2
-    elseif options.masterToggleInHeader then
-        startY = -4
-    else
-        startY = -30
+    local startY = options.startY
+    if startY == nil then
+        if options.includeMasterToggle == false then
+            startY = -2
+        elseif options.masterToggleInHeader then
+            startY = -4
+        else
+            startY = -30
+        end
     end
-    local leftColumnX = options.leftColumnX or 0
-    local rightColumnX = options.rightColumnX or 260
     local rowStep = options.rowStep or 38
     local detailWidth = options.detailWidth or 200
     local showDescriptions = options.showDescriptions ~= false
+    local centered = options.centerColumns == true
+    local columnGap = options.columnGap or 24
+    local leftColumnX = centered and -(detailWidth + 26 + columnGap / 2) or (options.leftColumnX or 0)
+    local rightColumnX = centered and (columnGap / 2) or (options.rightColumnX or 260)
 
     for index, scopeInfo in ipairs(DEBUG_SCOPES) do
         local column = ((index - 1) % 2)
@@ -160,7 +178,12 @@ local function CreateDebugControls(parent, options)
 
         local tooltipText = showDescriptions and nil or scopeInfo.description
         local checkbox = BLU.Modules.design:CreateCheckbox(content, scopeInfo.label, tooltipText)
-        checkbox:SetPoint("TOPLEFT", x, y)
+        if centered then
+            checkbox:SetPoint("TOPLEFT", content, "TOP", x, y)
+            checkbox:SetWidth(detailWidth + 26)
+        else
+            checkbox:SetPoint("TOPLEFT", x, y)
+        end
         checkbox.check:SetChecked(profile.debugScopes[scopeInfo.key] ~= false)
         checkbox.check:SetScript("OnClick", function(self)
             profile.debugScopes[scopeInfo.key] = self:GetChecked()
@@ -172,7 +195,7 @@ local function CreateDebugControls(parent, options)
             detail:SetPoint("TOPLEFT", checkbox, "BOTTOMLEFT", 26, -1)
             detail:SetWidth(detailWidth)
             detail:SetJustifyH("LEFT")
-            detail:SetTextColor(0.72, 0.72, 0.72)
+            detail:SetTextColor(BLU.TextColor("subtext"))
             detail:SetText(scopeInfo.description)
         end
     end
@@ -189,25 +212,22 @@ function BLU.CreateDebugPanel(panel)
     content:SetPoint("TOPLEFT", 10, -10)
     content:SetPoint("BOTTOMRIGHT", -10, 10)
 
-    local titleBar = CreateFrame("Frame", nil, content, "BackdropTemplate")
-    titleBar:SetPoint("TOPLEFT", 0, 0)
-    titleBar:SetPoint("RIGHT", 0, 0)
-    titleBar:SetHeight(44)
-    titleBar:SetBackdrop(BLU.Modules.design.Backdrops.Solid)
-    titleBar:SetBackdropColor(0.06, 0.10, 0.16, 0.95)
-    titleBar:SetBackdropBorderColor(0.10, 0.20, 0.28, 1)
+    local pageBg = content:CreateTexture(nil, "BACKGROUND")
+    pageBg:SetAllPoints()
+    pageBg:SetColorTexture(BLU.Color("fill", 0.04, 0.06, 0.08, 0.35))
 
-    local icon = titleBar:CreateTexture(nil, "ARTWORK")
-    icon:SetSize(24, 24)
-    icon:SetPoint("LEFT", 10, 0)
-    icon:SetTexture("Interface\\Icons\\INV_Misc_Gear_03")
-
-    local title = titleBar:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    title:SetPoint("LEFT", icon, "RIGHT", 8, 0)
-    title:SetText("|cff05dffaDebug Options|r")
+    local header = BLU.CreatePageHeader(content, {
+        title = "Debug Options",
+        icon = "Interface\\Icons\\INV_Misc_Gear_03",
+        description = "Choose diagnostic messages printed to chat",
+    })
+    local titleBar = header.bar
 
     local status = titleBar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     status:SetPoint("RIGHT", titleBar, "RIGHT", -60, 0)
+    header.description:ClearAllPoints()
+    header.description:SetPoint("LEFT", header.title, "RIGHT", 16, 0)
+    header.description:SetPoint("RIGHT", status, "LEFT", -10, 0)
 
     if not EnsureDebugDefaults() then
         local unavailable = content:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
@@ -231,22 +251,22 @@ function BLU.CreateDebugPanel(panel)
     end
 
     toggle:SetScript("OnClick", function()
-        profile.debugMode = not (profile.debugMode == true)
-        BLU.debugMode = profile.debugMode
-        RefreshMasterToggle()
-        BLU:PrintDebug("[Options/Debug] Debug mode set to " .. tostring(profile.debugMode))
+        SetDebugMode(profile, RefreshMasterToggle)
     end)
 
     RefreshMasterToggle()
 
     local scopesSection = CreateDebugControls(content, {
         includeMasterToggle = false,
-        height = 320,
-        title = nil,
-        rowStep = 50,
+        height = 300,
+        startY = -4,
+        title = "Debug Scopes",
+        icon = "Interface\\Icons\\INV_Misc_Gear_03",
+        rowStep = 40,
+        centerColumns = true,
     })
-    scopesSection:SetPoint("TOPLEFT", titleBar, "BOTTOMLEFT", 0, -10)
-    scopesSection:SetPoint("TOPRIGHT", titleBar, "BOTTOMRIGHT", 0, -10)
+    scopesSection:SetPoint("TOPLEFT", titleBar, "BOTTOMLEFT", 0, -12)
+    scopesSection:SetPoint("TOPRIGHT", titleBar, "BOTTOMRIGHT", 0, -12)
 end
 
 function DebugModule:Init()

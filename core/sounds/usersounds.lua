@@ -600,7 +600,8 @@ function UserSounds:Register()
     local count = 0
     for i, entry in ipairs(entries) do
         if type(entry) == "table" and type(entry.file) == "string" and entry.file ~= "" then
-            local soundId     = PACK_ID .. ":" .. tostring(i)
+            local identity = BLU.Catalog and BLU.Catalog.customSoundID
+            local soundId = identity and identity(entry.file) or (PACK_ID .. ":" .. tostring(i))
             local displayName = entry.name
                 or BuildDisplayNameFromPath(entry.file)
                 or ("Sound " .. i)

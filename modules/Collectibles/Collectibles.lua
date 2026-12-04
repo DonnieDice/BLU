@@ -51,27 +51,73 @@ function CollectiblesModule:OnToyAdded(event, toyID)
     return self:PlayCategoryTrigger("toy")
 end
 
+local function AppearanceCategory()
+    return (BLU.Catalog and BLU.Catalog.appearanceCategory) or "transmog"
+end
+
 function CollectiblesModule:OnTransmogSourceAdded(event, itemModifiedAppearanceID)
-    return self:PlayCategoryTrigger("transmog")
+    return self:PlayCategoryTrigger(AppearanceCategory())
+end
+
+local DEFAULT_EVENT_SPECS = {
+    { event = "NEW_MOUNT_ADDED", category = "mount", id = EVENT_ID_MOUNT },
+    { event = "NEW_PET_ADDED", category = "pet", id = EVENT_ID_PET },
+    { event = "NEW_TOY_ADDED", category = "toy", id = EVENT_ID_TOY },
+    { event = "TRANSMOG_COLLECTION_SOURCE_ADDED", category = "transmog", id = EVENT_ID_TRANSMOG },
+    { event = "TRANSMOG_COSMETIC_COLLECTION_SOURCE_ADDED", category = "transmog", id = EVENT_ID_TRANSMOG_COSMETIC },
+}
+
+local function EventSpecs()
+    local catalogEvents = BLU.Catalog and BLU.Catalog.collectibleEvents
+    if not catalogEvents then return DEFAULT_EVENT_SPECS end
+    local specs = {}
+    for _, category in ipairs({ "mount", "pet", "toy", "transmog" }) do
+        local event = catalogEvents[category]
+        if event then
+            specs[#specs + 1] = {
+                event = event,
+                category = category,
+                id = "collectibles_" .. category .. "_added",
+            }
+        end
+    end
+    return specs
+end
+
+function CollectiblesModule:GetSupportedCategories()
+    local supported = {}
+    local RGX = _G.RGXFramework
+    for _, spec in ipairs(EventSpecs()) do
+        local available = RGX and RGX.HasEvent and RGX:HasEvent(spec.event)
+        if available or (not (BLU.Catalog and BLU.Catalog.target == "forever")
+            and not (RGX and RGX.HasEvent)) then
+            local category = spec.category == "transmog" and AppearanceCategory() or spec.category
+            supported[category] = true
+        end
+    end
+    return supported
 end
 
 function CollectiblesModule:Init()
-    BLU:RegisterEvent("NEW_MOUNT_ADDED", function(...) self:OnMountAdded(...) end, EVENT_ID_MOUNT)
-    BLU:RegisterEvent("NEW_PET_ADDED", function(...) self:OnPetAdded(...) end, EVENT_ID_PET)
-    BLU:RegisterEvent("NEW_TOY_ADDED", function(...) self:OnToyAdded(...) end, EVENT_ID_TOY)
-    BLU:RegisterEvent("TRANSMOG_COLLECTION_SOURCE_ADDED", function(...) self:OnTransmogSourceAdded(...) end, EVENT_ID_TRANSMOG)
-    BLU:RegisterEvent("TRANSMOG_COSMETIC_COLLECTION_SOURCE_ADDED", function(...) self:OnTransmogSourceAdded(...) end, EVENT_ID_TRANSMOG_COSMETIC)
-
+    self.registeredEvents = {}
+    local RGX = _G.RGXFramework
+    local supported = self:GetSupportedCategories()
+    for _, spec in ipairs(EventSpecs()) do
+        local category = spec.category == "transmog" and AppearanceCategory() or spec.category
+        if supported[category] and (not (RGX and RGX.HasEvent) or RGX:HasEvent(spec.event)) then
+            BLU:RegisterEvent(spec.event, function(...)
+                self:PlayCategoryTrigger(category)
+            end, spec.id)
+            self.registeredEvents[spec.event] = spec.id
+        end
+    end
     BLU:PrintDebug(BLU:Loc("MODULE_LOADED", "Collectibles"))
 end
 
 function CollectiblesModule:Cleanup()
-    BLU:UnregisterEvent("NEW_MOUNT_ADDED", EVENT_ID_MOUNT)
-    BLU:UnregisterEvent("NEW_PET_ADDED", EVENT_ID_PET)
-    BLU:UnregisterEvent("NEW_TOY_ADDED", EVENT_ID_TOY)
-    BLU:UnregisterEvent("TRANSMOG_COLLECTION_SOURCE_ADDED", EVENT_ID_TRANSMOG)
-    BLU:UnregisterEvent("TRANSMOG_COSMETIC_COLLECTION_SOURCE_ADDED", EVENT_ID_TRANSMOG_COSMETIC)
-
+    for event, id in pairs(self.registeredEvents or {}) do BLU:UnregisterEvent(event, id) end
+    self.registeredEvents = {}
+    if BLU.Catalog and BLU.Catalog.sections then self.lastSoundAt = {} end
     BLU:PrintDebug(BLU:Loc("MODULE_CLEANED_UP", "Collectibles"))
 end
 

@@ -11,6 +11,76 @@ local Sounds = {}
 BLU.Modules = BLU.Modules or {}
 BLU.Modules["sounds"] = Sounds
 
+local function ShowAddSoundDialog(parent)
+    local design = BLU.Modules.design
+    local dialog = parent.addSoundDialog
+    if not dialog then
+        local ui = _G.RGXFramework:GetUI()
+        design:Build(function()
+            dialog = ui:CreateConfigDialog(parent, {
+                title = "Add Custom Sound", width = 418, height = 198, square = not design:IsOverride(),
+            })
+            dialog:SetPoint("CENTER", BLU.OptionsPanel or UIParent, "CENTER")
+            dialog.closeButton:Hide()
+            if not design:IsOverride() then
+                dialog:SetPanelColor(design.ListSkin.surface, design.ListSkin.border, 0.98)
+            end
+
+            local note = ui:CreateLabel(dialog, {
+                width = 386,
+                text = "Put an .ogg, .mp3, or .wav in BLU_Sounds next to your addons. Enter its filename or full Interface\\AddOns path.",
+            })
+            note:SetPoint("TOPLEFT", 16, -44)
+
+            local control = ui:CreateTextInput(dialog, { label = "", width = 386 })
+            control:SetPoint("TOPLEFT", 16, -91)
+            local input = control.input
+            input:ClearAllPoints()
+            input:SetPoint("LEFT", control, "LEFT")
+            input:SetMaxLetters(255)
+            control.resetButton:Hide()
+            dialog.input = input
+
+            local feedback = ui:CreateLabel(dialog, { width = 386, color = "muted" })
+            feedback:SetPoint("TOPLEFT", 16, -120)
+            dialog.feedback = feedback
+
+            local function add()
+                local value = input:GetText():match("^%s*(.-)%s*$")
+                if value == "" then feedback:SetText("Enter a filename or full path.") return end
+                local userSounds = BLU.Modules.usersounds
+                if not userSounds or not userSounds.AddCustomSound then
+                    feedback:SetText("Custom sounds are not ready yet.") return
+                end
+                local ok, result = userSounds:AddCustomSound(value)
+                if ok then
+                    dialog:Hide()
+                    BLU:Print("Added custom sound: " .. tostring(result))
+                else
+                    feedback:SetText("WoW could not play that file. Check the path or restart WoW if you just copied it.")
+                    BLU:PrintDebug("[Options/Sounds] " .. tostring(result))
+                end
+            end
+
+            local confirm = ui:CreateButton(dialog, { text = ADD or "Add", width = 84, height = 24, onClick = add })
+            confirm:SetPoint("BOTTOMRIGHT", -108, 14)
+            local cancel = ui:CreateButton(dialog, {
+                text = CANCEL or "Cancel", width = 84, height = 24,
+                onClick = function() dialog:Hide() end,
+            })
+            cancel:SetPoint("BOTTOMRIGHT", -16, 14)
+            input:SetScript("OnEnterPressed", add)
+            input:SetScript("OnEscapePressed", function() dialog:Hide() end)
+            dialog:HookScript("OnHide", function() input:ClearFocus() end)
+        end)
+        parent.addSoundDialog = dialog
+    end
+    dialog.input:SetText("")
+    dialog.feedback:SetText("If you just copied the file, you may need to restart WoW.")
+    dialog:Show()
+    dialog.input:SetFocus()
+end
+
 local function GetAddonIconTexture(addonName)
     if not addonName or addonName == "" then
         return nil
@@ -80,18 +150,34 @@ function BLU.CreateSoundsPanel(panel)
         child:SetParent(nil)
     end
 
-    local leftColumnWidth = 300
+    local content = CreateFrame("Frame", nil, panel)
+    content:SetPoint("TOPLEFT", 10, -10)
+    content:SetPoint("BOTTOMRIGHT", -10, 10)
+
+    local pageBg = content:CreateTexture(nil, "BACKGROUND")
+    pageBg:SetAllPoints()
+    pageBg:SetColorTexture(BLU.Color("fill", 0.04, 0.06, 0.08, 0.35))
+
+    BLU.CreatePageHeader(content, {
+        title = "Sounds",
+        icon = "Interface\\Icons\\INV_Misc_Bell_01",
+        description = "Installed packs and per-profile sounds",
+    })
+    local pageContent = content
 
     local installedPanel = CreateFrame("Frame", nil, panel, "BackdropTemplate")
-    installedPanel:SetPoint("TOPLEFT", 3, -5)
-    installedPanel:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 6, 5)
-    installedPanel:SetWidth(leftColumnWidth + 3)
+    installedPanel:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -56)
+    installedPanel:SetPoint("TOPRIGHT", content, "TOP", -4, -56)
+    installedPanel:SetPoint("BOTTOMLEFT", content, "BOTTOMLEFT", 0, 0)
     installedPanel:SetBackdrop(BLU.Modules.design.Backdrops.Dark)
     installedPanel:SetBackdropColor(BLU.Color("fill", 0.06, 0.06, 0.06, 0.95))
-    installedPanel:SetBackdropBorderColor(BLU.Color("border", 0.2, 0.2, 0.2, 1))
+    installedPanel:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
 
+    local header = BLU.Modules.design:CreateHeader(installedPanel, "Installed Sound Packs", "Interface\\Icons\\INV_Misc_Bag_33")
+    header:SetPoint("TOPLEFT", 8, -8)
+    header:SetPoint("TOPRIGHT", -8, -8)
     local scrollFrame = CreateFrame("ScrollFrame", nil, installedPanel, "UIPanelScrollFrameTemplate")
-    scrollFrame:SetPoint("TOPLEFT", 8, -8)
+    scrollFrame:SetPoint("TOPLEFT", header, "BOTTOMLEFT", 0, -4)
     scrollFrame:SetPoint("BOTTOMRIGHT", -8, 8)
     scrollFrame:EnableMouseWheel(true)
 
@@ -116,30 +202,26 @@ function BLU.CreateSoundsPanel(panel)
         self:SetVerticalScroll(nextValue)
     end)
 
-    local header = BLU.Modules.design:CreateHeader(content, "Installed Sound Packs", "Interface\\Icons\\INV_Misc_Bag_33")
-    header:SetPoint("TOPLEFT", 0, 0)
-    header:SetPoint("RIGHT", 0, 0)
-
     local headerNote = content:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    headerNote:SetPoint("TOPLEFT", header, "BOTTOMLEFT", 10, -6)
-    headerNote:SetPoint("RIGHT", content, "RIGHT", -12, 0)
+    headerNote:SetPoint("TOPLEFT", 10, -2)
+    headerNote:SetPoint("TOPRIGHT", -12, -2)
     headerNote:SetJustifyH("LEFT")
     headerNote:SetWordWrap(true)
     headerNote:SetTextColor(BLU.Color("text", 0.78, 0.78, 0.78))
     headerNote:SetText("BLU lists its built-in libraries, your manually added custom sounds, and any supported third-party sound packs detected from other addons.")
 
-    local startY = -72
+    local startY = -36
     local rowsPerColumn = 12
     local maxColumns = 1
     local columnXStart = 10
     local columnWidth = 244
     local columnSpacing = 0
-    local rowStep = 45
+    local rowStep = 38
     local blockSpacing = 18
 
     local function createPackEntry(parent, pack, x, y)
         local frame = CreateFrame("Frame", nil, parent)
-        frame:SetSize(columnWidth, 40)
+        frame:SetSize(columnWidth, 36)
         frame:SetPoint("TOPLEFT", x, y)
 
         local icon = frame:CreateTexture(nil, "ARTWORK")
@@ -150,6 +232,7 @@ function BLU.CreateSoundsPanel(panel)
         local name = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
         frame.name = name
         name:SetPoint("LEFT", icon, "RIGHT", 10, 5)
+        name:SetTextColor(BLU.TextColor("text"))
         name:SetText(pack.name or "Unknown Pack")
 
         local status = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -279,16 +362,19 @@ function BLU.CreateSoundsPanel(panel)
 
     local entriesPerBlock = rowsPerColumn * maxColumns
     local blockCount = math.max(1, math.ceil(#packRows / entriesPerBlock))
-    local totalHeight = math.abs(startY) + (blockCount * (rowsPerColumn * rowStep)) + ((blockCount - 1) * blockSpacing) + 50
+    local visibleRows = math.min(#packRows, rowsPerColumn)
+    local totalHeight = math.abs(startY) + (visibleRows * rowStep)
+        + ((blockCount - 1) * (rowsPerColumn * rowStep + blockSpacing)) + 4
     content:SetHeight(totalHeight)
     BLU:PrintDebug("[Options/Sounds] Rendered " .. tostring(#packRows) .. " sound pack entries")
 
     local managerPanel = CreateFrame("Frame", nil, panel, "BackdropTemplate")
-    managerPanel:SetPoint("TOPLEFT", installedPanel, "TOPRIGHT", 8, 0)
-    managerPanel:SetPoint("BOTTOMRIGHT", -8, 5)
+    managerPanel:SetPoint("TOPLEFT", pageContent, "TOP", 4, -56)
+    managerPanel:SetPoint("TOPRIGHT", pageContent, "TOPRIGHT", 0, -56)
+    managerPanel:SetPoint("BOTTOMRIGHT", pageContent, "BOTTOMRIGHT", 0, 0)
     managerPanel:SetBackdrop(BLU.Modules.design.Backdrops.Dark)
     managerPanel:SetBackdropColor(BLU.Color("fill", 0.06, 0.06, 0.06, 0.95))
-    managerPanel:SetBackdropBorderColor(BLU.Color("border", 0.2, 0.2, 0.2, 1))
+    managerPanel:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
 
     local managerHeader = BLU.Modules.design:CreateHeader(managerPanel, "User Custom Sounds", "Interface\\Icons\\INV_Misc_Coin_18")
     managerHeader:SetPoint("TOPLEFT", 8, -8)
@@ -296,11 +382,11 @@ function BLU.CreateSoundsPanel(panel)
 
     local managerNote = managerPanel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     managerNote:SetPoint("TOPLEFT", managerHeader, "BOTTOMLEFT", 4, -8)
-    managerNote:SetPoint("RIGHT", managerPanel, "RIGHT", -12, 0)
+    managerNote:SetPoint("TOPRIGHT", managerHeader, "BOTTOMRIGHT", -4, -8)
     managerNote:SetJustifyH("LEFT")
     managerNote:SetWordWrap(true)
     managerNote:SetTextColor(BLU.Color("text", 0.78, 0.78, 0.78))
-    managerNote:SetText("Add, review, and remove personal sound files for the active profile. BLU can resolve short file names or full AddOns paths and load the match into User Custom Sounds.")
+    managerNote:SetText("Add a sound to this profile, then select it on an event tab.")
 
     local addButton = BLU.Modules.design:CreateActionButton(
         managerPanel,
@@ -308,12 +394,13 @@ function BLU.CreateSoundsPanel(panel)
         140,
         24,
         "Add Custom Sound",
-        "Type a short file name like myfile or myfile.ogg.\nOr paste a full Interface\\\\AddOns path.\nBLU will search common custom-sound folders automatically."
+        "Enter a filename or a full Interface\\AddOns path."
     )
     addButton:SetPoint("TOPLEFT", managerNote, "BOTTOMLEFT", 0, -10)
     addButton:SetScript("OnClick", function()
         BLU:PrintDebug("[Options/Sounds] Add Custom Sound button clicked")
-        StaticPopup_Show("BLU_ADD_CUSTOM_SOUND")
+        GameTooltip:Hide()
+        ShowAddSoundDialog(managerPanel)
     end)
 
     local countLabel = managerPanel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -332,8 +419,11 @@ function BLU.CreateSoundsPanel(panel)
     end
 
     local listContent = CreateFrame("Frame", nil, listFrame)
-    listContent:SetWidth(294)
+    listContent:SetWidth(math.max(1, listFrame:GetWidth()))
     listFrame:SetScrollChild(listContent)
+    listFrame:HookScript("OnSizeChanged", function(_, width)
+        listContent:SetWidth(math.max(1, width))
+    end)
     listFrame:SetScript("OnMouseWheel", function(self, delta)
         local current = self:GetVerticalScroll() or 0
         local step = 28
@@ -366,7 +456,7 @@ function BLU.CreateSoundsPanel(panel)
         for index, entry in ipairs(customEntries) do
             local row = CreateFrame("Frame", nil, listContent, "BackdropTemplate")
             row:SetPoint("TOPLEFT", 0, -((index - 1) * (rowHeight + 6)))
-            row:SetWidth(294)
+            row:SetPoint("TOPRIGHT", -1, -((index - 1) * (rowHeight + 6)))
             row:SetHeight(rowHeight)
             row:SetBackdrop(BLU.Modules.design.Backdrops.Solid)
             row:SetBackdropColor(BLU.Color("fill", 0.08, 0.11, 0.15, 0.90))
@@ -374,17 +464,26 @@ function BLU.CreateSoundsPanel(panel)
 
             local soundName = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
             soundName:SetPoint("TOPLEFT", 8, -6)
-            soundName:SetPoint("RIGHT", -88, 0)
+            soundName:SetPoint("TOPRIGHT", -88, -6)
             soundName:SetJustifyH("LEFT")
+            soundName:SetWordWrap(false)
+            soundName:SetMaxLines(1)
+            soundName:SetTextColor(BLU.TextColor("text"))
             soundName:SetText(entry.name or "Custom Sound")
 
             local soundPath = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
             soundPath:SetPoint("TOPLEFT", soundName, "BOTTOMLEFT", 0, -2)
-            soundPath:SetPoint("RIGHT", -88, 0)
+            soundPath:SetPoint("TOPRIGHT", soundName, "BOTTOMRIGHT", 0, -2)
             soundPath:SetJustifyH("LEFT")
+            soundPath:SetWordWrap(false)
+            soundPath:SetMaxLines(1)
             soundPath:SetTextColor(BLU.Color("text", 0.65, 0.65, 0.65))
             local sourceLabel = entry.source and ("  |cff777777[" .. tostring(entry.source) .. "]|r") or ""
             soundPath:SetText((entry.file or "") .. sourceLabel)
+            row:EnableMouse(true)
+            _G.RGXFramework:GetTooltip():Attach(row, function()
+                return { title = entry.name or "Custom Sound", lines = { { text = entry.file, wrap = true } } }
+            end)
 
             if entry.removable then
                 local removeButton = BLU.Modules.design:CreateButton(row, "Remove", 68, 22)

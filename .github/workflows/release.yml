@@ -33,6 +33,14 @@ jobs:
       with:
         node-version: '20'
 
+    - name: Validate and stage all three BLU packages
+      run: |
+        sudo apt-get install -y lua5.1
+        node tools/consolidation/verify-flavors.mjs --strict
+        for flavor in retail forever classic; do
+          node tools/consolidation/stage-flavor.mjs "$flavor" "$RUNNER_TEMP" > "$RUNNER_TEMP/blu-$flavor.json"
+        done
+
     - name: Checkout validated framework release tooling
       uses: actions/checkout@v4
       with:
@@ -170,7 +178,15 @@ jobs:
       run: |
         version="${{ steps.version.outputs.version }}"
         short="${version#v}"
-        node .framework-source/tools/release/build-addon-package.mjs . BLU.toc artifacts
+        for flavor in retail forever classic; do
+          source=$(jq -er .destination "$RUNNER_TEMP/blu-$flavor.json")
+          output="artifacts/$flavor"
+          node .framework-source/tools/release/build-addon-package.mjs "$source" BLU.toc "$output"
+          cp "$source/BLU.toc" "$output/BLU.toc"
+          filename="BLU-v${short}"
+          if [[ "$flavor" != retail ]]; then filename+="-$flavor"; fi
+          mv "$output/BLU-v${short}.zip" "artifacts/$filename.zip"
+        done
 
     - name: 🚀 Publish Release
       if: startsWith(github.ref, 'refs/tags/')
@@ -185,6 +201,7 @@ jobs:
         node tools/release/publish-release.mjs \
           --toc BLU.toc \
           --archive "artifacts/BLU-v${short}.zip" \
+          --include-flavors artifacts \
           --tag "${GITHUB_REF_NAME}" \
           --release-type "${{ steps.release_type.outputs.type }}" \
           --changelog-file "${RUNNER_TEMP}/release-notes.md" \

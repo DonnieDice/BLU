@@ -17,6 +17,7 @@ local HONOR_CHECK_DELAY_SECONDS = 0.20
 HonorRank.currentHonorLevel = nil
 HonorRank.lastSoundAt = 0
 HonorRank.pendingCheck = false
+HonorRank.frameworkSubscriptions = {}
 
 local function GetCurrentHonorLevel()
     local level = 0
@@ -26,6 +27,9 @@ local function GetCurrentHonorLevel()
         if ok and type(value) == "number" then
             level = value
         end
+    elseif type(UnitPVPRank) == "function" then
+        local ok, value = pcall(UnitPVPRank, "player")
+        if ok and type(value) == "number" then level = value end
     end
 
     return math.max(0, math.floor(level or 0))
@@ -81,37 +85,76 @@ function HonorRank:QueueHonorLevelCheck(triggerName, delaySeconds)
     end
 
     self.pendingCheck = true
-    _G.RGXFramework:After(delaySeconds or HONOR_CHECK_DELAY_SECONDS, function()
+    local token = self.lifecycleToken
+    self.checkTimer = _G.RGXFramework:After(delaySeconds or HONOR_CHECK_DELAY_SECONDS, function()
+        if token ~= self.lifecycleToken then return end
+        self.checkTimer = nil
         self.pendingCheck = false
         self:EvaluateHonorLevelChange(triggerName)
     end)
 end
 
+function HonorRank:SubscribeFrameworkTriggers()
+    if #self.frameworkSubscriptions > 0 then return end
+    local RGX = _G.RGXFramework
+    local function add(unsubscribe)
+        if type(unsubscribe) == "function" then
+            self.frameworkSubscriptions[#self.frameworkSubscriptions + 1] = unsubscribe
+        end
+    end
+    local Honor = RGX and RGX.GetHonor and RGX:GetHonor()
+    if Honor and Honor.OnHonorGain then
+        add(Honor:OnHonorGain(function() BLU:PlayCategorySound("honorgain") end))
+    end
+    local Combat = RGX and RGX.GetCombat and RGX:GetCombat()
+    if Combat and Combat.OnPvPVictory then
+        add(Combat:OnPvPVictory(function() BLU:PlayCategorySound("pvpvictory") end))
+    end
+end
+
 function HonorRank:Init()
-    BLU:RegisterEvent("HONOR_LEVEL_UPDATE", function(event, ...)
-        self:OnHonorLevelUpdate(event, ...)
-    end, HONOR_EVENT_ID_LEVEL)
-    BLU:RegisterEvent("PLAYER_PVP_RANK_CHANGED", function(event, ...)
+    if BLU.Catalog and BLU.Catalog.sections then self.lifecycleToken = (self.lifecycleToken or 0) + 1 end
+    self.registeredEvents = {}
+    local RGX = _G.RGXFramework
+    local function Bind(event, id, callback)
+        if RGX and RGX.HasEvent and not RGX:HasEvent(event) then return end
+        BLU:RegisterEvent(event, callback, id)
+        self.registeredEvents[event] = id
+    end
+
+    if type(UnitHonorLevel) == "function" then
+        Bind("HONOR_LEVEL_UPDATE", HONOR_EVENT_ID_LEVEL, function(event, ...)
+            self:OnHonorLevelUpdate(event, ...)
+        end)
+    end
+    Bind("PLAYER_PVP_RANK_CHANGED", HONOR_EVENT_ID_RANK, function(event, ...)
         self:OnPvPRankChanged(event, ...)
-    end, HONOR_EVENT_ID_RANK)
-    BLU:RegisterEvent("HONOR_XP_UPDATE", function(event, ...)
+    end)
+    Bind("HONOR_XP_UPDATE", HONOR_EVENT_ID_XP, function(event, ...)
         self:OnHonorXPUpdate(event, ...)
-    end, HONOR_EVENT_ID_XP)
-    BLU:RegisterEvent("PLAYER_ENTERING_WORLD", function(event, ...)
+    end)
+    Bind("PLAYER_ENTERING_WORLD", HONOR_EVENT_ID_ENTERING_WORLD, function(event, ...)
         self:OnPlayerEnteringWorld(event, ...)
-    end, HONOR_EVENT_ID_ENTERING_WORLD)
+    end)
 
+    self:SubscribeFrameworkTriggers()
     self:UpdateCurrentHonorLevel()
-
     BLU:PrintDebug(BLU:Loc("MODULE_LOADED", "HonorRank"))
 end
 
 function HonorRank:Cleanup()
-    BLU:UnregisterEvent("HONOR_LEVEL_UPDATE", HONOR_EVENT_ID_LEVEL)
-    BLU:UnregisterEvent("PLAYER_PVP_RANK_CHANGED", HONOR_EVENT_ID_RANK)
-    BLU:UnregisterEvent("HONOR_XP_UPDATE", HONOR_EVENT_ID_XP)
-    BLU:UnregisterEvent("PLAYER_ENTERING_WORLD", HONOR_EVENT_ID_ENTERING_WORLD)
-
+    for i = #self.frameworkSubscriptions, 1, -1 do pcall(self.frameworkSubscriptions[i]) end
+    self.frameworkSubscriptions = {}
+    for event, id in pairs(self.registeredEvents or {}) do BLU:UnregisterEvent(event, id) end
+    self.registeredEvents = {}
+    if BLU.Catalog and BLU.Catalog.sections then
+        self.lifecycleToken = (self.lifecycleToken or 0) + 1
+        if self.checkTimer then BLU:CancelTimer(self.checkTimer) end
+        self.checkTimer = nil
+        self.pendingCheck = false
+        self.currentHonorLevel = nil
+        self.lastSoundAt = 0
+    end
     BLU:PrintDebug(BLU:Loc("MODULE_CLEANED_UP", "HonorRank"))
 end
 
@@ -119,7 +162,8 @@ function HonorRank:OnHonorLevelUpdate(event, ...)
     self:QueueHonorLevelCheck(event, 0.05)
 end
 
-function HonorRank:OnPvPRankChanged(event, ...)
+function HonorRank:OnPvPRankChanged(event, unitTarget)
+    if unitTarget ~= nil and unitTarget ~= "player" then return end
     self:QueueHonorLevelCheck(event, HONOR_CHECK_DELAY_SECONDS)
 end
 

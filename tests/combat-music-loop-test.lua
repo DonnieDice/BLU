@@ -51,10 +51,21 @@ check(#stopped == 0, "the finishing track is left to end on its own, not cut off
 check(cvarWrites == 1, "a restart leaves the ambience muted instead of toggling the CVar again (writes: " .. cvarWrites .. ")")
 check(#timers == 2, "and the next restart is scheduled")
 
+-- Music off stops immediately, so a pending restart cannot resurrect the track.
+local stoppedBefore = #stopped
+BLU.db.modules.music = false
+module:PlayCombatMusic()
+check(#stopped == stoppedBefore + 1 and cvarWrites >= 2, "Music off stops and restores ambient state")
+local before = #played
+timers[2].fn()
+check(#played == before, "Music off cannot be undone by a pending restart")
+
 -- Combat ends: a pending restart must do nothing.
+BLU.db.modules.music = true
+callbacks.enter()
 inCombat = false
 callbacks.leave()
-local before = #played
+before = #played
 timers[2].fn()
 check(#played == before, "no restart after combat ended")
 

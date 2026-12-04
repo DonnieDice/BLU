@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "canonical": {
+    "addon": "BLU",
+    "workspace": "BLU",
+    "slash": "blu",
+    "database": "BLUDB",
+    "versionSource": "BLU.toc"
+  },
+  "flavors": {
+    "retail": {
+      "status": "ready",
+      "catalog": "core/catalogs/retail.lua",
+      "manifest": "BLU.xml",
+      "wagoId": "vEGPgWK1",
+      "wowIId": 26465,
+      "interface": "120107",
+      "dbName": "BLUDB",
+      "legacySavedVariables": [],
+      "title": "|cff05dffaB|r|cffffffffetter|r |cff05dffaL|r|cffffffffevel-|r|cff05dffaU|r|cffffffffp|cff05dffa!|r",
+      "notes": "|n|r  |cff05dffa/blu -|r Open options panel",
+      "category": "RGX",
+      "group": "RGX",
+      "minVersion": "2.19.0",
+      "iconTexture": "Interface\\AddOns\\BLU\\media\\Textures\\icon.tga",
+      "requiredFiles": []
+    },
+    "forever": {
+      "status": "ready",
+      "catalog": "core/catalogs/forever.lua",
+      "manifest": "tools/consolidation/flavors/forever/BLU.xml",
+      "wagoId": "L6JbPd6v",
+      "wowIId": 27290,
+      "interface": "16001",
+      "dbName": "BLUDB",
+      "legacySavedVariables": [
+        "BLUForeverDB"
+      ],
+      "title": "|cff05dffaB|r|cffffffffetter|r |cff05dffaL|r|cffffffffevel-|r|cff05dffaU|r|cffffffffp|cff05dffa!|r",
+      "notes": "|n|r  |cff05dffa/blu -|r Open options panel",
+      "category": "RealmGX",
+      "group": "RealmGX",
+      "minVersion": "2.24.1",
+      "iconTexture": "Interface\\AddOns\\BLU\\media\\Textures\\icon.tga",
+      "defaultState": "Enabled",
+      "requiredFiles": [
+        "tools/consolidation/flavors/forever/BLU.xml",
+        "modules/Hardcore/Hardcore.lua",
+        "modules/Profession/Profession.lua",
+        "core/interface/options/hardcore.lua",
+        "core/interface/options/professions.lua",
+        "core/interface/options/tabs-forever.lua"
+      ]
+    },
+    "classic": {
+      "status": "ready",
+      "catalog": "core/catalogs/classic.lua",
+      "manifest": "tools/consolidation/flavors/classic/BLU.xml",
+      "wagoId": "qGYM2MGg",
+      "wowIId": 26945,
+      "interface": "11509,20506,50504",
+      "dbName": "BLUDB",
+      "legacySavedVariables": [
+        "BLUClassicDB"
+      ],
+      "title": "|cff05dffaB|r|cffffffffetter|r |cff05dffaL|r|cffffffffevel-|r|cff05dffaU|r|cffffffffp|cff05dffa!|r",
+      "notes": "|n|r  |cff05dffa/blu -|r Open options panel",
+      "category": "RGX",
+      "group": "RGX",
+      "minVersion": "2.19.0",
+      "iconTexture": "Interface\\AddOns\\BLU\\media\\Textures\\icon.tga",
+      "requiredFiles": [
+        "core/catalogs/classic.lua",
+        "core/interface/options/tabs-classic.lua",
+        "modules/Achievement/Achievement.lua",
+        "modules/BattlePet/BattlePet.lua",
+        "tools/consolidation/flavors/classic/BLU.xml"
+      ]
+    }
+  }
+}

@@ -23,13 +23,31 @@ local wowDefaultSounds = {
     182235,             -- Delve companion
 }
 
+local function DefaultSoundIDs()
+    local catalog = BLU.Catalog
+    local ids, seen = {}, {}
+    local sources = {
+        (catalog and catalog.muteSoundIDs) or wowDefaultSounds,
+        (catalog and catalog.additionalMuteSoundIDs) or {},
+    }
+    for _, source in ipairs(sources) do
+        for _, id in ipairs(source) do
+            if not seen[id] then
+                seen[id] = true
+                ids[#ids + 1] = id
+            end
+        end
+    end
+    return ids
+end
+
 function Sounds:MuteDefaultSounds()
     if not BLU.db or not BLU.db.enabled then return end
     local RGX = _G.RGXFramework
     if RGX then
         local Sound = RGX:GetSound()
         if Sound then
-            Sound:MuteList(wowDefaultSounds)
+            Sound:MuteList(DefaultSoundIDs())
         end
     end
 end
@@ -39,7 +57,7 @@ function Sounds:UnmuteDefaultSounds()
     if RGX then
         local Sound = RGX:GetSound()
         if Sound then
-            Sound:UnmuteList(wowDefaultSounds)
+            Sound:UnmuteList(DefaultSoundIDs())
         end
     end
 end

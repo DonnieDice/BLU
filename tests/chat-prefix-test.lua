@@ -21,5 +21,31 @@ BLU:Print("|cff00ccffBLU:|r first |cff00ccffBLU:|r second")
 check(out[4] == "[BLU] first |cff00ccffBLU:|r second", "only the leading tag is removed")
 BLU:PrintError("|cff00ccffBLU:|r bad thing")
 check(out[5] == "[BLU error] bad thing", "errors get the same treatment")
+
+-- Output must follow a chat window the player can actually see. A client with several chat
+-- windows can leave DEFAULT_CHAT_FRAME (ChatFrame1) hidden, and then every line vanishes.
+local function fakeChatFrame(shown)
+    local frame = { messages = {}, shown = shown }
+    function frame:IsShown() return self.shown end
+    function frame:AddMessage(text) self.messages[#self.messages + 1] = text end
+    return frame
+end
+local hiddenDefault, visibleWindow = fakeChatFrame(false), fakeChatFrame(true)
+_G.ChatFrame1, _G.ChatFrame4 = hiddenDefault, visibleWindow
+_G.DEFAULT_CHAT_FRAME = hiddenDefault
+_G.NUM_CHAT_WINDOWS = 4
+local sinkBLU = {}
+assert(loadstring("local BLU, CHAT_PREFIX, CHAT_ERROR_PREFIX = ...\n" .. src:sub(a, b - 1) .. "\nreturn BLU"))(
+    sinkBLU, CHAT_PREFIX, CHAT_ERROR_PREFIX)
+sinkBLU:Print("visible please")
+check(visibleWindow.messages[1] == "[BLU] visible please",
+    "output goes to the shown chat window, got: " .. tostring(visibleWindow.messages[1]))
+check(#hiddenDefault.messages == 0, "a hidden default frame does not swallow the line")
+visibleWindow.shown, hiddenDefault.shown = false, true
+sinkBLU:Print("default again")
+check(hiddenDefault.messages[1] == "[BLU] default again",
+    "a shown default frame is preferred over later windows")
+_G.ChatFrame1, _G.ChatFrame4, _G.DEFAULT_CHAT_FRAME, _G.NUM_CHAT_WINDOWS = nil, nil, nil, nil
+
 print = nil
 io.write("chat-prefix-test OK\n")

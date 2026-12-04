@@ -24,6 +24,12 @@ local function getProfileDefaults()
 end
 
 local function onProfileSwitch(name, profile)
+ local migration = BLU.Modules.migration
+ if migration then
+  if migration.UpgradeCollectionsProfile then migration:UpgradeCollectionsProfile(profile) end
+  if migration.UpgradeCombatPagesProfile then migration:UpgradeCombatPagesProfile(profile) end
+ end
+ if BLU.Catalog and BLU.Catalog.sections and BLU.ReconcileSections then BLU:ReconcileSections(true) end
  if BLU.InvalidateAllTabs then BLU:InvalidateAllTabs() end
  if BLU.RefreshOptions then BLU:RefreshOptions() end
  if BLU.RefreshProfilesUI then BLU:RefreshProfilesUI() end

@@ -145,6 +145,7 @@ function collectFlavors(tocPath) {
 // ── HTTP with retry ──────────────────────────────────────────────────────────
 
 async function fetchWithRetry(url, options = {}, attempts = 3) {
+  if (options.method === "POST") attempts = 1;
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt++) {
     try {
@@ -162,7 +163,7 @@ async function fetchWithRetry(url, options = {}, attempts = 3) {
 
 // ── GitHub release ───────────────────────────────────────────────────────────
 
-function publishGitHub({ tag, archive, releaseJson, title, changelogFile, prerelease }) {
+function publishGitHub({ tag, archives, releaseJson, title, changelogFile, prerelease }) {
   if (!process.env.GH_TOKEN && !process.env.GITHUB_TOKEN) {
     fail("GH_TOKEN (or GITHUB_TOKEN) is required to create the GitHub release");
   }
@@ -178,16 +179,16 @@ function publishGitHub({ tag, archive, releaseJson, title, changelogFile, prerel
     const editArgs = ["release", "edit", tag, "--title", title, "--notes-file", changelogFile];
     if (prerelease) editArgs.push("--prerelease");
     execFileSync("gh", editArgs, { stdio: "inherit" });
-    execFileSync("gh", ["release", "upload", tag, archive, releaseJson, "--clobber"], { stdio: "inherit" });
+    execFileSync("gh", ["release", "upload", tag, ...archives, releaseJson, "--clobber"], { stdio: "inherit" });
   } else {
     const createArgs = [
-      "release", "create", tag, archive, releaseJson,
+      "release", "create", tag, "--verify-tag", ...archives, releaseJson,
       "--title", title, "--notes-file", changelogFile,
     ];
     if (prerelease) createArgs.push("--prerelease");
     execFileSync("gh", createArgs, { stdio: "inherit" });
   }
-  console.log(`GITHUB OK  release ${tag} with ${basename(archive)} and release.json`);
+  console.log(`GITHUB OK  release ${tag} with ${archives.length} archive(s) and release.json`);
 }
 
 // ── CurseForge ────────────────────────────────────────────────────────────────
@@ -215,17 +216,12 @@ async function publishCurseForge({ projectId, apiKey, flavors, version, releaseT
     if (!typed.length) fail(`CurseForge reports no game versions for flavor "${flavor}"`);
     const wanted = patchName(wowInterface);
     const exact = typed.find((row) => row.name === String(wowInterface) || row.name === wanted);
-    if (exact) {
-      gameVersions.push(exact.id);
-    } else {
-      const highest = typed.reduce((best, row) => (row.id > best.id ? row : best), typed[0]);
-      console.warn(`WARNING: no CurseForge version "${wowInterface}" for ${flavor}; using "${highest.name}"`);
-      gameVersions.push(highest.id);
-    }
+    if (!exact) fail(`no CurseForge version "${wanted}" for ${flavor}`);
+    gameVersions.push(exact.id);
   }
 
   const metadata = JSON.stringify({
-    displayName: `v${version}`,
+    displayName: basename(archive, ".zip"),
     gameVersions,
     releaseType,
     changelog,
@@ -355,25 +351,40 @@ const curseId = tocField(tocText, "X-Curse-Project-ID");
 const wagoId = tocField(tocText, "X-Wago-ID");
 const flavors = collectFlavors(tocPath);
 const changelog = readFileSync(changelogFile, "utf8");
+const packages = [{ archive, flavors }];
+const flavorDir = arg("include-flavors");
+if (flavorDir) {
+  for (const flavor of ["forever", "classic"]) {
+    const flavorToc = join(flavorDir, flavor, "BLU.toc");
+    const text = readToc(flavorToc);
+    const zip = join(flavorDir, `BLU-v${tocVersion}-${flavor}.zip`);
+    if (tocField(text, "X-Curse-Project-ID") !== curseId || !curseId ||
+        tocField(text, "Version") !== tocField(tocText, "Version") || !existsSync(zip)) {
+      fail(`invalid ${flavor} release input`);
+    }
+    packages.push({ archive: zip, flavors: collectFlavors(flavorToc) });
+  }
+}
 
 mkdirSync(out, { recursive: true });
 const releaseJsonPath = join(out, "release.json");
 const releaseJson = {
-  releases: [{
+  releases: packages.map(pkg => ({
     name: addonName,
     version: `v${tocVersion}`,
-    filename: basename(archive),
+    filename: basename(pkg.archive),
     nolib: false,
-    metadata: flavors,
-  }],
+    metadata: pkg.flavors,
+  })),
 };
 writeFileSync(releaseJsonPath, `${JSON.stringify(releaseJson, null, 2)}\n`);
-console.log(`RELEASE.JSON OK  ${addonName} v${tocVersion}, ${flavors.length} flavor(s)`);
+console.log(`RELEASE.JSON OK  ${addonName} v${tocVersion}, ${packages.length} archive(s)`);
+if (process.argv.includes("--metadata-only")) process.exit(0);
 
 if (!curseforgeOnly) {
   publishGitHub({
     tag,
-    archive,
+    archives: packages.map(pkg => pkg.archive),
     releaseJson: releaseJsonPath,
     title: `${addonName} v${tocVersion}`,
     changelogFile,
@@ -381,14 +392,14 @@ if (!curseforgeOnly) {
   });
 }
 
-await publishCurseForge({
+for (const pkg of packages) await publishCurseForge({
   projectId: curseId,
   apiKey: process.env.CF_API_KEY,
-  flavors,
+  flavors: pkg.flavors,
   version: tocVersion,
   releaseType,
   changelog,
-  archive,
+  archive: pkg.archive,
 });
 
 if (!curseforgeOnly) {

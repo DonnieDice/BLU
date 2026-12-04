@@ -7,6 +7,7 @@ _G.RGXFramework.After = function(_, delay, fn) timers[#timers + 1] = { delay = d
 _G.StopSound = function() end
 _G.BLU = { Modules = {}, db = {}, PrintDebug = function() end, PrintError = function() end }
 
+assert(loadfile("core/catalogs/retail.lua"))("BLU")
 assert(loadfile("core/systems/registry.lua"))("BLU")
 local registry = BLU.SoundRegistry
 

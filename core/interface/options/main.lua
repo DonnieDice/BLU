@@ -16,6 +16,50 @@ local Options = {}
 BLU.Modules = BLU.Modules or {}
 BLU.Modules["options"] = Options
 
+-- Keep this synchronized with BLU.toc and the top of docs/CHANGES.md.
+local CURRENT_CHANGELOG_VERSION = "v9.0.0"
+local CURRENT_CHANGELOG = "• " .. table.concat({
+    "Consolidation candidate: Retail, Forever and Classic share the BLU namespace, BLUDB and /blu while keeping per-flavor catalogs and packages.",
+    "Approved Forever navigation: management buttons, cut-corner feature buttons, compact sound selectors, profile presets and combat paging.",
+    "One-way legacy settings adoption preserves the old SavedVariables tables and never overwrites an existing canonical profile.",
+    "Unreleased candidate. In-game visual, migration and trigger validation remain release gates.",
+}, "\n\n• ")
+
+function Options:ShowCurrentChangelog()
+    local UI = _G.RGXFramework and _G.RGXFramework:GetUI()
+    if not UI then return end
+    local dialog = self.changelogDialog
+    if not dialog then
+        dialog = UI:CreateConfigDialog(UIParent, {
+            name = "BLUCurrentChangelogDialog",
+            title = "",
+            width = 620,
+            height = 260,
+        })
+        dialog:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
+        local notes = UI:CreateLabel(dialog, {
+            text = CURRENT_CHANGELOG,
+            width = 588,
+            color = "normal",
+        })
+        notes:SetPoint("TOPLEFT", dialog, "TOPLEFT", 16, -52)
+        notes:SetJustifyV("TOP")
+        dialog.changelogText = notes
+        if type(UISpecialFrames) == "table" then
+            local listed = false
+            for _, name in ipairs(UISpecialFrames) do
+                if name == "BLUCurrentChangelogDialog" then listed = true break end
+            end
+            if not listed then table.insert(UISpecialFrames, "BLUCurrentChangelogDialog") end
+        end
+        self.changelogDialog = dialog
+    end
+    dialog.titleText:SetText("BLU " .. CURRENT_CHANGELOG_VERSION .. " — Changelog")
+    dialog:Show()
+    if dialog.Raise then dialog:Raise() end
+    return dialog
+end
+
 local function GetAddOnMetadataSafe(addonName, key)
     if C_AddOns and C_AddOns.GetAddOnMetadata then
         local ok, value = pcall(C_AddOns.GetAddOnMetadata, addonName, key)
@@ -97,72 +141,25 @@ function Options:CreateOptionsPanel()
         container:SetBackdropColor(BLU.Color("fill", 0.05, 0.07, 0.10, 0.95))
         container:SetBackdropBorderColor(BLU.Color("border", 0.10, 0.18, 0.24, 1))
 
-        local header = CreateFrame("Frame", nil, container, "BackdropTemplate")
-        header:SetHeight(52)
-        header:SetPoint("TOPLEFT", 8, -8)
-        header:SetPoint("TOPRIGHT", -8, -8)
-        header:SetBackdrop(BLU.Modules.design.Backdrops.Dark)
-        header:SetBackdropColor(BLU.Color("fill", 0.07, 0.10, 0.14, 0.95))
-        header:SetBackdropBorderColor(BLU.Color("border", 0.12, 0.22, 0.30, 1))
-
-        local headerAccent = header:CreateTexture(nil, "ARTWORK")
-        headerAccent:SetHeight(2)
-        headerAccent:SetPoint("BOTTOMLEFT", 8, 0)
-        headerAccent:SetPoint("BOTTOMRIGHT", -8, 0)
-        headerAccent:SetColorTexture(unpack(BLU.Modules.design.Colors.Primary))
-
-        local logo = header:CreateTexture(nil, "ARTWORK")
-        logo:SetSize(28, 28)
-        logo:SetPoint("LEFT", 10, 0)
-        logo:SetTexture(ADDON_PATH .. "media\\Textures\\icon.tga")
-
-        local leftX = 50
-        local rightX = -15
-        local rowOneY = -14
-        local rowTwoY = -26
-        local rowThreeY = -38
-
-        local title = header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-        title:SetPoint("LEFT", header, "TOPLEFT", leftX, rowOneY)
-        title:SetText(BLU.Hex() .. "B|r|cffffffffetter " .. BLU.Hex() .. "L|r|cffffffffevel-" .. BLU.Hex() .. "U|r|cffffffffp" .. BLU.Hex() .. "!|r")
-        title:SetJustifyV("MIDDLE")
-
-        local subtitle = header:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-        subtitle:SetPoint("LEFT", header, "TOPLEFT", leftX, rowTwoY)
-        subtitle:SetText("Iconic game sounds for World of Warcraft events")
-        subtitle:SetTextColor(BLU.Color("text", 0.7, 0.7, 0.7))
-        subtitle:SetJustifyV("MIDDLE")
-
-        local discord = header:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-        discord:SetPoint("LEFT", header, "TOPLEFT", leftX, rowThreeY)
-        discord:SetText("|cff7289daDiscord:|r |cffffd700discord.gg/N7kdKAHVVF|r")
-        discord:SetTextColor(BLU.Color("text", 0.85, 0.85, 0.85))
-        discord:SetJustifyV("MIDDLE")
-
-        local version = header:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        version:SetPoint("RIGHT", header, "TOPRIGHT", rightX, rowOneY)
-        local metadataVersion = GetAddOnMetadataSafe(addonName, "Version") or BLU.version or "v6.0.0"
-        version:SetText(metadataVersion)
-        version:SetTextColor(unpack(BLU.Modules.design.Colors.Primary))
-        version:SetJustifyH("RIGHT")
-        version:SetJustifyV("MIDDLE")
-
-        local author = header:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-        author:SetPoint("RIGHT", header, "TOPRIGHT", rightX, rowTwoY)
-        author:SetText("by donniedice")
-        author:SetTextColor(BLU.Color("text", 0.7, 0.7, 0.7))
-        author:SetJustifyH("RIGHT")
-        author:SetJustifyV("MIDDLE")
-
-        local branding = header:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        branding:SetPoint("RIGHT", header, "TOPRIGHT", rightX, rowThreeY)
-        branding:SetText("|cff8b4b5cRGX|r |cffffd700Mods|r")
-        branding:SetJustifyH("RIGHT")
-        branding:SetJustifyV("MIDDLE")
+        local metadataVersion = GetAddOnMetadataSafe(addonName, "Version") or BLU.version or CURRENT_CHANGELOG_VERSION
+        local header = _G.RGXFramework:GetUI():CreateAddonHeader(container, {
+            addonName = addonName,
+            title = BLU.Hex() .. "B|r|cffffffffetter " .. BLU.Hex() .. "L|r|cffffffffevel-" .. BLU.Hex() .. "U|r|cffffffffp" .. BLU.Hex() .. "!|r",
+            subtitle = "Iconic game sounds for World of Warcraft events",
+            icon = ADDON_PATH .. "media\\Textures\\icon.tga",
+            version = metadataVersion,
+            author = "DonnieDice",
+            contactEmail = "donniedice@protonmail.com",
+            onVersionClick = function() Options:ShowCurrentChangelog() end,
+        })
+        header:HookScript("OnHide", function()
+            if Options.changelogDialog then Options.changelogDialog:Hide() end
+        end)
 
         local tabContainer = CreateFrame("Frame", nil, container)
-        tabContainer:SetPoint("TOPLEFT", header, "BOTTOMLEFT", 0, -2)
-        tabContainer:SetPoint("TOPRIGHT", header, "BOTTOMRIGHT", 0, -2)
+        tabContainer:SetPoint("TOPLEFT", header, "BOTTOMLEFT", 0, -6)
+        tabContainer:SetPoint("TOPRIGHT", header, "BOTTOMRIGHT", 0, -6)
+        if Tabs and Tabs.SetContainer then Tabs:SetContainer(tabContainer) end
         local tabContainerHeight = (Tabs and Tabs.GetContainerHeight and Tabs:GetContainerHeight()) or 62
         tabContainer:SetHeight(tabContainerHeight)
 
@@ -170,17 +167,31 @@ function Options:CreateOptionsPanel()
         tabBg:SetAllPoints()
         tabBg:SetColorTexture(BLU.Color("fill", 0.03, 0.03, 0.03, 0.6))
 
-        local leftTabGroup = CreateFrame("Frame", nil, tabContainer, "BackdropTemplate")
+        -- Tabs render directly on the strip; the divider separates management
+        -- from the feature grid and follows the live tab specification.
+        local leftTabGroup = CreateFrame("Frame", nil, tabContainer)
         leftTabGroup:SetPoint("TOPLEFT", tabContainer, "TOPLEFT", 5, -4)
         leftTabGroup:SetSize(100, tabContainerHeight - 8)
-        leftTabGroup:SetBackdrop(BLU.Modules.design.Backdrops.Dark)
-        leftTabGroup:SetBackdropColor(BLU.Color("fill", 0.06, 0.08, 0.12, 0.95))
-        leftTabGroup:SetBackdropBorderColor(BLU.Color("border", 0.15, 0.25, 0.35, 1))
+        leftTabGroup:Hide()
 
         local leftSeparator = tabContainer:CreateTexture(nil, "OVERLAY")
-        leftSeparator:SetSize(2, tabContainerHeight - 12)
-        leftSeparator:SetPoint("TOPLEFT", leftTabGroup, "TOPRIGHT", 5, -2)
-        leftSeparator:SetColorTexture(BLU.Color("fill", 0.12, 0.16, 0.22, 0.85))
+        leftSeparator:SetHeight(1)
+        leftSeparator:SetColorTexture(BLU.Color("fill", 0.25, 0.32, 0.40, 0.9))
+        if Tabs then Tabs.divider = leftSeparator end
+
+        local function RefreshTabStripLayout()
+            if not (Tabs and Tabs.RefreshLayout) then return end
+            local rows = Tabs:RefreshLayout()
+            if rows and Tabs.GetContainerHeight then
+                local newHeight = Tabs:GetContainerHeight()
+                if newHeight ~= tabContainerHeight then
+                    tabContainerHeight = newHeight
+                    tabContainer:SetHeight(newHeight)
+                    leftTabGroup:SetSize(100, newHeight - 8)
+                end
+            end
+        end
+        tabContainer:HookScript("OnSizeChanged", RefreshTabStripLayout)
 
         panel.tabs = {}
         panel.contents = {}
@@ -194,21 +205,24 @@ function Options:CreateOptionsPanel()
         for i, tabInfo in ipairs(tabs) do
             BLU:PrintDebug("[Options] Creating tab content for '" .. tostring(tabInfo.text) .. "'")
             local tab = BLU.CreateTabButton(tabContainer, tabInfo.text, i, tabInfo.row, tabInfo.col, panel, tabInfo.icon)
-            if tabInfo.placeholder then
-                tab:SetPlaceholder(true)
+            if Tabs then
+                Tabs.buttons = Tabs.buttons or {}
+                Tabs.buttons[i] = tab
             end
+            if tabInfo.placeholder then tab:SetPlaceholder(true) end
+            if tabInfo.greyed then tab.greyed = true tab:Disable() end
             panel.tabs[i] = tab
 
             local content = CreateFrame("Frame", nil, container, "BackdropTemplate")
-            content:SetPoint("TOPLEFT", tabContainer, "BOTTOMLEFT", 1, -8)
+            content:SetPoint("TOPLEFT", tabContainer, "BOTTOMLEFT", 1, -6)
             content:SetPoint("BOTTOMRIGHT", container, "BOTTOMRIGHT", -7, 8)
             content:SetBackdrop(BLU.Modules.design.Backdrops.Dark)
             content:SetBackdropColor(BLU.Color("fill", 0.06, 0.06, 0.06, 0.95))
-            content:SetBackdropBorderColor(BLU.Color("border", 0.2, 0.2, 0.2, 1))
+            content:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
             content:Hide()
 
             if tabInfo.create then
-                local success, err = pcall(tabInfo.create, content)
+                local success, err = pcall(tabInfo.create, content, tabInfo)
                 if not success then BLU:PrintError("Error creating content for " .. tabInfo.text .. ": " .. tostring(err)) end
             elseif tabInfo.eventType then
                 local success, err = pcall(BLU.CreateEventSoundPanel, content, tabInfo.eventType, tabInfo.text)
@@ -221,6 +235,8 @@ function Options:CreateOptionsPanel()
             end
             panel.contents[i] = content
         end
+
+        RefreshTabStripLayout()
 
         -- Destroy all child frames/regions on a content panel so a clean rebuild won't stack widgets.
         local function ClearTabContent(content)
@@ -240,7 +256,7 @@ function Options:CreateOptionsPanel()
             ClearTabContent(content)
             content._bluDirty = nil
             if tabInfo.create then
-                local ok, err = pcall(tabInfo.create, content)
+                local ok, err = pcall(tabInfo.create, content, tabInfo)
                 if not ok then BLU:PrintError("Tab rebuild error: " .. tostring(err)) end
             elseif tabInfo.eventType then
                 local ok, err = pcall(BLU.CreateEventSoundPanel, content, tabInfo.eventType, tabInfo.text)
@@ -248,12 +264,17 @@ function Options:CreateOptionsPanel()
             end
         end
 
-        function panel:SelectTab(index)
+        function panel:SelectTab(index, manageSounds)
+            local soundsIndex
+            if Tabs and Tabs.foreverNavigation then
+                index, soundsIndex = Tabs:ResolveSelection(index, manageSounds)
+            end
             self._activeTab = index
+            self._managingSounds = manageSounds == true
             BLU:PrintDebug("[Options] Selecting tab index " .. tostring(index))
             for i, tab in ipairs(self.tabs) do
                 if self.tabs[i] and self.contents[i] then
-                    self.tabs[i]:SetActive(i == index)
+                    self.tabs[i]:SetActive(i == index or i == soundsIndex)
                     self.contents[i]:SetShown(i == index)
                     if i == index then
                         local content = self.contents[i]
@@ -267,6 +288,7 @@ function Options:CreateOptionsPanel()
                     end
                 end
             end
+            if Tabs and Tabs.foreverNavigation then Tabs:RefreshLayout() end
         end
 
         if #panel.tabs > 0 then
@@ -305,9 +327,10 @@ function Options:CreateOptionsPanel()
     function BLU:RebuildOptionsBody()
         if not panel._body then return end
         local active = panel._activeTab or 1
+        local managingSounds = panel._managingSounds
         panel._body:Hide()
         panel._body = Design and Design.Build and Design:Build(BuildBody) or BuildBody()
-        if panel.SelectTab and panel.tabs and panel.tabs[active] then panel:SelectTab(active) end
+        if panel.SelectTab and panel.tabs and panel.tabs[active] then panel:SelectTab(active, managingSounds) end
     end
 
     local category

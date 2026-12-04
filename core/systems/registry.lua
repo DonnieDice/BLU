@@ -8,51 +8,9 @@ local BLU = _G["BLU"]
 
 local SoundRegistry = {}
 
-local defaultBluSounds = {
-    levelup = "level_default",
-    achievement = "achievement_default",
-    achievementprogress = "achievement_progress_default",
-    quest = "quest_default",
-    questcomplete = "quest_complete_default",
-    questaccept = "quest_accept_default",
-    questturnin = "quest_turnin_default",
-    reputation = "rep_default",
-    battlepet = "battle_pet_level_default",
-    petcapture = "pet_capture_default",
-    honorrank = "honor_default",
-    renownrank = "renown_default",
-    tradingpost = "post_default",
-    delvecompanion = "delve_default",
-    delvelifelost = "delve_life_lost_default",
-    delvelifegained = "delve_life_gained_default",
-    housingxpgained = "housing_xp_default",
-    housingleveledup = "housing_level_default",
-    housingrewardsreceived = "housing_rewards_default",
-    housingdecorcollected = "housing_decor_default",
-    mount = "mount_default",
-    pet = "pet_default",
-    toy = "toy_default",
-    transmog = "transmog_default",
-}
-
-local moduleCategoryMap = {
-    questaccept = "quest",
-    questcomplete = "quest",
-    questturnin = "quest",
-    questprogress = "quest",
-    achievementprogress = "achievement",
-    petcapture = "battlepet",
-    delvelifelost = "delvecompanion",
-    delvelifegained = "delvecompanion",
-    housingxpgained = "housing",
-    housingleveledup = "housing",
-    housingrewardsreceived = "housing",
-    housingdecorcollected = "housing",
-    mount = "collectibles",
-    pet = "collectibles",
-    toy = "collectibles",
-    transmog = "collectibles",
-}
+local catalog = assert(BLU.Catalog, "BLU target catalog must load before the sound registry")
+local defaultBluSounds = catalog.defaultSounds
+local moduleCategoryMap = catalog.categoryModules
 
 local CATEGORY_SOUND_COOLDOWN_SECONDS = 0.20
 local GLOBAL_SOUND_COOLDOWN_SECONDS = 0.05
@@ -578,8 +536,13 @@ function SoundRegistry:GetAllSounds()
 end
 
 -- Play sound for a specific event category
-function SoundRegistry:PlayCategorySound(category, forceSound)
+function SoundRegistry:PlayCategorySound(category, forceSound, playOptions)
     BLU:PrintDebug("[Registry] PlayCategorySound called for '" .. tostring(category) .. "' with forceSound='" .. tostring(forceSound) .. "'")
+    local soundOptions = {
+        categoryOverride = category,
+        volumeSettingOverride = playOptions and playOptions.volumeSettingOverride or nil,
+        triggerIdOverride = playOptions and playOptions.triggerIdOverride or nil,
+    }
     if BLU.db and BLU.db.enabled == false then
         BLU:PrintDebug("BLU disabled, skipping category sound: " .. tostring(category))
         return false
@@ -603,6 +566,7 @@ function SoundRegistry:PlayCategorySound(category, forceSound)
     -- Check if module is enabled
     local moduleKey = moduleCategoryMap[category] or category
     BLU:PrintDebug("[Registry] Resolved module key for category '" .. tostring(category) .. "' to '" .. tostring(moduleKey) .. "'")
+    if catalog.sections and BLU.IsSectionEnabled and not BLU:IsSectionEnabled(moduleKey) then return false end
     if BLU.db and BLU.db.modules and BLU.db.modules[moduleKey] == false then
         BLU:PrintDebug("Module disabled for category: " .. category)
         return false
@@ -646,7 +610,8 @@ function SoundRegistry:PlayCategorySound(category, forceSound)
             BLU:PrintDebug("[Registry] Randomly selected '" .. tostring(randomSoundId) .. "' for category '" .. tostring(category) .. "'")
             local played = self:PlaySound(randomSoundId, nil, {
                 categoryOverride = category,
-                volumeSettingOverride = "medium",
+                volumeSettingOverride = (playOptions and playOptions.volumeSettingOverride) or "medium",
+                triggerIdOverride = soundOptions.triggerIdOverride,
             })
             if played then
                 self.lastCategoryPlayAt[category] = now
@@ -664,7 +629,7 @@ function SoundRegistry:PlayCategorySound(category, forceSound)
         local soundId = defaultBluSounds[category]
         BLU:PrintDebug("[Registry] Default sound lookup for category '" .. tostring(category) .. "' => '" .. tostring(soundId) .. "'")
         if soundId then
-            local played = self:PlaySound(soundId, nil, { categoryOverride = category })
+            local played = self:PlaySound(soundId, nil, soundOptions)
             if played then
                 self.lastCategoryPlayAt[category] = now
                 self.lastAnyPlayAt = now
@@ -687,7 +652,7 @@ function SoundRegistry:PlayCategorySound(category, forceSound)
     else
         BLU:PrintDebug("[Registry] Direct sound id playback for '" .. tostring(selectedSound) .. "'")
         -- Direct sound ID
-        local played = self:PlaySound(selectedSound, nil, { categoryOverride = category })
+        local played = self:PlaySound(selectedSound, nil, soundOptions)
         if played then
             self.lastCategoryPlayAt[category] = now
             self.lastAnyPlayAt = now
@@ -715,10 +680,10 @@ function SoundRegistry:GetSoundInfo(soundId)
     }
 end
 
-function BLU:PlayCategorySound(category, volume)
+function BLU:PlayCategorySound(category, volume, playOptions)
     self:PrintDebug("[Registry] BLU:PlayCategorySound helper called for '" .. tostring(category) .. "'")
     if BLU.Registry then
-        return BLU.Registry:PlayCategorySound(category, volume)
+        return BLU.Registry:PlayCategorySound(category, volume, playOptions)
     end
     return false
 end

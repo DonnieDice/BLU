@@ -26,6 +26,7 @@ test:combat-secret-aura:
     - lua5.1 tests/chat-prefix-test.lua
     - lua5.1 tests/combat-music-loop-test.lua
     - lua5.1 tests/combat-music-test.lua
+    - lua5.1 tests/combat-encounter-test.lua
     - lua5.1 tests/no-raw-timers-test.lua
     - lua5.1 tests/user-sounds-search-test.lua
     - lua5.1 tests/sound-layout-test.lua
@@ -33,3 +34,29 @@ test:combat-secret-aura:
     - lua5.1 tests/collectibles-triggers-test.lua
     - lua5.1 tests/loot-tab-appearance-test.lua
     - lua5.1 tests/preview-autoreset-test.lua
+    - lua5.1 tests/event-owner-test.lua
+    - lua5.1 tests/flavor-catalog-test.lua
+    - lua5.1 tests/settings-migration-test.lua
+    - lua5.1 tests/user-sounds-framework-test.lua
+    - lua5.1 tests/version-consistency-test.lua
+    - lua5.1 tests/channel-volume-layout-test.lua
+    - lua5.1 tests/hardcore-death-test.lua
+    - lua5.1 tests/forever-navigation-test.lua
+    - lua5.1 tests/forever-navigation-visibility-test.lua
+    - lua5.1 tests/forever-section-lifecycle-test.lua
+    - lua5.1 tests/forever-appearance-migration-test.lua
+    - lua5.1 tests/forever-collection-events-test.lua
+    - lua5.1 tests/profession-triggers-test.lua
+
+validate:flavors:
+  stage: validate
+  image: node:22-alpine
+  before_script:
+    - apk add --no-cache git lua5.1
+  script:
+    - node tools/consolidation/verify-flavors.mjs
+    - mkdir -p /tmp/blu-stage
+    - node tools/consolidation/stage-flavor.mjs retail /tmp/blu-stage > /tmp/blu-retail-stage.json
+    - node tools/consolidation/stage-flavor.mjs forever /tmp/blu-stage
+    - node tools/consolidation/stage-flavor.mjs classic /tmp/blu-stage
+    - node -e "const r=require('/tmp/blu-retail-stage.json'); if (r.interface!=='120107'||r.savedVariables!=='BLUDB'||r.curseProjectId!==697841) process.exit(1)"
