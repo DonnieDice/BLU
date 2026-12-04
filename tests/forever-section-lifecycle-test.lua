@@ -1,6 +1,18 @@
 -- Real BLU core, catalog, database, loader, feature chunks and login manager.
 -- Fake client events/subscribers measure ownership, not in-game CPU or taint.
-local framework = os.getenv("RGXFW_PATH") or "../fw-approved-test"
+local function frameworkSource()
+    local function usable(path)
+        local file = io.open(path .. "/core/systems/database.lua", "rb")
+        if file then file:close() return true end
+        return false
+    end
+    local candidates = { os.getenv("RGXFW_PATH") or "", "../RGX-Framework", "../fw-approved-test" }
+    for _, path in ipairs(candidates) do
+        if path ~= "" and usable(path) then return path end
+    end
+    error("no framework source: set RGXFW_PATH to a RGX-Framework checkout")
+end
+local framework = frameworkSource()
 local failures, passed = {}, 0
 local function check(value, message) assert(value, message) end
 local function count(values)

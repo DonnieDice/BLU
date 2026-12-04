@@ -16,7 +16,10 @@ test:combat-secret-aura:
   stage: test
   image: node:22-alpine
   script:
-    - apk add --no-cache lua5.1
+    - apk add --no-cache lua5.1 git
+    # The Forever lifecycle harness loads the real framework database module.
+    - test -d ../RGX-Framework || git clone --depth 1 https://github.com/RGXMods/RGX-Framework.git ../RGX-Framework
+    - export RGXFW_PATH=../RGX-Framework
     - lua5.1 tests/combat-secret-aura-test.lua
     - lua5.1 tests/delve-secret-aura-test.lua
     - lua5.1 tests/live-theme-test.lua
@@ -43,7 +46,7 @@ test:combat-secret-aura:
     - lua5.1 tests/hardcore-death-test.lua
     - lua5.1 tests/forever-navigation-test.lua
     - lua5.1 tests/forever-navigation-visibility-test.lua
-    - lua5.1 tests/forever-section-lifecycle-test.lua
+    - RGXFW_PATH=../RGX-Framework lua5.1 tests/forever-section-lifecycle-test.lua
     - lua5.1 tests/forever-appearance-migration-test.lua
     - lua5.1 tests/forever-collection-events-test.lua
     - lua5.1 tests/profession-triggers-test.lua
