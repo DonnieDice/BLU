@@ -71,6 +71,82 @@ local function GetAddOnMetadataSafe(addonName, key)
     return nil
 end
 
+local function CreateOptionsHeader(parent, opts)
+    local UI = _G.RGXFramework and _G.RGXFramework:GetUI()
+    if UI and type(UI.CreateAddonHeader) == "function" then
+        return UI:CreateAddonHeader(parent, opts)
+    end
+
+    -- Released Frameworks do not all expose CreateAddonHeader. Keep the
+    -- established BLU header as a compatibility path instead of failing the
+    -- entire login bootstrap while constructing the options panel.
+    local header = CreateFrame("Frame", nil, parent, "BackdropTemplate")
+    header:SetHeight(64)
+    header:SetPoint("TOPLEFT", 8, -8)
+    header:SetPoint("TOPRIGHT", -8, -8)
+    header:SetBackdrop(BLU.Modules.design.Backdrops.Dark)
+    header:SetBackdropColor(BLU.Color("fill", 0.07, 0.10, 0.14, 0.95))
+    header:SetBackdropBorderColor(BLU.Color("border", 0.12, 0.22, 0.30, 1))
+
+    local accent = header:CreateTexture(nil, "ARTWORK")
+    accent:SetHeight(2)
+    accent:SetPoint("BOTTOMLEFT", 8, 0)
+    accent:SetPoint("BOTTOMRIGHT", -8, 0)
+    accent:SetColorTexture(unpack(BLU.Modules.design.Colors.Primary))
+
+    local logo = header:CreateTexture(nil, "ARTWORK")
+    logo:SetSize(42, 42)
+    logo:SetPoint("LEFT", header, "TOPLEFT", 11, -30)
+    logo:SetTexture(opts.icon)
+
+    local leftX, rightX = 62, -14
+    local title = header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    title:SetPoint("LEFT", header, "TOPLEFT", leftX, -16)
+    title:SetJustifyV("MIDDLE")
+    title:SetText(opts.title)
+
+    local subtitle = header:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    subtitle:SetPoint("LEFT", header, "TOPLEFT", leftX, -30)
+    subtitle:SetJustifyV("MIDDLE")
+    subtitle:SetText(opts.subtitle)
+    subtitle:SetTextColor(BLU.Color("text", 0.7, 0.7, 0.7))
+
+    local discord = header:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    discord:SetPoint("LEFT", header, "TOPLEFT", leftX, -44)
+    discord:SetJustifyV("MIDDLE")
+    discord:SetText("|cff7289daDiscord:|r |cffffd700discord.gg/N7kdKAHVVF|r")
+    discord:SetTextColor(BLU.Color("text", 0.85, 0.85, 0.85))
+
+    local versionText = opts.version or ""
+    if versionText ~= "" and not versionText:match("^v") then versionText = "v" .. versionText end
+    local version = header:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    version:SetPoint("RIGHT", header, "TOPRIGHT", rightX, -16)
+    version:SetJustifyV("MIDDLE")
+    version:SetJustifyH("RIGHT")
+    version:SetText(versionText)
+    version:SetTextColor(unpack(BLU.Modules.design.Colors.Primary))
+    if type(opts.onVersionClick) == "function" then
+        local button = CreateFrame("Button", nil, header)
+        button:SetAllPoints(version)
+        button:SetScript("OnClick", function() opts.onVersionClick(opts.version, header) end)
+        header.versionButton = button
+    end
+
+    local author = header:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    author:SetPoint("RIGHT", header, "TOPRIGHT", rightX, -30)
+    author:SetJustifyV("MIDDLE")
+    author:SetJustifyH("RIGHT")
+    author:SetText("by " .. tostring(opts.author or "DonnieDice"))
+    author:SetTextColor(BLU.Color("text", 0.7, 0.7, 0.7))
+
+    local branding = header:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    branding:SetPoint("RIGHT", header, "TOPRIGHT", rightX, -44)
+    branding:SetJustifyH("RIGHT")
+    branding:SetJustifyV("MIDDLE")
+    branding:SetText("|cff8b4b5cRGX|r |cffffd700Mods|r")
+    return header
+end
+
 local OPTIONS_PANEL_NAME = "Better Level-Up!"
 local OPTIONS_LIST_STYLED_NAME = "|T" .. ADDON_PATH .. "media\\Textures\\icon:16:16:0:0|t " .. BLU.Hex() .. "B|r|cffffffffetter " .. BLU.Hex() .. "L|r|cffffffffevel-" .. BLU.Hex() .. "U|r|cffffffffp" .. BLU.Hex() .. "!|r"
 
@@ -142,7 +218,7 @@ function Options:CreateOptionsPanel()
         container:SetBackdropBorderColor(BLU.Color("border", 0.10, 0.18, 0.24, 1))
 
         local metadataVersion = GetAddOnMetadataSafe(addonName, "Version") or BLU.version or CURRENT_CHANGELOG_VERSION
-        local header = _G.RGXFramework:GetUI():CreateAddonHeader(container, {
+        local header = CreateOptionsHeader(container, {
             addonName = addonName,
             title = BLU.Hex() .. "B|r|cffffffffetter " .. BLU.Hex() .. "L|r|cffffffffevel-" .. BLU.Hex() .. "U|r|cffffffffp" .. BLU.Hex() .. "!|r",
             subtitle = "Iconic game sounds for World of Warcraft events",

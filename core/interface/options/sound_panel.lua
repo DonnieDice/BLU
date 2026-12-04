@@ -261,9 +261,7 @@ local function CreateSoundDropdown(parent, eventType, label, yOffset, soundType,
 	dropdownButton:SetPoint("TOPLEFT", dropdownLabel, "BOTTOMLEFT", 0, -8)
 	dropdownButton:SetHeight(22)
 	dropdownButton:SetWidth(220)
-	dropdownButton:SetBackdrop(BLU.Modules.design.Backdrops.Button)
-	dropdownButton:SetBackdropColor(BLU.Color("fill", 0.10, 0.14, 0.19, 0.96))
-	dropdownButton:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
+	BLU.Modules.design:ApplyBackdrop(dropdownButton, "Button", {0.10, 0.14, 0.19, 0.96}, {0.14, 0.20, 0.28, 1})
 	dropdownButton:RegisterForClicks("LeftButtonUp")
 
 	local dropdownButtonLabel = dropdownButton:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -458,9 +456,7 @@ local function CreateSoundDropdown(parent, eventType, label, yOffset, soundType,
 			if not previewButton then
 				previewButton = CreateFrame("Button", nil, button, "BackdropTemplate")
 				previewButton:SetSize(34, 16)
-				previewButton:SetBackdrop(BLU.Modules.design.Backdrops.Button)
-				previewButton:SetBackdropColor(BLU.Color("fill", 0.08, 0.10, 0.13, 0.95))
-				previewButton:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
+				BLU.Modules.design:ApplyBackdrop(previewButton, "Button", {0.08, 0.10, 0.13, 0.95}, {0.14, 0.20, 0.28, 1})
 				previewButton:RegisterForClicks("LeftButtonUp")
 				previewButton:SetScript("OnClick", function(btn)
 					if btn.soundId and BLU.SoundRegistry and BLU.SoundRegistry.PreviewSound then
@@ -977,9 +973,7 @@ function BLU.CreateHousingPanel(panel)
 	titleBar:SetPoint("TOPLEFT", 0, 0)
 	titleBar:SetPoint("TOPRIGHT", 0, 0)
 	titleBar:SetHeight(44)
-	titleBar:SetBackdrop(BLU.Modules.design.Backdrops.Solid)
-	titleBar:SetBackdropColor(BLU.Color("fill", 0.06, 0.10, 0.16, 0.95))
-	titleBar:SetBackdropBorderColor(BLU.Color("border", 0.10, 0.20, 0.28, 1))
+	BLU.Modules.design:ApplyBackdrop(titleBar, "Solid", {0.06, 0.10, 0.16, 0.95}, {0.10, 0.20, 0.28, 1})
 
 	local icon = titleBar:CreateTexture(nil, "ARTWORK")
 	icon:SetSize(24, 24)

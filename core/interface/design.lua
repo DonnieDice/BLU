@@ -148,8 +148,7 @@ function Design:CreateActionButton(parent, text, width, height, tooltipTitle, to
 
     local border = CreateFrame("Frame", nil, button, "BackdropTemplate")
     border:SetAllPoints()
-    border:SetBackdrop({ edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
-    border:SetBackdropBorderColor(BLU.Color("border", 0.14, 0.20, 0.28, 1))
+    self:ApplyBackdrop(border, { edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 }, nil, {0.14, 0.20, 0.28, 1})
     button.border = border
 
     local label = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -262,7 +261,7 @@ end
 
 function Design:ApplyBackdrop(frame, template, bgColor, borderColor)
     template = template or "Dark"
-    local backdrop = self.Backdrops[template] or self.Backdrops.Dark
+    local backdrop = type(template) == "table" and template or self.Backdrops[template] or self.Backdrops.Dark
     local shared = _G.RGXDesign
     if shared and shared.SetPixelBackdrop then
         shared:SetPixelBackdrop(frame, backdrop)

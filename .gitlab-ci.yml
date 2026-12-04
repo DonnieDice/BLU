@@ -43,6 +43,8 @@ test:combat-secret-aura:
     - lua5.1 tests/user-sounds-framework-test.lua
     - lua5.1 tests/version-consistency-test.lua
     - lua5.1 tests/channel-volume-layout-test.lua
+    - lua5.1 tests/options-login-compatibility-test.lua
+    - lua5.1 tests/sound-card-layout-test.lua
     - lua5.1 tests/hardcore-death-test.lua
     - lua5.1 tests/forever-navigation-test.lua
     - lua5.1 tests/forever-navigation-visibility-test.lua
