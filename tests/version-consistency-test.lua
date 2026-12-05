@@ -8,7 +8,7 @@ end
 
 local toc = read("BLU.toc")
 local version = assert(toc:match("## Version:%s*(%S+)"))
-assert(version == "v9.0.0", "the consolidation candidate uses the approved v9.0.0 line")
+assert(version == "v9.0.2", "the patch candidate uses the approved v9.0.2 line")
 local core = read("core/core.lua")
 assert(core:find('version = "' .. version .. '"', 1, true),
     "the core fallback agrees with the TOC")
@@ -27,8 +27,8 @@ assert(not options:find("flavorSuffix", 1, true)
 local changes = read("docs/CHANGES.md")
 assert(changes:sub(1, #("# " .. version)) == "# " .. version,
     "the current changelog identifies the same version")
--- The v9.0.0 line is released: its own section must no longer carry a candidate or
--- unreleased marker, and the user-facing notes must exist for the release step.
+-- The current release line must not carry a candidate or unreleased marker, and
+-- the user-facing notes must exist for the release step.
 local firstSection = changes:match("^#" .. "([^#]*)")
 assert(firstSection and not firstSection:lower():find("unreleased", 1, true)
     and not firstSection:lower():find("candidate", 1, true),
@@ -36,4 +36,4 @@ assert(firstSection and not firstSection:lower():find("unreleased", 1, true)
 local notes = io.open("docs/changelogs/" .. version:sub(2) .. ".md", "rb")
 assert(notes, "the release has user-facing notes at docs/changelogs/<version>.md")
 notes:close()
-print("VERSION CONSISTENCY OK (v9.0.0 released, fallback and flavor version source)")
+print("VERSION CONSISTENCY OK (" .. version .. " released, fallback and flavor version source)")
