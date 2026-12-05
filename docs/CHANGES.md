@@ -1,3 +1,10 @@
+# v9.0.2 - 2026-12-04 — returning-user login and sound-card patch
+
+- Fixed the returning-user `PLAYER_LOGIN` failure by using `CreateAddonHeader` only when the installed Framework provides it, with BLU's established options header as the compatibility path. Existing `BLUDB` settings are preserved and RGX-Framework remains required.
+- Routed sound cards, selectors and action-button borders through the shared backdrop helper so heights and effective border sizes stay consistent at non-unit UI scales.
+- Completed the full fixed-column feature grids: Retail 4x4 with an independent Trading Post page, Forever and Mists 4x3, and Era and Anniversary 3x3.
+- Added returning-user login and sound-card layout regression suites. Updated release metadata and notes so the TOC, core fallback, in-game changelog and packaged release all identify v9.0.2; this supersedes the incomplete v9.0.1 metadata bump.
+
 # v9.0.0 - 2026-12-03 — consolidated Retail, Forever and Classic release
 
 - Shipped from one tree as three packages on one CurseForge project: `BLU-v9.0.0.zip` (Retail), `BLU-v9.0.0-forever.zip` and `BLU-v9.0.0-classic.zip`. Every package carries `## Version: v9.0.0` and `X-Curse-Project-ID: 697841`. User-facing notes live in `docs/changelogs/9.0.0.md`.

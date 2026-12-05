@@ -17,12 +17,11 @@ BLU.Modules = BLU.Modules or {}
 BLU.Modules["options"] = Options
 
 -- Keep this synchronized with BLU.toc and the top of docs/CHANGES.md.
-local CURRENT_CHANGELOG_VERSION = "v9.0.0"
+local CURRENT_CHANGELOG_VERSION = "v9.0.2"
 local CURRENT_CHANGELOG = "• " .. table.concat({
-    "Consolidation candidate: Retail, Forever and Classic share the BLU namespace, BLUDB and /blu while keeping per-flavor catalogs and packages.",
-    "Approved Forever navigation: management buttons, cut-corner feature buttons, compact sound selectors, profile presets and combat paging.",
-    "One-way legacy settings adoption preserves the old SavedVariables tables and never overwrites an existing canonical profile.",
-    "Unreleased candidate. In-game visual, migration and trigger validation remain release gates.",
+    "Returning-user login now works with released Framework versions that do not expose CreateAddonHeader; the options header keeps a BLU compatibility path.",
+    "Sound cards, selectors and action buttons share one backdrop path for consistent borders at every supported UI scale.",
+    "Retail uses a full 4x4 feature grid with an independent Trading Post page; Forever and Mists keep 4x3, and Era and Anniversary keep 3x3.",
 }, "\n\n• ")
 
 function Options:ShowCurrentChangelog()
