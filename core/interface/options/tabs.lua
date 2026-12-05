@@ -79,7 +79,7 @@ function BLU.CreatePageHeader(content, opts)
     local header = { bar = bar, title = title, icon = icon }
 
     local toggle, switchBg, switchFrame, status
-    local moduleKey, loadName = opts.module, opts.loadName
+    local moduleKey, loadName, legacyToggle = opts.module, opts.loadName, opts.legacyToggle
     local section = BLU.Catalog and BLU.Catalog.sectionByAlias and BLU.Catalog.sectionByAlias[moduleKey]
     if moduleKey then
         switchFrame = CreateFrame("Frame", nil, bar)
@@ -104,6 +104,7 @@ function BLU.CreatePageHeader(content, opts)
 
         local function IsEnabled()
             if section then return BLU:IsSectionEnabled(section.key) end
+            if legacyToggle and BLU.db and BLU.db[legacyToggle] == false then return false end
             local modules = BLU.db and BLU.db.modules
             if not modules then return true end
             if modules[moduleKey] ~= nil then return modules[moduleKey] ~= false end
@@ -135,6 +136,7 @@ function BLU.CreatePageHeader(content, opts)
             if not BLU.db then return end
             local enabled = not IsEnabled()
             if section then BLU:SetSectionEnabled(section.key, enabled) end
+            if legacyToggle and not section then BLU.db[legacyToggle] = enabled end
             SetState(enabled)
             local name = loadName or moduleKey
             if section then
@@ -580,6 +582,7 @@ function Tabs:Init()
         {text = "Housing",      create = BLU.CreateHousingPanel,   row = 3, col = 4, feature = "housing", icon = "Interface\\Icons\\Trade_Blacksmithing"},
         {text = "Loot", create = lootPanel, row = 4, col = 1, feature = "loot", icon = BLU.GetOptionIcon("loot")},
         {text = "Prey", create = preyPanel, row = 4, col = 2, feature = "prey", icon = "Interface\\Icons\\Ability_Hunter_MarkedForDeath"},
+        {text = "Trading Post", eventType = "tradingpost", row = 4, col = 3, feature = "tradingpost", icon = BLU.GetOptionIcon("tradingpost")},
         {text = "Music", create = BLU.CreateCombatPagePanel, pageKind = "music", row = 4, col = 4, feature = "music", icon = BLU.GetOptionIcon("music")},
     }
     

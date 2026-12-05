@@ -91,14 +91,17 @@ function Tabs:ComputeNavigationLayout(width)
     local blockHeight = GetBlockHeight(rows)
     local layout = { buttons = {}, height = blockHeight + NAV_TOP * 2,
         dividerX = NAV_LEFT + pageWidth + 8, blockHeight = blockHeight, rows = rows }
-    local features, management = {}, {}
+    local features, management, columns = {}, {}, 1
     for index, tab in ipairs(BLU.OptionsTabs or {}) do
+        if tab.feature and not tab.placeholder then
+            columns = math.max(columns, tab.col)
+        end
         if not tab.hidden and not tab.placeholder then
             if tab.section == "management" then
                 management[#management + 1] = index
             elseif tab.feature then
                 local row = features[tab.row] or {}
-                row[#row + 1] = index
+                row[tab.col] = index
                 features[tab.row] = row
             end
         end
@@ -111,14 +114,12 @@ function Tabs:ComputeNavigationLayout(width)
         }
     end
     local rowHeight = (blockHeight - (rows - 1) * 5) / rows
+    local tileWidth = math.max(1, (categoryWidth - (columns - 1) * 5) / columns)
     for row = 1, rows do
-        local entries = features[row]
-        if entries then
-            table.sort(entries, function(a, b)
-                return BLU.OptionsTabs[a].col < BLU.OptionsTabs[b].col
-            end)
-            local tileWidth = math.max(1, (categoryWidth - (#entries - 1) * 5) / #entries)
-            for col, index in ipairs(entries) do
+        local entries = features[row] or {}
+        for col = 1, columns do
+            local index = entries[col]
+            if index then
                 layout.buttons[#layout.buttons + 1] = {
                     index = index, x = categoryX + (col - 1) * (tileWidth + 5),
                     y = -NAV_TOP - (row - 1) * (rowHeight + 5),

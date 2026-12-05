@@ -64,9 +64,8 @@ end
 local baseInit = Tabs.Init
 function Tabs:Init()
     baseInit(self)
-    -- Mists adds Achievement, Battle Pets and Music. The nine common
-    -- categories fit three equal rows on Era and Anniversary, with
-    -- Loot, Combat and Reputation subpages along the left.
+    -- Mists adds Achievement and Battle Pets. Music availability is separate
+    -- from those features; reduced Classic uses a full 5×2 grid with Music.
     local fullGrid = BLU.Catalog and BLU.Catalog.hasAchievements
     BLU.OptionsTabs = {
         -- Management
@@ -100,10 +99,20 @@ function Tabs:Init()
     end
     for _, page in ipairs(BLU.Catalog and BLU.Catalog.combatPageTabs or {}) do
         if page == "Music" then
+            if not fullGrid then
+                for _, tab in ipairs(BLU.OptionsTabs) do
+                    if tab.feature then
+                        local slot = (tab.row - 1) * 3 + tab.col - 1
+                        tab.row, tab.col = math.floor(slot / 5) + 1, slot % 5 + 1
+                    end
+                end
+            end
             BLU.OptionsTabs[#BLU.OptionsTabs + 1] = {
                 text = "Music", create = BLU.CreateCombatPagePanel, pageKind = "music",
-                row = 3, col = 4, feature = "music", icon = BLU.GetOptionIcon("music"),
+                row = fullGrid and 3 or 2, col = fullGrid and 4 or 5,
+                feature = "music", icon = BLU.GetOptionIcon("music"),
             }
+            break
         end
     end
     BLU:PrintDebug("[Tabs/Classic] Registered " .. #BLU.OptionsTabs .. " tabs")
